@@ -1,0 +1,12 @@
+{
+  "name": "casa-montana",
+  "version": "9.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node build.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

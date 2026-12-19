@@ -16,6 +16,13 @@ const track=document.querySelector('.stroll-track'),section=document.querySelect
     if(grid && strings && !grid.classList.contains('enhanced')){
       const cards=[...grid.querySelectorAll('a.occasion')];
       if(cards.length===3){
+        const photos=cards.map(a=>a.querySelector('img'));
+        photos.forEach(img=>{img.sizes='(max-width:760px) 90vw, 88vw'});
+        const warmUp=()=>photos.forEach(img=>{img.loading='eager'});
+        if('IntersectionObserver' in window){
+          const preload=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){warmUp();preload.disconnect()}},{rootMargin:'1400px'});
+          preload.observe(grid);
+        }else warmUp();
         const controls=document.createElement('div');controls.className='occasion-controls';controls.setAttribute('role','group');controls.setAttribute('aria-label',strings.choose);
         const panel=document.createElement('div');panel.className='occasion-detail';
         const heading=document.createElement('h3');const description=document.createElement('p');const link=document.createElement('a');
@@ -26,6 +33,7 @@ const track=document.querySelector('.stroll-track'),section=document.querySelect
           const b=document.createElement('button');b.type='button';b.textContent=names[i];b.addEventListener('click',()=>choose(i));controls.append(b);return b;
         });
         function choose(index){
+          photos[index].loading='eager';
           cards.forEach((card,i)=>{card.classList.toggle('is-active',i===index);card.setAttribute('aria-hidden','true');card.tabIndex=-1;buttons[i].setAttribute('aria-pressed',String(i===index));});
           heading.textContent=names[index];description.textContent=strings.desc[index];link.href=cards[index].href;
         }

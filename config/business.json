@@ -1,0 +1,60 @@
+{
+  "name": "Casa Montana",
+  "tagline": "Aperitivo Italiano · Bar à Spritz",
+  "company": "CASA MONTANA SRL",
+  "enterpriseNumber": "BE 1040.598.776",
+  "address": {
+    "street": "Rue Charles Sambon 21",
+    "postalCode": "1300",
+    "city": "Wavre",
+    "country": "Belgique",
+    "countryCode": "BE"
+  },
+  "geo": {
+    "latitude": 50.7161339,
+    "longitude": 4.6109429,
+    "source": "Fiche Google Maps « Casa Montana » (relevé indicatif, à confirmer)"
+  },
+  "phone": "",
+  "email": "",
+  "social": {
+    "instagram": "https://www.instagram.com/casa.montana.wavre/",
+    "instagramHandle": "@casa.montana.wavre",
+    "facebook": "https://www.facebook.com/Casa.Montana.Wavre"
+  },
+  "hours": {
+    "note": "Horaires indicatifs, à confirmer avant publication (l'ardoise photographiée devant l'établissement peut différer).",
+    "days": {
+      "1": null,
+      "2": null,
+      "3": { "open": "16:00", "close": "01:00" },
+      "4": { "open": "16:00", "close": "01:00" },
+      "5": { "open": "16:00", "close": "02:00" },
+      "6": { "open": "16:00", "close": "02:00" },
+      "0": { "open": "16:00", "close": "01:00" }
+    }
+  },
+  "reservation": {
+    "minPeople": 1,
+    "maxPeopleOnline": 12,
+    "slotMinutes": 30,
+    "lastSeatingBeforeCloseMinutes": 60,
+    "leadTimeMinutes": 60,
+    "maxDaysAhead": 60,
+    "closedDates": [],
+    "specialClosures": []
+  },
+  "menu": {
+    "pricesPublished": false,
+    "note": "La carte détaillée et les prix sont disponibles sur place et évoluent au fil des saisons. Aucun prix n'est publié en ligne tant qu'ils ne sont pas confirmés par l'établissement."
+  },
+  "features": {
+    "analyticsGa4Id": "",
+    "ambienceAudioUrl": "",
+    "reservationWebhookConfigured": false
+  },
+  "credits": {
+    "design": "XRAGENCY",
+    "photos": "Flo"
+  }
+}

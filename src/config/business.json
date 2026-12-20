@@ -1,0 +1,46 @@
+{
+  "name": "Casa Montana",
+  "address": {
+    "street": "Rue de la Montagne",
+    "postalCode": "1000",
+    "city": "Bruxelles",
+    "country": "Belgique"
+  },
+  "phone": "",
+  "email": "",
+  "hours": {
+    "monday": "closed",
+    "tuesday": "closed",
+    "wednesday": "16:00 - 00:00",
+    "thursday": "16:00 - 00:00",
+    "friday": "16:00 - 01:00",
+    "saturday": "16:00 - 01:00",
+    "sunday": "16:00 - 23:00"
+  },
+  "reservation": {
+    "minPeople": 2,
+    "maxPeopleOnline": 12,
+    "maxPeopleGroup": 60,
+    "slotMinutes": 30,
+    "lastSeatingBeforeCloseMinutes": 90,
+    "maxDaysAhead": 60
+  },
+  "features": {
+    "acceptsCreditCards": true,
+    "wifi": true,
+    "outdoor seating": false,
+    "private room": false
+  },
+  "credits": {
+    "design": "XRAGENCY",
+    "photos": "Flo"
+  },
+  "social": {
+    "instagram": "https://instagram.com/casa.montana.wavre",
+    "instagramHandle": "@casa.montana.wavre"
+  },
+  "maps": {
+    "latitude": 50.7161339,
+    "longitude": 4.6109429
+  }
+}

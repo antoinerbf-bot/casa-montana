@@ -1,0 +1,10 @@
+/originals
+/data
+/dist
+/node_modules
+/docs
+*.zip
+*.log
+.env
+.env.*
+!.env.example

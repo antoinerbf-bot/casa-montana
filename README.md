@@ -1,105 +1,130 @@
-# Casa Montana V12 — visite et préparation de mise en ligne
+# Casa Montana — site officiel
 
-Horaires habituels et téléphone public : fiche Google Maps de Casa Montana, Rue Charles Sambon 21, Wavre, consultée le 20 décembre 2026 ; les horaires concordent avec la fiche Bars10 (https://www.bars10.com/BE/Wavre/1151578108046212/Casa-Montana). Faire confirmer par le propriétaire les horaires exceptionnels et le numéro avant ouverture de l'indexation. L'appel téléphonique et Instagram sont de vrais canaux de contact ; aucun service de réservation automatisé n'est activé. Pas de promesse de disponibilité.
+Site vitrine multilingue (français, néerlandais, anglais) pour **Casa Montana — Aperitivo Italiano & Bar à Spritz**, Rue Charles Sambon 21, 1300 Wavre (CASA MONTANA SRL, BE 1040.598.776).
 
-Le script SEO exige désormais `--approve-publication` et retire à la fois le blocage global Vercel et le blocage robots.txt, uniquement au moment de la validation. Les pages éditoriales sélectionnées deviennent indexables ; carte, agenda, réservation, juridique et confidentialité conservent leurs directives noindex. Ne pas exécuter sur une branche de présentation. Pour revenir au mode présentation, restaurer les versions de robots.txt, sitemap.xml, des fichiers HTML et vercel.json de la branche de présentation.
+Concept : « La Dolce Vita, à deux pas de chez vous. » — signature : « On vient pour un verre. On reste pour le moment. »
 
-Le serveur Node prend en charge MP4 et WebM avec requêtes Range. Le déploiement public reste statique, sans collecte de données de réservation. Les informations d'horaires et de téléphone sont également incluses dans le balisage BarOrPub.
+## Stack
 
-# Casa Montana V11 — entrée cinématique
-Version de présentation : les trois langues (français, anglais, irlandais) partagent les mêmes parcours et médias. La façade originale est projetée sur un relief Blender ; le fichier source reste dans le dossier de création. Le film intérieur est un montage des photographies fournies, pas une captation filmée. Les animations respectent la préférence de mouvement réduit. Les vidéos utilisent WebM et MP4 compatibles.
+- React 19 + TypeScript strict + Vite 6 + Tailwind CSS v4 (`@tailwindcss/vite`) + `react-router-dom` 7 + `lucide-react`.
+- Rendu prérendu (SSR) à la compilation : `src/entry-server.tsx` + `scripts/prerender.mjs` génèrent un HTML complet par route, `sitemap.xml` et `robots.txt`.
+- Serveur Node.js sans dépendance (`server/index.mjs`, Node ≥ 20) : héberge `dist/` et expose l'API de demande de réservation. Une variante serverless Vercel existe dans `api/` (voir `docs/DEPLOYMENT.md`).
+- Pipeline images : `sharp` → AVIF + WebP responsives (480 / 768 / 1080 / 1440 / 1920 px), manifeste `src/data/images.generated.json`.
 
-Déploiement Vercel statique : `npm run build` génère `dist/`. Le formulaire de visite prépare un message à copier et envoyer sur Instagram ; il ne transmet aucune donnée et ne confirme aucune réservation. L'ancien service de réservation doit être explicitement activé et validé avant utilisation. L'indexation reste désactivée pendant la présentation ; voir la procédure de mise en production ci-dessous.
+## Démarrage rapide
 
-# Casa Montana — V5 / La vita si condivide
+```bash
+npm install
+npm run build          # typecheck + build client + build SSR + prérendu des 10 routes
+npm start              # site + API sur http://127.0.0.1:3000 (PORT pour changer)
+```
 
-Refonte de l’accueil sur une base V4 multipage : film MP4 de 15 secondes créé à partir de six photographies originales, logo photographié provisoire, compositions photographiques superposées, album WebGL 3D avec alternative CSS 3D, boutons tactiles, pause du film et respect de la préférence de réduction des animations. Les pages secondaires conservent le contenu et le SEO V4 avec le nouveau thème. Le montage ne constitue pas une captation filmée de l'établissement.
+Développement (hot reload) :
 
-Lancement : `node server.cjs` puis ouvrir http://localhost:3000. Le serveur livre le MP4 en acceptant les requêtes Range.
+```bash
+npm run dev:api        # API seule sur http://127.0.0.1:8787 (Vite proxy /api vers 8787)
+npm run dev            # Vite sur http://127.0.0.1:5173
+```
 
-Tests de la version HTML autonome : rendu Chromium via injection HTML à 1440 et 390 px, film prêt et en lecture, navigation carte et retour, album CSS 3D avec bouton suivant. Le WebGL n'a pas pu être exécuté dans le navigateur de test ; son alternative CSS 3D est testée. Les tests Safari, appareils physiques et Lighthouse restent nécessaires.
+Régénérer les images (les originaux doivent être présents dans `originals/`) :
 
-# Casa Montana V4 — livraison privée
-11 pages, 31 photos sélectionnées de l'archive originale, 3 tailles WebP par photo, enseigne photographique détourée de la V3, animation photo et composition CSS 3D. Aucun visuel généré pour représenter le lieu.
+```bash
+npm run images
+```
 
-## Prévisualisation
-Le fichier Casa-Montana-V4.html fourni séparément est autonome (ouvrir dans un navigateur).
-Pour le projet multipage : Node.js >=20, `npm start` puis http://localhost:3000.
-Pas de dépendance tierce. La production Node peut être configurée sur un hébergement compatible (dont Passenger si Node configuré).
+## Variables d'environnement
 
-## Avant lancement public — bloqueurs
-- Faire valider logo numérique officiel et droits de diffusion des photographies.
-- Remplacer les indications provisoires par carte réelle, prix, horaires, modalités de contact et événements validés. Ne pas inventer.
-- Valider mentions légales, politique de confidentialité, durée de conservation, droits des personnes et conditions de réservation. Ne pas activer le module tant que ces conditions ne sont pas remplies.
-- Valider domaine HTTPS officiel, puis `python3 seo-production.py https://DOMAINE-VALIDÉ.be --approve-publication`. Ce script remplace les balises noindex des 6 pages éditoriales par index,follow, génère canonical, Open Graph absolu, enrichit JSON-LD et génère sitemap.xml/robots.txt. Les pages carte, agenda et réservation restent noindex jusqu'à validation de leur contenu ; modifier la liste des pages indexables dans le script après validation. Ne pas indexer la prévisualisation.
-- Ajouter ensuite horaires confirmés et téléphone au JSON-LD BarOrPub, et menu officiel dès disponibilité. Pour les futurs événements, créer une page distincte et un balisage Event uniquement lorsque date, lieu et contenu confirmés.
-- Connecter Search Console, transmettre le sitemap, vérifier l'indexation, valider le domaine et le profil Google Business (accès propriétaire nécessaires), harmoniser nom/adresse/téléphone/horaires et liens, puis suivre les impressions et clics.
-- Mettre en place des mesures de conversion avec consentement si nécessaire. Aucun traceur présent actuellement.
+| Variable | Usage | Défaut |
+|----------|-------|--------|
+| `PORT` | Port du serveur Node | `3000` (`8787` en `--api-only`) |
+| `HOST` | Interface d'écoute | `127.0.0.1` (mettre `0.0.0.0` derrière un reverse proxy) |
+| `ADMIN_TOKEN` | Jeton `Authorization: Bearer …` pour `GET /api/admin/reservations` | vide (endpoint désactivé) |
+| `DATA_DIR` | Dossier de stockage des demandes (`reservations.jsonl`) | `./data` |
+| `RESERVATION_WEBHOOK_URL` | URL appelée en POST JSON à chaque nouvelle demande (Slack, Make, n8n, e-mail…) | vide |
+| `VITE_SITE_URL` / `SITE_URL` | URL publique utilisée à la compilation pour canonical, Open Graph, JSON-LD, sitemap, robots | `https://casa-montana.example` |
 
-## Réservation — prototype backend
-Désactivée par défaut. L'interface redirige vers Instagram, sans prétendre confirmer une réservation.
-Le serveur Node propose un endpoint JSON qui valide les données, applique une limite de requêtes et enregistre les demandes en fichiers privés. Il ne gère ni disponibilité réelle, ni e-mail, ni notifications, ni confirmation par le personnel. Aucun paiement.
-Après validation et tests sur un environnement sécurisé, variables :
-BOOKING_ENABLED=true
-BOOKING_ADMIN_TOKEN=<secret aléatoire long>
-BOOKING_DATA_DIR=<répertoire privé persistant hors du projet>
-SITE_URL=<domaine HTTPS officiel>
-PORT=<port fourni par hébergeur>
-GET /api/admin/reservations avec Authorization: Bearer <secret> retourne les demandes. Ne pas exposer le jeton dans le navigateur. L'activation exige un processus humain de traitement, une notification fiable (à intégrer), un contrôle des horaires/capacités et une politique de conservation/suppression. Limitation IP simple en mémoire à adapter si proxy. Le serveur n'a pas fait l'objet d'un audit de sécurité. Préférer l'intégration du logiciel de réservation existant si disponible.
+Aucun secret n'est écrit dans le code. Ne jamais committer de fichier `.env`. Un modèle est fourni dans `.env.example`.
 
-## SEO local : intentions proposées, non volumes mesurés
-Accueil : Casa Montana Wavre, bar italien Wavre, aperitivo Wavre.
-La Casa : aperitivo italien Wavre, art de vivre italien.
-Carte : carte Casa Montana, aperitivo Wavre, bar à cocktails Wavre (à confirmer selon offre).
-La Casa Live : événements Wavre, musique live Wavre (programmation réelle uniquement).
-Les moments : sortir à Wavre, où boire un verre à Wavre, afterwork Wavre (selon conditions d'accueil).
-Contact : Casa Montana adresse, centre-ville Wavre, Brabant wallon.
-Aucun bourrage de mots-clés, aucune page géographique artificielle. Première page non garantie.
+## Pages
 
-## Contrôles réalisés
-- 11 pages dans Chromium avec contenu autonome injecté, résolution mobile 390 px, aucun débordement horizontal constaté ni erreur JS capturée.
-- Accueil desktop 1440 px, image chargée, galerie (ouverture, suivant, fermeture) et menu mobile.
-- Liens internes et H1 uniques dans les fichiers HTML ; syntaxe JS/Node vérifiée.
-- Génération SEO testée sur une copie avec example.com (domaine fictif non inclus dans la livraison).
-- À réaliser : tests réseau/API dans un environnement autorisé, Safari/iOS/Android réels, Lighthouse et Core Web Vitals, test de réservation de bout en bout, audit accessibilité, vérification des contenus/consentements.
-- CSS 3D interactif de compositions publicitaires, pas de modèle 3D architectural fidèle ni de film vidéo réel ; sources et plans à obtenir.
-- Pas de publication ni de connexion Google effective.
+| Route | Contenu |
+|-------|---------|
+| `/` | Accueil en 11 sections (hero, Benvenuti, Aperitivo, Une Casa qui vit, La Casa Live, Visages, Occasions interactives, Journal, CTA final, Adresse & carte, pied de page) |
+| `/la-casa` | L'esprit du lieu, récit, chapitres de soirée, décor |
+| `/la-carte` | 4 catégories confirmées : L'aperitivo (Spritz), Cocktails, Vini, Gli antipasti — sans prix ni produits inventés |
+| `/evenements` | La Casa Live : univers concerts / DJ / soirées, galerie musique, renvoi Instagram. Aucun événement inventé |
+| `/galerie` | 43 photos avec filtres (Tout, L'aperitivo, La Casa, Les visages, En musique) et visionneuse |
+| `/reservation` | Demande de réservation en 3 étapes + récapitulatif + écran de confirmation |
+| `/contact` | Adresse, horaires indicatifs, carte OpenStreetMap chargée au clic, réseaux sociaux |
+| `/mentions-legales`, `/confidentialite` | Pages légales (RGPD) |
+| `*` | Page 404 en HTTP 404 et `noindex` |
 
+## Modifier les contenus
 
-## V6 — Charme, authenticité, convivialité
-- Nouveau film de 17,5 s, 1280 × 720, 24 i/s : cinq photographies originales, fondus stables, retour à la première image. Aucun zoom ni déplacement de caméra artificiel.
-- Enseigne photographique conservée, proportions réelles, intégrée à la composition du hero. Le fichier vectoriel officiel reste à fournir.
-- Album horizontal avec sept scènes, commandes de défilement, pause automatique hors écran, respect du mode de réduction des animations.
-- Effets de révélation et parallaxe légère au scroll. Moteur WebGL et fallback CSS de la V5 conservés.
-- Carte : retranscription partielle de FLOD1103.jpeg (antipasti, softs, caffetteria), tarifs lisibles 6 € et 16 € indicatifs, non validés pour publication. Autres prix et carte complète à confirmer.
-- Réservation et SEO : architecture V5 conservée. Prévisualisation sans envoi de demande. Configurer le backend et le domaine avant publication ; noindex volontaire avant validation.
+- **Coordonnées, horaires, règles de réservation, crédits, fonctionnalités** : `config/business.json` (source unique). Champs `phone` et `email` vides → non affichés. Un `npm run build` est nécessaire après modification.
+- **Carte** : `src/data/menu.ts`. Seules 4 catégories sont publiées, sans prix. Pour publier un produit : ajouter `{ name, description, price, allergens }` dans `items` de la catégorie, puis `npm run build`.
+- **Événements confirmés** : `src/data/events.ts` (`events: []` aujourd'hui). Ajouter un objet `{ id, title, date, startTime, endTime, description, image, imageAlt, bookingUrl }` ; il apparaît sur `/evenements`.
+- **Occasions** : `src/data/occasions.ts`.
+- **Photos de la galerie** : `src/data/photos.ts`. Les images proviennent de `scripts/images.config.mjs` → `npm run images`.
+- **Logo** : `public/brand/logo-provisoire.png` est un recadrage photographique provisoire de l'enseigne (`IMG_5158.jpeg`). Remplacer par le fichier officiel avant mise en ligne, puis régénérer `logo-160.png` / `logo-320.png` (ou adapter `Logo.tsx` / `Footer.tsx`).
+- **Textes des pages** : `src/pages/*.tsx`, styles dans `src/styles/app.css`.
+- **Traductions** : `src/i18n/fr.ts` est la référence ; `src/i18n/en.ts` et `src/i18n/nl.ts` contiennent les versions anglaise et néerlandaise. Toute clé ajoutée dans `fr.ts` doit exister dans les deux autres langues (vérifié par TypeScript).
 
+## Demande de réservation (API)
 
-## V6.1 — Correction de livraison
-Serveur : charm.css et charm.js ajoutés à la liste des ressources autorisées. Les 67 références locales testées répondent HTTP 200 ; requête Range vidéo HTTP 206. Réservation désactivée par défaut. Ne pas publier sans validation des contenus et configuration du domaine.
+`POST /api/reservations` — corps JSON :
 
-## V7 — Charme et site trilingue
-- 11 pages principales par langue : français à la racine, anglais sous /en/, irlandais (Gaeilge) sous /ga/ ; 3 pages 404. Drapeaux SVG accessibles, choix conservé par navigation dans la langue.
-- Traductions des contenus, titres, meta descriptions, textes alternatifs, formulaires et labels. Signatures italiennes et noms de produits conservés comme identité de marque ; faire relire le gaélique par un locuteur natif avant publication.
-- 30 variantes de photos régénérées à partir de 10 sources originales récupérées dans le ZIP tronqué ; autres visuels conservés à la meilleure définition disponible. Des flous de prise de vue ne peuvent être supprimés sans source plus nette.
-- Fond crème et terracotta texturé par dégradés, logo photographique unique dans le hero, album horizontal continu, pause accessible et réduction de mouvement respectée.
-- Fichiers SEO localisés, canonical et hreflang absolus générés avec le domaine officiel, sitemap multilingue. 18 URLs indexables après validation des contenus ; autres pages volontairement noindex tant que les données ne sont pas confirmées.
-- Tests : 100 ressources/URLs HTTP sans échec, 36 pages en aperçu Chromium à 390 px sans débordement ni erreur JS détectée, sélection des langues, vidéo et défilement automatique contrôlés. Le navigateur local bloque la navigation directe vers localhost ; les tests visuels utilisent l'aperçu autonome.
-- Réservation réelle non activée, aucune publication, aucun classement Google garanti. Logo vectoriel officiel toujours nécessaire.
+```json
+{
+  "requestId": "uuid-fourni-par-le-client",
+  "people": 4, "group": false,
+  "date": "2026-12-23", "time": "19:00",
+  "firstName": "Camille", "lastName": "Dupont",
+  "email": "camille@example.com", "phone": "",
+  "occasion": "amis", "message": "", "consent": true, "website": ""
+}
+```
 
-## V8 — Charme, authenticité et convivialité
-- Nouvelle séquence vidéo HD 1440 × 810, 17,6 s environ, fondus stables à partir de quatre photographies originales. Aperçu autonome : vidéo compressée à 1080 px pour limiter la taille.
-- Nouvelle section photographique panoramique, accès rapides vers carte, adresse et événements, carte enrichie par un éditorial et page visite retravaillée.
-- Palette chaleureuse et contrastée, navigation recentrée, traitement graphique cohérent sur les 33 pages. Drapeaux FR / EN / GA et logo graphique unique sur l'accueil.
-- Les prix, horaires et modalités de réservation restent à confirmer. Les traductions irlandaises nécessitent une relecture native. Aucun événement, tarif ou avis inventé.
-- Contrôle Chromium de l'aperçu autonome : 36 routes, résolution mobile 390 px, pas de débordement détecté ni erreur JS. Changement de langue, vidéo et accès à la carte contrôlés. Le test n'est pas un audit Lighthouse ni une validation d'hébergement de production.
-- SEO multilingue V7 conservé, generator à exécuter avec le domaine officiel avant publication. Réservation désactivée par défaut.
+- Validation serveur : créneau réellement ouvert (horaires, fermetures, délai de 60 min, 60 jours à l'avance), 1 à 12 personnes en ligne (au-delà : `group: true`), e-mail ou téléphone, consentement obligatoire.
+- Anti-abus : pot de miel `website`, limitation à 6 demandes / 10 min / IP, idempotence par `requestId` (même `requestId` → même référence, pas de doublon).
+- Réponses : `201 { ok: true, reference: "CM-AAAAMMJJ-XXXX", status: "demande_enregistree" }` ; `200` avec `duplicate: true` ; `422 { ok: false, error, fields }` ; `429` ; `400`.
+- Stockage : `data/reservations.jsonl` (une ligne JSON par demande). Aucun e-mail n'est envoyé par le serveur : brancher `RESERVATION_WEBHOOK_URL` ou consulter les demandes.
+- Administration : `GET /api/admin/reservations` avec `Authorization: Bearer $ADMIN_TOKEN` (renvoie `{ ok, count, reservations }`).
+- `GET /api/health` → `{ "ok": true, "service": "casa-montana" }`.
 
-## V9 — Finitions photographiques et parcours
-- Archive originale complète disponible : les 108 variantes WebP du site (36 clichés, trois tailles) sont régénérées directement depuis les originaux, avec correction douce et sans agrandissement artificiel.
-- Sélection de photos plus lisibles dans l'album automatique et le panorama de l'accueil. Film HD V8 conservé.
-- Galerie filtrable en cinq catégories, navigation du plein écran limitée aux photos sélectionnées. Barre de progression discrète et accès contextuels à la visite sur cinq pages secondaires par langue.
-- Carte : navigation par rubriques persistante et meilleure présentation des détails. Aucun prix ni produit non confirmé ajouté.
-- 33 pages principales en français, anglais et Gaeilge + 3 pages 404. Métadonnées et architecture multilingues conservées, noindex avant validation.
-- Contrôles : 134 URLs et ressources servies en HTTP sans échec ; 36 routes mobiles contrôlées en aperçu Chromium, aucun débordement horizontal ni erreur JavaScript détectée ; vidéo, changement de langue, filtre galerie, fenêtre plein écran et album automatique testés. Génération SEO testée avec un domaine fictif sur copie, 18 URLs éligibles.
-- Réservation non activée ; logo numérique officiel, prix complets, horaires, validation du Gaeilge et domaine nécessaires avant publication. Pas de garantie de classement Google.
+La table n'est **jamais** confirmée automatiquement : l'écran final et les pages l'indiquent explicitement.
+
+## Analytique et consentement
+
+- Bandeau de consentement (`cm_consent_v1` dans `localStorage`), refus par défaut : `public/consent-init.js` positionne `analytics_storage: denied` avant tout chargement.
+- GA4 n'est chargé que si `config/business.json` → `features.analyticsGa4Id` est renseigné **et** que l'utilisateur a accepté.
+- Événements suivis : `reservation_start`, `reservation_request_submitted`, `menu_view`, `event_view`, `directions_click`, `phone_click`, `instagram_click`, `share_click` (`src/lib/analytics.ts`).
+- Carte OpenStreetMap chargée uniquement après clic ; aucun son d'ambiance (aucun fichier sous licence disponible, champ `features.ambienceAudioUrl` vide → non affiché).
+- Polices : Google Fonts (Cormorant Garamond, Manrope, Caveat).
+
+## Structure
+
+```
+config/business.json        configuration unique (établissement, horaires, réservation, crédits)
+server/index.mjs            serveur statique + API (aucune dépendance)
+scripts/                    pipeline images, prérendu, téléchargement des originaux
+originals/                  89 photos originales (448 Mo, non servies, à conserver séparément)
+public/images/              312 fichiers AVIF/WebP générés
+public/brand/, public/og/   logo provisoire et image Open Graph 1200×630
+src/pages/, src/components/ pages et composants
+src/data/                   menu, occasions, événements, photos, manifeste images
+src/lib/                    business, horaires, analytique
+src/styles/app.css          design system
+docs/                       livraison, déploiement, contenus à confirmer, inventaire photos
+```
+
+## Documentation
+
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — mise en ligne (Node, reverse proxy, HTTPS, sauvegardes).
+- [`docs/CONTENU-A-CONFIRMER.md`](docs/CONTENU-A-CONFIRMER.md) — informations à valider avant publication.
+- [`docs/RAPPORT-LIVRAISON.md`](docs/RAPPORT-LIVRAISON.md) — tests réellement exécutés et résultats.
+- [`docs/INVENTAIRE-PHOTOS.md`](docs/INVENTAIRE-PHOTOS.md) — inventaire des 89 photos originales.
+
+## État de la mise en ligne
+
+Le site est en ligne sur **https://casa-montana.vercel.app** (build avec `VITE_SITE_URL=https://casa-montana.vercel.app`). Le logo est provisoire et plusieurs informations doivent être confirmées : voir `docs/CONTENU-A-CONFIRMER.md`. Sans `RESERVATION_WEBHOOK_URL`, les demandes envoyées sur Vercel ne sont pas conservées durablement (voir `docs/DEPLOYMENT.md`, section 4).

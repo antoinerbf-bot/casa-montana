@@ -61,7 +61,7 @@ const track=document.querySelector('.stroll-track'),section=document.querySelect
   function entrance(){
     const hero=document.querySelector('.cinema-v11'), portal=hero?.querySelector('.entry-portal'), video=hero?.querySelector('.entry-video'), toggle=hero?.querySelector('.entry-toggle'), film=hero?.querySelector('#casa-film'), filmToggle=hero?.querySelector('#film-toggle');
     if(!hero||!portal||!video||!toggle||!film)return;
-    let inside=false, automatic=!reduced&&!saveData, visible=true, paused=false, timer=0, done=false;
+    let inside=false, automatic=!reduced&&!saveData, visible=true, paused=false, timer=0;
     const caption=toggle.querySelector('span');
     toggle.hidden=false;
     const clear=()=>{clearTimeout(timer);timer=0;};
@@ -69,27 +69,27 @@ const track=document.querySelector('.stroll-track'),section=document.querySelect
       clear();inside=value;hero.classList.toggle('is-inside',inside);
       caption.textContent=inside?toggle.dataset.exterior:toggle.dataset.interior;
       if(inside)video.pause();
-      else if(!reduced&&!saveData&&!paused&&visible){video.currentTime=0;video.play().catch(()=>{});}
+      else if(!reduced&&!saveData&&!paused&&visible){try{video.currentTime=0}catch{}video.play().catch(()=>{});}
     }
     function schedule(){
       clear();
-      if(automatic&&visible&&!inside&&!paused&&done)timer=setTimeout(()=>{automatic=false;showInside(true)},1800);
+      if(automatic&&visible&&!inside&&!paused)timer=setTimeout(()=>{automatic=false;showInside(true)},5200);
     }
-    video.addEventListener('ended',()=>{done=true;schedule()});
+    video.addEventListener('error',()=>{video.style.opacity='0'});
     toggle.addEventListener('click',()=>{automatic=false;showInside(!inside)});
     if(filmToggle)filmToggle.addEventListener('click',()=>{
-      paused=film.paused;
+      paused=!paused;
       if(paused){clear();video.pause()}
-      else if(!inside&&visible){if(video.ended)schedule();else video.play().catch(()=>{})}
+      else if(!inside&&visible){schedule();if(!video.ended)video.play().catch(()=>{})}
     });
     if('IntersectionObserver' in window){
       const io=new IntersectionObserver(es=>{
         visible=es[0].isIntersecting;
         if(!visible){clear();video.pause()}
-        else if(!inside&&!paused&&!reduced&&!saveData){if(done)schedule();else video.play().catch(()=>{})}
+        else if(!inside&&!paused&&!reduced&&!saveData){schedule();if(!video.ended)video.play().catch(()=>{})}
       },{threshold:.35});io.observe(hero);
     }
-    if(automatic){video.muted=true;video.play().catch(()=>{});}
+    if(automatic){video.muted=true;video.play().catch(()=>{});schedule();}
     if(!reduced&&matchMedia('(pointer:fine) and (min-width:761px)').matches){
       hero.addEventListener('pointermove',e=>{
         if(inside)return;

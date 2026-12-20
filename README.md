@@ -1,3 +1,11 @@
+# Casa Montana V12 — visite et préparation de mise en ligne
+
+Horaires habituels et téléphone public : fiche Google Maps de Casa Montana, Rue Charles Sambon 21, Wavre, consultée le 20 décembre 2026 ; les horaires concordent avec la fiche Bars10 (https://www.bars10.com/BE/Wavre/1151578108046212/Casa-Montana). Faire confirmer par le propriétaire les horaires exceptionnels et le numéro avant ouverture de l'indexation. L'appel téléphonique et Instagram sont de vrais canaux de contact ; aucun service de réservation automatisé n'est activé. Pas de promesse de disponibilité.
+
+Le script SEO exige désormais `--approve-publication` et retire à la fois le blocage global Vercel et le blocage robots.txt, uniquement au moment de la validation. Les pages éditoriales sélectionnées deviennent indexables ; carte, agenda, réservation, juridique et confidentialité conservent leurs directives noindex. Ne pas exécuter sur une branche de présentation. Pour revenir au mode présentation, restaurer les versions de robots.txt, sitemap.xml, des fichiers HTML et vercel.json de la branche de présentation.
+
+Le serveur Node prend en charge MP4 et WebM avec requêtes Range. Le déploiement public reste statique, sans collecte de données de réservation. Les informations d'horaires et de téléphone sont également incluses dans le balisage BarOrPub.
+
 # Casa Montana V11 — entrée cinématique
 Version de présentation : les trois langues (français, anglais, irlandais) partagent les mêmes parcours et médias. La façade originale est projetée sur un relief Blender ; le fichier source reste dans le dossier de création. Le film intérieur est un montage des photographies fournies, pas une captation filmée. Les animations respectent la préférence de mouvement réduit. Les vidéos utilisent WebM et MP4 compatibles.
 
@@ -23,7 +31,7 @@ Pas de dépendance tierce. La production Node peut être configurée sur un héb
 - Faire valider logo numérique officiel et droits de diffusion des photographies.
 - Remplacer les indications provisoires par carte réelle, prix, horaires, modalités de contact et événements validés. Ne pas inventer.
 - Valider mentions légales, politique de confidentialité, durée de conservation, droits des personnes et conditions de réservation. Ne pas activer le module tant que ces conditions ne sont pas remplies.
-- Valider domaine HTTPS officiel, puis `python3 seo-production.py https://DOMAINE-VALIDÉ.be`. Ce script remplace les balises noindex des 6 pages éditoriales par index,follow, génère canonical, Open Graph absolu, enrichit JSON-LD et génère sitemap.xml/robots.txt. Les pages carte, agenda et réservation restent noindex jusqu'à validation de leur contenu ; modifier la liste des pages indexables dans le script après validation. Ne pas indexer la prévisualisation.
+- Valider domaine HTTPS officiel, puis `python3 seo-production.py https://DOMAINE-VALIDÉ.be --approve-publication`. Ce script remplace les balises noindex des 6 pages éditoriales par index,follow, génère canonical, Open Graph absolu, enrichit JSON-LD et génère sitemap.xml/robots.txt. Les pages carte, agenda et réservation restent noindex jusqu'à validation de leur contenu ; modifier la liste des pages indexables dans le script après validation. Ne pas indexer la prévisualisation.
 - Ajouter ensuite horaires confirmés et téléphone au JSON-LD BarOrPub, et menu officiel dès disponibilité. Pour les futurs événements, créer une page distincte et un balisage Event uniquement lorsque date, lieu et contenu confirmés.
 - Connecter Search Console, transmettre le sitemap, vérifier l'indexation, valider le domaine et le profil Google Business (accès propriétaire nécessaires), harmoniser nom/adresse/téléphone/horaires et liens, puis suivre les impressions et clics.
 - Mettre en place des mesures de conversion avec consentement si nécessaire. Aucun traceur présent actuellement.

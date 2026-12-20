@@ -134,7 +134,7 @@ const track=document.querySelector('.stroll-track'),section=document.querySelect
     const preview=document.createElement('textarea');preview.hidden=true;preview.readOnly=true;preview.setAttribute('aria-label',t.preview);
     const status=document.createElement('p');status.className='visit-draft-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     const note=document.createElement('p');note.className='draft-note';note.textContent=t.note;
-    form.append(grid,actions,preview,status,note);section.append(h,p,form);old.after(section);
+    const localeNote=document.createElement('p');localeNote.className='visit-local-time';localeNote.textContent=({fr:'Heure locale de Wavre (Belgique).',en:'Local time in Wavre (Belgium).',ga:'Am áitiúil Wavre (an Bheilg).'})[lang];form.append(grid,localeNote,actions,preview,status,note);section.append(h,p,form);old.after(section);
     form.addEventListener('submit',async e=>{
       e.preventDefault();
       const n=Number(guests.value);

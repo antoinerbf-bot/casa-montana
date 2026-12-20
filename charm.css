@@ -412,3 +412,32 @@ html[lang=ga] .cinema-content p{max-width:580px}html[lang=ga] .navlinks a{white-
   .v9 .cinema-v11 .entry-portal,.v9 .cinema-v11.is-inside .entry-portal{transition:none;transform:none}
   .v9 .ribbon>div{animation:none}
 }
+
+/* V12 — the practical information guests need, integrated into the warm editorial layout. */
+.v9 .nav.scrolled,.v9:not(.v5-home) .nav{background:#fff5e8}
+.v9 .gallery-item[hidden]{display:none!important}
+.v9 a:focus-visible,.v9 input:focus-visible,.v9 select:focus-visible,.v9 textarea:focus-visible,.v9 summary:focus-visible{outline:2px solid #a13e27;outline-offset:4px}
+.v9 .cinema a:focus-visible,.v9 .v5-home .nav:not(.scrolled) a:focus-visible{outline-color:#ffdead}
+.v9 .casa-hours{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(26px,5vw,72px);margin:clamp(30px,6vw,75px) auto;background:#f6e5ca;border:1px solid #c5a27a;border-radius:22px}
+.v9 .hours-intro h2{font-size:clamp(36px,5vw,68px);line-height:.98;letter-spacing:-.045em;margin:12px 0 16px;text-wrap:balance}
+.v9 .hours-intro>p:not(.eyebrow){max-width:44ch;font-size:clamp(16px,1.7vw,19px)}
+.v9 .hours-actions,.v9 .booking-direct{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+.v9 .hours-actions .pill,.v9 .booking-direct .pill{min-height:48px}
+.v9 .hours-actions .link,.v9 .booking-direct .link{padding:10px 0;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.v9 .hours-phone{display:inline-block;color:#74432f;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.v9 .booking-direct .hours-phone{flex-basis:100%;padding-top:2px}
+.v9 .hours-card{background:#fff9ee;border:1px solid #d4b997;border-radius:15px;padding:clamp(18px,3vw,36px);box-shadow:0 16px 32px #70431e12}
+.v9 .hours-card dl{margin:0 0 12px}
+.v9 .hours-card dl>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 0;gap:16px;border-bottom:1px solid #c5a27a70}
+.v9 .hours-card dt{font-weight:600;color:#583a2c}
+.v9 .hours-card dd{margin:0;font-weight:600;text-align:right;white-space:nowrap;color:#793d2d;font-variant-numeric:tabular-nums}
+.v9 .hours-card .micro{font-size:13px;line-height:1.5;color:#66513d;margin:14px 0 0}
+.v9 .visit-local-time{font-size:12px;color:#624b3b;margin:8px 0}
+@media(max-width:760px){
+ .v9 .casa-hours{grid-template-columns:1fr;gap:22px;padding:24px 20px;margin:28px 14px;width:auto}
+ .v9 .hours-card{padding:14px 16px}
+ .v9 .hours-card dl>div{font-size:14px;gap:10px}
+ .v9 .hours-actions,.v9 .booking-direct{gap:8px}
+}
+.v9 .footer .footer-phone{font-weight:600;font-variant-numeric:tabular-nums}
+.v9 .navlinks a[aria-current="page"]:after{transform:scaleX(1)}

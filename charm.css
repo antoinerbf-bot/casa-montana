@@ -321,3 +321,94 @@ html[lang=ga] .cinema-content p{max-width:580px}html[lang=ga] .navlinks a{white-
 .v9 .occasion-section h2 em{white-space:nowrap}
 @media(max-width:480px){.v9 .occasion-section h2 em{white-space:normal}}
 .v9 .occasion-grid.enhanced>.occasion{background:transparent}
+
+/* V11 — a real entrance, an intimate cinema, a more practical visit. */
+.v9 .cinema.cinema-v11{min-height:650px;height:100svh;background:#2c2119}
+.v9 .cinema-v11 .screen video{filter:brightness(1.06) saturate(1.01)}
+.v9 .cinema-v11 .cinema-shade{z-index:0;background:linear-gradient(90deg,#21170fdf 0%,#2e2115ad 31%,#291b1270 61%,#261b1348 100%),linear-gradient(0deg,#21170fa8 0%,transparent 31%,transparent 84%,#21170f65)}
+.v9 .cinema-v11 .cinema-content{z-index:2;left:6.5vw;bottom:15%;max-width:55%;right:auto}
+.v9 .cinema-v11 .hero-sign img{height:clamp(90px,14vh,145px);max-width:140px}
+.v9 .cinema-v11 h1{font-size:clamp(66px,7.9vw,126px);letter-spacing:-.073em;line-height:.88}
+.v9 .cinema-v11 .cinema-content p{max-width:38ch}
+.v9 .cinema-v11 .entry-portal{position:absolute;z-index:1;top:12%;bottom:12%;right:4.7vw;width:min(40vw,570px);overflow:hidden;border:1px solid #e6bd83a8;border-radius:48% 48% 4px 4px / 14% 14% 4px 4px;background:#35291c url(assets/facade-relief.webp) center 52%/cover no-repeat;box-shadow:0 26px 90px #120d08a0,0 0 0 7px #f6d9ae0e;transform:perspective(1400px) rotateY(var(--entry-y,0deg)) rotateX(var(--entry-x,0deg));transform-origin:50% 50%;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.v9 .cinema-v11 .entry-video{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;filter:brightness(1.02)}
+.v9 .cinema-v11 .entry-portal:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1e160fce,transparent 22%,transparent 90%,#21160e23);pointer-events:none}
+.v9 .entry-photo-caption{position:absolute;z-index:2;bottom:17px;left:18px;right:18px;color:#fff1d9;font-size:12px;font-weight:600;letter-spacing:.045em;text-align:center}
+.v9 .cinema-v11.is-inside .entry-portal{opacity:0;transform:perspective(1400px) scale(1.06) translateX(3%);visibility:hidden;transition:opacity .9s,transform 1.1s,visibility 0s .95s}
+.v9 .cinema-v11.is-inside .cinema-shade{background:linear-gradient(90deg,#261912d9 0%,#2619127d 42%,transparent 80%),linear-gradient(0deg,#25190f99,transparent 42%,transparent 85%,#24190f44)}
+.v9 .cinema-v11 .cinema-bottom{z-index:4;bottom:18px}
+.v9 .cinema-v11 .cinema-note-old{visibility:hidden}
+.v9 .entry-toggle{position:absolute;z-index:5;bottom:21px;right:4.7vw;display:inline-flex;align-items:center;gap:12px;min-height:44px;border:1px solid #f5dfb6a3;border-radius:100px;padding:6px 7px 6px 16px;color:#fff5e6;background:#21170f96;backdrop-filter:blur(10px);font:600 12px/1.25 Arial,sans-serif;cursor:pointer}
+.v9 .entry-toggle[hidden]{display:none}
+.v9 .entry-toggle span:last-child{display:grid;place-items:center;border-radius:50%;height:30px;width:30px;background:#f7d9ae;color:#36251b;font-size:17px;flex:none}
+.v9 .entry-toggle:hover{background:#25170fe8}
+.v9 .entry-toggle:focus-visible{outline:2px solid #fff0c8;outline-offset:3px}
+.v9 .cinema-v11 .film-timeline{position:absolute;left:50%;transform:translateX(-50%);bottom:0}
+.v9 .cinema-v11 .film-note{display:none}
+.v9 .welcome-intro .eyebrow,.v9 .ritual-copy .eyebrow,.v9 .orbit-head .eyebrow,.v9 .live-immersive .eyebrow,.v9 .final-copy .eyebrow{letter-spacing:.16em}
+.v9 .ribbon>div{animation-duration:58s}
+.v9 .welcome-intro .round-link,.v9 .stroll-head .round-link{min-height:48px}
+.v9 .casa-feature .feature-copy h2{text-wrap:balance}
+.v9 .occasion-grid.enhanced .occasion-controls{gap:8px}
+.v9 .occasion-grid.enhanced .occasion-detail h3{text-wrap:balance}
+.v9 .subhero h1,.v9 .subhero h2,.v9 .editorial h2,.v9 .menu-note h2,.v9 .menu-final h2,.v9 .visit-invitation h2{text-wrap:balance}
+.v9 .subhero .lead{max-width:55ch}
+.v9 .menu-jump a[aria-current="true"]{background:#493d2c;color:#fff5e6;border-radius:100px}
+.v9 .menu-jump a{min-height:44px;display:inline-flex;align-items:center}
+.v9 .visit-draft{isolation:isolate;background:#fff9ef;border:1px solid #d0b08d88;box-shadow:0 14px 40px #6c402217;border-radius:18px;padding:clamp(20px,3vw,34px);color:#35251f}
+.v9 .visit-draft h3{font:400 clamp(27px,3.4vw,39px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:0 0 10px}
+.v9 .visit-draft>p{margin:0 0 20px;font-size:15px}
+.v9 .visit-draft form{background:none;border-radius:0;padding:0}
+.v9 .visit-draft-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.v9 .visit-draft label{font:600 13px/1.4 Arial,sans-serif;margin:0 0 6px}
+.v9 .visit-draft input,.v9 .visit-draft select{font-size:16px;min-height:48px;border-radius:11px;border:1px solid #a9917a;padding:10px;width:100%;min-width:0;background:#fffcf6}
+.v9 .visit-draft .draft-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.v9 .visit-draft .draft-actions button,.v9 .visit-draft .draft-actions a{min-height:46px;font-size:13px;text-decoration:none}
+.v9 .visit-draft .draft-actions button{flex:1}
+.v9 .visit-draft .draft-actions .draft-open{color:#4c3122;border:1px solid #98755a;border-radius:100px;background:none;padding:10px 16px;display:flex;align-items:center}
+.v9 .visit-draft textarea{display:block;width:100%;resize:vertical;min-height:125px;margin-top:15px;padding:12px;border:1px solid #b8a18b;border-radius:10px;background:#fffdf7;color:#35251f;font:15px/1.55 Arial,sans-serif}
+.v9 .visit-draft textarea[hidden]{display:none}
+.v9 .visit-draft-status{min-height:0;font-size:13px;color:#4c6243;margin:8px 0 0}
+.v9 .visit-draft-status:empty{display:none}
+.v9 .visit-draft .draft-note{font-size:12px;color:#665145;margin-top:12px;margin-bottom:0}
+@media(max-width:1050px) and (min-width:761px){
+  .v9 .cinema-v11 .entry-portal{width:39vw;right:3.3vw;top:17%;bottom:15%}
+  .v9 .cinema-v11 .cinema-content{left:5vw;max-width:56%;bottom:17%}
+  .v9 .cinema-v11 h1{font-size:clamp(60px,8.1vw,85px)}
+  .v9 .cinema-v11 .entry-toggle{right:3.3vw}
+}
+@media(max-width:760px){
+  .v9 .cinema.cinema-v11{min-height:610px;height:calc(100svh - 60px);max-height:1000px}
+  .v9 .cinema-v11 .entry-portal{inset:0;width:100%;border:0;border-radius:0;box-shadow:none;transform:none;background-position:center 50%}
+  .v9 .cinema-v11 .entry-portal:after{background:linear-gradient(0deg,#21150eea 0,#21150eb0 43%,#21150e28 74%,#21150e17 85%,#21150e68)}
+  .v9 .cinema-v11 .entry-video{object-position:50% 50%}
+  .v9 .cinema-v11 .entry-photo-caption{display:none}
+  .v9 .cinema-v11 .cinema-shade,.v9 .cinema-v11.is-inside .cinema-shade{background:linear-gradient(0deg,#26180ee8 0%,#26180e97 40%,transparent 92%)}
+  .v9 .cinema-v11 .cinema-content{left:6%;right:6%;bottom:19%;max-width:none}
+  .v9 .cinema-v11 h1{font-size:clamp(48px,12.5vw,75px);line-height:.88;margin:13px 0 15px}
+  .v9 .cinema-v11 .hero-sign img{height:clamp(80px,11vh,108px);max-width:98px}
+  .v9 .cinema-v11 .cinema-content p{font-size:16px}
+  .v9 .cinema-v11 .cinema-actions{gap:14px}
+  .v9 .cinema-v11 .cinema-bottom{bottom:10px;left:6%;right:6%;justify-content:space-between}
+  .v9 .cinema-v11 .film-timeline{position:static;transform:none;gap:6px}
+  .v9 .cinema-v11 .film-timeline .track{display:none}
+  .v9 .cinema-v11 .entry-toggle{right:6%;bottom:59px;padding:5px 6px 5px 12px}
+  .v9 .cinema-v11 .entry-toggle span:last-child{height:29px;width:29px}
+  .v9 .cinema-v11 .entry-toggle{font-size:11px}
+  .v9 .cinema-v11.is-inside .entry-portal{transform:scale(1.035)}
+  .v9 .nav .language-switch a{height:38px;width:31px}
+  .v9 .nav{gap:7px}
+  .v9 .subhero h1{font-size:clamp(46px,11vw,68px)}
+  .v9 .booking{gap:28px}
+}
+@media(max-width:359px){
+  .v9 .cinema-v11 .cinema-actions .gold-button{gap:8px;padding-inline:11px}
+  .v9 .cinema-v11 .cinema-content h1{font-size:45px}
+  .v9 .nav .brand{font-size:15px}
+  .v9 .nav .language-switch a{width:28px}
+  .v9 .visit-draft-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .v9 .cinema-v11 .entry-portal,.v9 .cinema-v11.is-inside .entry-portal{transition:none;transform:none}
+  .v9 .ribbon>div{animation:none}
+}

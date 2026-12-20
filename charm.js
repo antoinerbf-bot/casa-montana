@@ -51,3 +51,112 @@ const track=document.querySelector('.stroll-track'),section=document.querySelect
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+/* V11 — art-directed entrance and a client-side visit request.
+   Booking is not submitted or confirmed; the guest copies the message and sends it themselves. */
+(()=>{
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData=!!navigator.connection?.saveData;
+  const lang=document.documentElement.lang;
+  function entrance(){
+    const hero=document.querySelector('.cinema-v11'), portal=hero?.querySelector('.entry-portal'), video=hero?.querySelector('.entry-video'), toggle=hero?.querySelector('.entry-toggle'), film=hero?.querySelector('#casa-film'), filmToggle=hero?.querySelector('#film-toggle');
+    if(!hero||!portal||!video||!toggle||!film)return;
+    let inside=false, automatic=!reduced&&!saveData, visible=true, paused=false, timer=0, done=false;
+    const caption=toggle.querySelector('span');
+    toggle.hidden=false;
+    const clear=()=>{clearTimeout(timer);timer=0;};
+    function showInside(value){
+      clear();inside=value;hero.classList.toggle('is-inside',inside);
+      caption.textContent=inside?toggle.dataset.exterior:toggle.dataset.interior;
+      if(inside)video.pause();
+      else if(!reduced&&!saveData&&!paused&&visible){video.currentTime=0;video.play().catch(()=>{});}
+    }
+    function schedule(){
+      clear();
+      if(automatic&&visible&&!inside&&!paused&&done)timer=setTimeout(()=>{automatic=false;showInside(true)},1800);
+    }
+    video.addEventListener('ended',()=>{done=true;schedule()});
+    toggle.addEventListener('click',()=>{automatic=false;showInside(!inside)});
+    if(filmToggle)filmToggle.addEventListener('click',()=>{
+      paused=film.paused;
+      if(paused){clear();video.pause()}
+      else if(!inside&&visible){if(video.ended)schedule();else video.play().catch(()=>{})}
+    });
+    if('IntersectionObserver' in window){
+      const io=new IntersectionObserver(es=>{
+        visible=es[0].isIntersecting;
+        if(!visible){clear();video.pause()}
+        else if(!inside&&!paused&&!reduced&&!saveData){if(done)schedule();else video.play().catch(()=>{})}
+      },{threshold:.35});io.observe(hero);
+    }
+    if(automatic){video.muted=true;video.play().catch(()=>{});}
+    if(!reduced&&matchMedia('(pointer:fine) and (min-width:761px)').matches){
+      hero.addEventListener('pointermove',e=>{
+        if(inside)return;
+        const r=hero.getBoundingClientRect();
+        portal.style.setProperty('--entry-y',((e.clientX-r.left)/r.width-.5)*3+'deg');
+        portal.style.setProperty('--entry-x',(.5-(e.clientY-r.top)/r.height)*2+'deg');
+      },{passive:true});
+      hero.addEventListener('pointerleave',()=>{portal.style.setProperty('--entry-y','0deg');portal.style.setProperty('--entry-x','0deg')});
+    }
+  }
+  const dict={
+    fr:{title:'Préparer ma demande',intro:'Composez votre message, puis envoyez-le à l’équipe sur Instagram.',people:'Personnes',date:'Date souhaitée',time:'Heure souhaitée',occasion:'Occasion',options:['Choisir','Entre amis','À deux','Après le travail','Autre occasion'],copy:'Copier la demande',open:'Ouvrir Instagram ↗',preview:'Votre message à copier',success:'Message copié ! Ouvrez Instagram pour l’envoyer.',manual:'Sélectionnez et copiez le message ci-dessous, puis ouvrez Instagram.',note:'Aucune donnée n’est envoyée par ce formulaire. La disponibilité reste à confirmer par l’équipe.',message:(n,d,t,o)=>`Bonjour Casa Montana ! Je souhaiterais organiser une visite pour ${n} personne${n>1?'s':''}, le ${d} à ${t}${o?' ('+o+')':''}. Auriez-vous de la disponibilité ? Merci et à bientôt !`},
+    en:{title:'Prepare my request',intro:'Compose your message, then send it to the team on Instagram.',people:'Guests',date:'Preferred date',time:'Preferred time',occasion:'Occasion',options:['Choose','With friends','Just two','After work','Other occasion'],copy:'Copy my request',open:'Open Instagram ↗',preview:'Your message to copy',success:'Message copied! Open Instagram to send it.',manual:'Select and copy the message below, then open Instagram.',note:'This form does not send any data. Availability must be confirmed by the team.',message:(n,d,t,o)=>`Hello Casa Montana! I would like to plan a visit for ${n} guest${n>1?'s':''} on ${d} at ${t}${o?' ('+o+')':''}. Would you have availability? Thank you!`},
+    ga:{title:'Ullmhaigh m’iarratas',intro:'Ullmhaigh do theachtaireacht, ansin seol chuig an bhfoireann ar Instagram í.',people:'Aíonna',date:'Dáta inmhianaithe',time:'Am inmhianaithe',occasion:'Ócáid',options:['Roghnaigh','Le cairde','Beirt le chéile','Tar éis na hoibre','Ócáid eile'],copy:'Cóipeáil m’iarratas',open:'Oscail Instagram ↗',preview:'Do theachtaireacht le cóipeáil',success:'Cóipeáladh an teachtaireacht! Oscail Instagram lena seoladh.',manual:'Roghnaigh agus cóipeáil an teachtaireacht thíos, ansin oscail Instagram.',note:'Ní sheoltar aon sonraí leis an bhfoirm seo. Caithfidh an fhoireann infhaighteacht a dheimhniú.',message:(n,d,t,o)=>`Dia daoibh, Casa Montana! Ba mhaith liom cuairt a phleanáil do ${n} aoi ar ${d} ag ${t}${o?' ('+o+')':''}. An mbeadh áit ar fáil? Go raibh maith agaibh!`}
+  };
+  function planner(){
+    const book=document.querySelector('.booking'),old=document.querySelector('#booking-form'),t=dict[lang];
+    if(!book||!old||!t||window.CASA_BOOKING_API===true||book.querySelector('.visit-draft'))return;
+    const section=document.createElement('div');section.className='visit-draft';
+    const h=document.createElement('h3');h.textContent=t.title;
+    const p=document.createElement('p');p.textContent=t.intro;
+    const form=document.createElement('form');form.setAttribute('aria-label',t.title);
+    const grid=document.createElement('div');grid.className='visit-draft-grid';
+    function field(name,label,type){
+      const wrap=document.createElement('div'),lab=document.createElement('label'),input=document.createElement(type==='select'?'select':'input');
+      lab.htmlFor='visit-draft-'+name;lab.textContent=label;input.id=lab.htmlFor;input.name=name;if(type!=='select')input.type=type;
+      wrap.append(lab,input);grid.append(wrap);return input;
+    }
+    const guests=field('guests',t.people,'number');guests.min=1;guests.max=20;guests.value=2;guests.required=true;guests.inputMode='numeric';
+    const date=field('date',t.date,'date');date.required=true;
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+    date.min=parts.year+'-'+parts.month+'-'+parts.day;
+    const time=field('time',t.time,'time');time.required=true;
+    const occasion=field('occasion',t.occasion,'select');
+    const keys=['','amis','deux','afterwork','occasion'];
+    keys.forEach((key,i)=>{const option=document.createElement('option');option.value=key;option.textContent=t.options[i];occasion.append(option)});
+    const q=new URLSearchParams(location.search).get('occasion');if(keys.includes(q))occasion.value=q;
+    const actions=document.createElement('div');actions.className='draft-actions';
+    const copy=document.createElement('button');copy.className='pill';copy.type='submit';copy.textContent=t.copy;
+    const instagram=document.createElement('a');instagram.className='draft-open';instagram.href='https://www.instagram.com/casa.montana.wavre/';instagram.target='_blank';instagram.rel='noopener noreferrer';instagram.textContent=t.open;
+    actions.append(copy,instagram);
+    const preview=document.createElement('textarea');preview.hidden=true;preview.readOnly=true;preview.setAttribute('aria-label',t.preview);
+    const status=document.createElement('p');status.className='visit-draft-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+    const note=document.createElement('p');note.className='draft-note';note.textContent=t.note;
+    form.append(grid,actions,preview,status,note);section.append(h,p,form);old.after(section);
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const n=Number(guests.value);
+      const formatted=new Intl.DateTimeFormat(lang==='ga'?'ga-IE':lang==='en'?'en-GB':'fr-BE',{dateStyle:'long',timeZone:'UTC'}).format(new Date(date.value+'T12:00:00Z'));
+      preview.value=t.message(n,formatted,time.value,occasion.value?occasion.options[occasion.selectedIndex].textContent:'');
+      preview.hidden=false;
+      try{if(!navigator.clipboard)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(preview.value);status.textContent=t.success}
+      catch{preview.focus();preview.select();status.textContent=t.manual}
+    });
+  }
+  function menuObserver(){
+    const links=[...document.querySelectorAll('.menu-jump a[href^="#"]')];
+    if(!links.length||!('IntersectionObserver' in window))return;
+    const observer=new IntersectionObserver(entries=>{
+      const active=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(active)links.forEach(a=>{if(a.hash===('#'+active.target.id))a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    },{rootMargin:'-20% 0px -54% 0px',threshold:0});
+    links.forEach(a=>{const section=document.getElementById(a.hash.slice(1));if(section)observer.observe(section)});
+  }
+  function boot(){entrance();planner();menuObserver();
+    const nav=document.querySelector('.nav'),menu=nav?.querySelector('.menu'),links=nav?.querySelector('.navlinks');
+    if(nav&&menu&&links)document.addEventListener('click',e=>{if(links.classList.contains('open')&&!nav.contains(e.target)){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();

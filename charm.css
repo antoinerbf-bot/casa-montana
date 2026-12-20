@@ -440,4 +440,4 @@ html[lang=ga] .cinema-content p{max-width:580px}html[lang=ga] .navlinks a{white-
  .v9 .hours-actions,.v9 .booking-direct{gap:8px}
 }
 .v9 .footer .footer-phone{font-weight:600;font-variant-numeric:tabular-nums}
-.v9 .navlinks a[aria-current="page"]:after{transform:scaleX(1)}
+.v9 .hours-card .micro,.v9 .booking .copy>.micro{text-transform:none;letter-spacing:normal;font-weight:400;font-size:14px;line-height:1.55}

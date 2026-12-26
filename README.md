@@ -41,6 +41,7 @@ npm run images
 | `ADMIN_TOKEN` | Jeton `Authorization: Bearer …` pour `GET /api/admin/reservations` | vide (endpoint désactivé) |
 | `DATA_DIR` | Dossier de stockage des demandes (`reservations.jsonl`) | `./data` |
 | `RESERVATION_WEBHOOK_URL` | URL appelée en POST JSON à chaque nouvelle demande (Slack, Make, n8n, e-mail…) | vide |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Stockage durable des demandes sur Upstash Redis (recommandé sur Vercel, sans dépendance npm) | vide (stockage fichier local ou `/tmp` sur Vercel) |
 | `VITE_SITE_URL` / `SITE_URL` | URL publique utilisée à la compilation pour canonical, Open Graph, JSON-LD, sitemap, robots | `https://casa-montana.example` |
 
 Aucun secret n'est écrit dans le code. Ne jamais committer de fichier `.env`. Un modèle est fourni dans `.env.example`.
@@ -88,7 +89,7 @@ Aucun secret n'est écrit dans le code. Ne jamais committer de fichier `.env`. U
 - Validation serveur : créneau réellement ouvert (horaires, fermetures, délai de 60 min, 60 jours à l'avance), 1 à 12 personnes en ligne (au-delà : `group: true`), e-mail ou téléphone, consentement obligatoire.
 - Anti-abus : pot de miel `website`, limitation à 6 demandes / 10 min / IP, idempotence par `requestId` (même `requestId` → même référence, pas de doublon).
 - Réponses : `201 { ok: true, reference: "CM-AAAAMMJJ-XXXX", status: "demande_enregistree" }` ; `200` avec `duplicate: true` ; `422 { ok: false, error, fields }` ; `429` ; `400`.
-- Stockage : `data/reservations.jsonl` (une ligne JSON par demande). Aucun e-mail n'est envoyé par le serveur : brancher `RESERVATION_WEBHOOK_URL` ou consulter les demandes.
+- Stockage : `data/reservations.jsonl` (une ligne JSON par demande). Si `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` sont définis, les demandes sont enregistrées durablement dans Upstash Redis (clé `casa-montana:reservations`) et `GET /api/admin/reservations` les lit depuis Redis. Aucun e-mail n'est envoyé par le serveur : brancher `RESERVATION_WEBHOOK_URL` ou consulter les demandes.
 - Administration : `GET /api/admin/reservations` avec `Authorization: Bearer $ADMIN_TOKEN` (renvoie `{ ok, count, reservations }`).
 - `GET /api/health` → `{ "ok": true, "service": "casa-montana" }`.
 

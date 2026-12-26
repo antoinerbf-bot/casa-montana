@@ -85,7 +85,11 @@ Projet Vercel : `antoinerbf-bots-projects/casa-montana` → **https://casa-monta
 - `api/health.mjs`, `api/reservations.mjs`, `api/admin/reservations.mjs` : fonctions serverless qui appellent la même logique que le serveur Node (`server/vercel-api.mjs` → `server/index.mjs`). `server/index.mjs` ne démarre pas de serveur HTTP quand `VERCEL` est défini.
 - Variable d'environnement de production : `VITE_SITE_URL=https://casa-montana.vercel.app`.
 - Déployer : `vercel --prod --yes` depuis la racine du projet.
-- **Limite importante** : sur Vercel, le stockage `/tmp` n'est pas durable (les demandes peuvent disparaître). Définir `RESERVATION_WEBHOOK_URL` dans les variables du projet pour recevoir chaque demande (Make, n8n, Zapier…), ou héberger `server/index.mjs` sur un serveur Node (section 3) pour un stockage `reservations.jsonl` permanent.
+- **Stockage des demandes** : sur Vercel, le disque `/tmp` n'est pas durable (les demandes peuvent disparaître). Solutions :
+  - **Recommandé** : créer une base Upstash Redis (offre gratuite) et définir `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` dans les variables du projet. Les demandes sont alors enregistrées dans Redis (clé `casa-montana:reservations`, 90 jours de déduplication par `requestId`) et consultables via `GET /api/admin/reservations` avec `ADMIN_TOKEN`.
+  - Ou définir `RESERVATION_WEBHOOK_URL` pour recevoir chaque demande (Make, n8n, Zapier…).
+  - Ou héberger `server/index.mjs` sur un serveur Node (section 3) pour un stockage `reservations.jsonl` permanent.
+- Déploiement automatique : le dépôt GitHub `antoinerbf-bot/casa-montana` est relié au projet ; chaque push sur `main` déclenche un déploiement de production.
 - Domaine propre : Vercel → Project Settings → Domains → ajouter `www.domaine.be`, puis `VITE_SITE_URL=https://www.domaine.be` et redéployer.
 
 Un hébergement purement statique (sans les fonctions `api/`) ferait fonctionner le site, mais pas le formulaire de réservation.

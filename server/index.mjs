@@ -18,6 +18,24 @@ const HOST = process.env.HOST || '127.0.0.1';
 const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/casa-montana' : path.join(ROOT, 'data'));
 const RESERVATIONS_FILE = path.join(DATA_DIR, 'reservations.jsonl');
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
+// Stockage durable optionnel (recommandé sur Vercel) : Upstash Redis via son API REST, sans dépendance.
+// Si UPSTASH_REDIS_REST_URL et UPSTASH_REDIS_REST_TOKEN sont définis, les demandes y sont enregistrées.
+const UPSTASH_URL = (process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/+$/, '');
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+const DURABLE_STORAGE = Boolean(UPSTASH_URL && UPSTASH_TOKEN);
+const RESERVATIONS_KEY = 'casa-montana:reservations';
+const requestKey = (id) => `casa-montana:request:${id}`;
+async function upstash(command) {
+  const res = await fetch(UPSTASH_URL, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${UPSTASH_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(command),
+  });
+  if (!res.ok) throw new Error(`Upstash HTTP ${res.status}`);
+  const data = await res.json();
+  if (data.error) throw new Error(`Upstash: ${data.error}`);
+  return data.result;
+}
 
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'business.json'), 'utf8'));
 const R = config.reservation;
@@ -209,6 +227,15 @@ async function handleApi(req, res, url) {
       return sendJson(res, 200, { ok: true, reference: 'CM-000000-0000', status: 'demande_enregistree' });
     }
     const requestId = typeof body.requestId === 'string' ? body.requestId.trim().slice(0, 80) : '';
+    if (requestId && !seenRequests.has(requestId) && DURABLE_STORAGE) {
+      // Sur Vercel, chaque instance a sa propre mémoire : on vérifie aussi le stockage durable.
+      try {
+        const ref = await upstash(['GET', requestKey(requestId)]);
+        if (ref) seenRequests.set(requestId, ref);
+      } catch (err) {
+        console.error('[reservations] lecture Upstash impossible', err.message);
+      }
+    }
     if (requestId && seenRequests.has(requestId)) {
       return sendJson(res, 200, { ok: true, reference: seenRequests.get(requestId), status: 'demande_enregistree', duplicate: true });
     }
@@ -235,6 +262,16 @@ async function handleApi(req, res, url) {
       consent: true,
       source: 'site_web',
     };
+    if (DURABLE_STORAGE) {
+      try {
+        await upstash(['SET', requestKey(record.requestId), reference, 'EX', String(90 * 24 * 3600)]);
+        await upstash(['RPUSH', RESERVATIONS_KEY, JSON.stringify(record)]);
+      } catch (err) {
+        console.error('[reservations] enregistrement Upstash impossible', err.message);
+        return sendJson(res, 503, { ok: false, error: 'Le service de demande est momentanément indisponible. Merci de réessayer dans quelques minutes ou de nous écrire sur Instagram.' });
+      }
+    }
+    // Copie locale (serveur Node) ou temporaire (Vercel) en complément.
     fs.appendFileSync(RESERVATIONS_FILE, JSON.stringify(record) + '\n', { encoding: 'utf8', mode: 0o600 });
     seenRequests.set(record.requestId, reference);
 
@@ -254,6 +291,18 @@ async function handleApi(req, res, url) {
     const auth = req.headers.authorization || '';
     if (auth !== `Bearer ${ADMIN_TOKEN}`) return sendJson(res, 401, { ok: false, error: 'Non autorisé.' });
     const list = [];
+    if (DURABLE_STORAGE) {
+      try {
+        const rows = await upstash(['LRANGE', RESERVATIONS_KEY, '0', '-1']);
+        for (const row of Array.isArray(rows) ? rows : []) {
+          try { list.push(typeof row === 'string' ? JSON.parse(row) : row); } catch { /* ligne ignorée */ }
+        }
+        return sendJson(res, 200, { ok: true, count: list.length, reservations: list });
+      } catch (err) {
+        console.error('[reservations] lecture Upstash impossible', err.message);
+        return sendJson(res, 502, { ok: false, error: 'Stockage des demandes momentanément indisponible.' });
+      }
+    }
     if (fs.existsSync(RESERVATIONS_FILE)) {
       for (const line of fs.readFileSync(RESERVATIONS_FILE, 'utf8').split('\n')) {
         if (!line.trim()) continue;

@@ -42,7 +42,7 @@ npm run images
 | `DATA_DIR` | Dossier de stockage des demandes (`reservations.jsonl`) | `./data` |
 | `RESERVATION_WEBHOOK_URL` | URL appelée en POST JSON à chaque nouvelle demande (Slack, Make, n8n, e-mail…) | vide |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Stockage durable des demandes sur Upstash Redis (recommandé sur Vercel, sans dépendance npm) | vide (stockage fichier local ou `/tmp` sur Vercel) |
-| `VITE_SITE_URL` / `SITE_URL` | URL publique utilisée à la compilation pour canonical, Open Graph, JSON-LD, sitemap, robots | `https://casa-montana.example` |
+| `VITE_SITE_URL` / `SITE_URL` | URL publique utilisée à la compilation pour canonical, Open Graph, JSON-LD, sitemap, robots | `https://casa-montana.vercel.app` |
 
 Aucun secret n'est écrit dans le code. Ne jamais committer de fichier `.env`. Un modèle est fourni dans `.env.example`.
 

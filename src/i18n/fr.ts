@@ -544,22 +544,21 @@ export const fr = {
       crumb: 'Mentions légales',
       alt: 'Luminaires en rotin de Casa Montana',
     },
-    note: 'Informations à valider avant la mise en ligne : les mentions ci-dessous reprennent les données d’entreprise fournies par l’établissement. La dénomination de l’hébergeur et l’adresse de contact officielle sont à confirmer avant publication.',
+    note: 'Les mentions ci-dessous reprennent les données d’entreprise fournies par l’établissement.',
     sections: [
       {
         id: 'editeur',
         title: 'Éditeur du site',
         paragraphs: [
           'Le présent site est édité par {company}, société belge dont le siège est situé {address}, {country}. Numéro d’entreprise : {enterprise}. Le nom commercial utilisé est {name}.',
-          'Responsable de la publication : à confirmer avant publication. Contact : via le formulaire de réservation du site ou par message direct sur Instagram ({instagram}).',
+          'Responsable de la publication : {company}. Contact : via le formulaire de réservation du site ou par message direct sur Instagram ({instagram}).',
         ],
       },
       {
         id: 'hebergement',
         title: 'Hébergement',
         paragraphs: [
-          'Ce site est destiné à être hébergé sur un serveur Node.js compatible (par exemple un hébergement cPanel/O2Switch ou une plateforme de déploiement).',
-          'Hébergeur définitif : à compléter avant publication (nom, adresse, site internet et numéro d’entreprise de l’hébergeur).',
+          'Ce site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).',
         ],
       },
       {
@@ -603,7 +602,7 @@ export const fr = {
       crumb: 'Confidentialité',
       alt: 'Enseigne Casa Montana entourée de plantes',
     },
-    note: 'Modèle adapté à une entreprise belge (RGPD et législation belge sur la vie privée). Les coordonnées de contact du délégué ou du responsable de traitement sont à confirmer avant publication.',
+    note: 'Modèle adapté à une entreprise belge (RGPD et législation belge sur la vie privée).',
     sections: [
       {
         id: 'responsable',

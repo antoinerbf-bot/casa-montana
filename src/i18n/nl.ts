@@ -539,22 +539,21 @@ export const nl: Dict = {
       crumb: 'Wettelijke vermeldingen',
       alt: 'Rotan lampen van Casa Montana',
     },
-    note: 'Informatie te valideren voor publicatie: de vermeldingen hieronder gebruiken de bedrijfsgegevens die de zaak heeft bezorgd. De naam van de host en het officiële contactadres moeten voor publicatie bevestigd worden.',
+    note: 'De vermeldingen hieronder gebruiken de bedrijfsgegevens die de zaak heeft bezorgd.',
     sections: [
       {
         id: 'editeur',
         title: 'Uitgever van de site',
         paragraphs: [
           'Deze site wordt uitgegeven door {company}, een Belgische vennootschap met zetel in {address}, {country}. Ondernemingsnummer: {enterprise}. De gebruikte handelsnaam is {name}.',
-          'Verantwoordelijke uitgever: te bevestigen voor publicatie. Contact: via het reserveringsformulier op de site of via een direct bericht op Instagram ({instagram}).',
+          'Verantwoordelijke uitgever: {company}. Contact: via het reserveringsformulier op de site of via een direct bericht op Instagram ({instagram}).',
         ],
       },
       {
         id: 'hebergement',
         title: 'Hosting',
         paragraphs: [
-          'Deze site is bedoeld om gehost te worden op een compatibele Node.js-server (bijvoorbeeld cPanel/O2Switch-hosting of een deploymentplatform).',
-          'Definitieve host: aan te vullen voor publicatie (naam, adres, website en ondernemingsnummer van de host).',
+          'Deze site wordt gehost door Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, Verenigde Staten (vercel.com).',
         ],
       },
       {
@@ -598,7 +597,7 @@ export const nl: Dict = {
       crumb: 'Privacy',
       alt: 'Casa Montana-bord omringd door planten',
     },
-    note: 'Model aangepast aan een Belgische onderneming (AVG en de Belgische privacywetgeving). De contactgegevens van de functionaris of verwerkingsverantwoordelijke moeten voor publicatie bevestigd worden.',
+    note: 'Model aangepast aan een Belgische onderneming (AVG en de Belgische privacywetgeving).',
     sections: [
       {
         id: 'responsable',

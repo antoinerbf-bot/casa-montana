@@ -68,7 +68,7 @@ export const ROUTES: RouteMeta[] = [
   },
 ];
 
-export const DEFAULT_SITE_URL = 'https://casa-montana.example';
+export const DEFAULT_SITE_URL = 'https://casa-montana.vercel.app';
 
 export function getSiteUrl(): string {
   let url = DEFAULT_SITE_URL;

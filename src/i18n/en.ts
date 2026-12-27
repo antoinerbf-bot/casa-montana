@@ -539,22 +539,21 @@ export const en: Dict = {
       crumb: 'Legal notice',
       alt: 'Rattan lamps at Casa Montana',
     },
-    note: 'Information to validate before going live: the notice below uses the company data provided by the venue. The host name and official contact address must be confirmed before publication.',
+    note: 'The notice below uses the company data provided by the venue.',
     sections: [
       {
         id: 'editeur',
         title: 'Website publisher',
         paragraphs: [
           'This website is published by {company}, a Belgian company with its registered office at {address}, {country}. Company number: {enterprise}. The trading name used is {name}.',
-          'Publication manager: to be confirmed before publication. Contact: via the booking form on the site or by direct message on Instagram ({instagram}).',
+          'Publication manager: {company}. Contact: via the booking form on the site or by direct message on Instagram ({instagram}).',
         ],
       },
       {
         id: 'hebergement',
         title: 'Hosting',
         paragraphs: [
-          'This site is intended to be hosted on a compatible Node.js server (for example cPanel/O2Switch hosting or a deployment platform).',
-          'Final host: to be completed before publication (name, address, website and company number of the host).',
+          'This website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States (vercel.com).',
         ],
       },
       {
@@ -598,7 +597,7 @@ export const en: Dict = {
       crumb: 'Privacy',
       alt: 'Casa Montana sign surrounded by plants',
     },
-    note: 'Template adapted to a Belgian company (GDPR and Belgian privacy law). The contact details of the data protection officer or controller must be confirmed before publication.',
+    note: 'Template adapted to a Belgian company (GDPR and Belgian privacy law).',
     sections: [
       {
         id: 'responsable',

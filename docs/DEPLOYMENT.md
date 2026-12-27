@@ -83,7 +83,7 @@ Projet Vercel : `antoinerbf-bots-projects/casa-montana` → **https://casa-monta
 
 - `vercel.json` : build `npm run build`, sortie `dist/`, `trailingSlash: false`, en-têtes de cache et de sécurité, configuration des fonctions de `api/`.
 - `api/health.mjs`, `api/reservations.mjs`, `api/admin/reservations.mjs` : fonctions serverless qui appellent la même logique que le serveur Node (`server/vercel-api.mjs` → `server/index.mjs`). `server/index.mjs` ne démarre pas de serveur HTTP quand `VERCEL` est défini.
-- Variable d'environnement de production : `VITE_SITE_URL=https://casa-montana.vercel.app`.
+- Variables d'environnement de production : `VITE_SITE_URL=https://casa-montana.vercel.app` et `ADMIN_TOKEN` (secret, pour `GET /api/admin/reservations` ; une copie locale est dans `data/admin-token.txt`, hors dépôt).
 - Déployer : `vercel --prod --yes` depuis la racine du projet.
 - **Stockage des demandes** : sur Vercel, le disque `/tmp` n'est pas durable (les demandes peuvent disparaître). Solutions :
   - **Recommandé** : créer une base Upstash Redis (offre gratuite) et définir `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` dans les variables du projet. Les demandes sont alors enregistrées dans Redis (clé `casa-montana:reservations`, 90 jours de déduplication par `requestId`) et consultables via `GET /api/admin/reservations` avec `ADMIN_TOKEN`.
@@ -98,11 +98,11 @@ Un hébergement purement statique (sans les fonctions `api/`) ferait fonctionner
 
 - [ ] `docs/CONTENU-A-CONFIRMER.md` : lignes 1 à 12 au minimum validées.
 - [x] Logo officiel en place, `npm run build` relancé.
-- [ ] `VITE_SITE_URL` = domaine réel ; vérifier `dist/sitemap.xml`, `dist/robots.txt`, canonical et `og:url` sur `/`.
+- [x] `VITE_SITE_URL` = adresse réelle : `https://casa-montana.vercel.app` (vérifier `dist/sitemap.xml`, `dist/robots.txt`, canonical et `og:url` sur `/`). À mettre à jour si un domaine propre est ajouté.
 - [ ] HTTPS actif, redirection HTTP → HTTPS.
-- [ ] `ADMIN_TOKEN` fort et gardé hors dépôt ; `DATA_DIR` persistant et sauvegardé.
+- [ ] `ADMIN_TOKEN` fort et gardé hors dépôt ; `DATA_DIR` persistant et sauvegardé. Sur Vercel : `ADMIN_TOKEN` est déjà configuré ; le stockage durable reste à brancher (Upstash ou webhook).
 - [ ] Canal de réception des demandes testé (webhook ou consultation admin) ; envoi réel d'une demande test puis suppression de la ligne dans `reservations.jsonl`.
-- [ ] `mentions-legales` : hébergeur et responsable de la publication complétés.
+- [x] `mentions-legales` : hébergeur (Vercel Inc.) et responsable de la publication (CASA MONTANA SRL) complétés.
 - [ ] Test sur un vrai mobile : barre fixe « La carte / Réserver / Itinéraire », menu, formulaire.
 - [ ] GA4 : identifiant renseigné ou laissé vide (aucun script chargé dans ce cas).
 - [ ] Avertir l'établissement que la table n'est jamais confirmée automatiquement par le site.

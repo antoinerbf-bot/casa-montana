@@ -10,7 +10,7 @@ Le site est en ligne sur Vercel : **https://casa-montana.vercel.app** (voir sect
 ## 1. Préparer la configuration
 
 - Renseigner les informations validées dans `config/business.json` (voir `docs/CONTENU-A-CONFIRMER.md`).
-- Remplacer le logo provisoire par le fichier officiel, puis régénérer les déclinaisons.
+- Logo officiel : `public/brand/logo-master.png` et ses déclinaisons sont déjà en place. En cas de nouveau fichier : `node scripts/brand-assets.mjs --from <fichier carré>` puis `npm run brand`.
 - Définir l'URL réelle au moment du build : `VITE_SITE_URL=https://www.domaine.be` (canonical, Open Graph, JSON-LD, sitemap, robots).
 
 ## 2. Construire
@@ -97,7 +97,7 @@ Un hébergement purement statique (sans les fonctions `api/`) ferait fonctionner
 ## 5. Checklist avant mise en ligne
 
 - [ ] `docs/CONTENU-A-CONFIRMER.md` : lignes 1 à 12 au minimum validées.
-- [ ] Logo officiel en place, `npm run build` relancé.
+- [x] Logo officiel en place, `npm run build` relancé.
 - [ ] `VITE_SITE_URL` = domaine réel ; vérifier `dist/sitemap.xml`, `dist/robots.txt`, canonical et `og:url` sur `/`.
 - [ ] HTTPS actif, redirection HTTP → HTTPS.
 - [ ] `ADMIN_TOKEN` fort et gardé hors dépôt ; `DATA_DIR` persistant et sauvegardé.

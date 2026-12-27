@@ -149,7 +149,6 @@ export const nl: Dict = {
       ],
       scroll: 'Later gaan de mooie momenten verder',
       scrollAria: 'Scroll naar beneden',
-      ring: 'CASA MONTANA · ITALIAANSE APERITIVO · WAVRE · ',
       brandAlt: 'Logo Casa Montana',
     },
     marquee: ['Spritz', 'Vini', 'Antipasti', 'Musica', 'Amici', 'Aperitivo'],
@@ -562,7 +561,7 @@ export const nl: Dict = {
         id: 'creation',
         title: 'Creatie en ontwerp',
         paragraphs: [
-          'Artistieke leiding, ontwerp en ontwikkeling: {design}. Fotografie: {photos}. Het logo van {name} is eigendom van de zaak; de voorlopige versie op deze site is een fotografische uitsnede van het originele bord, in afwachting van het officiële bestand.',
+          'Artistieke leiding, ontwerp en ontwikkeling: {design}. Fotografie: {photos}. Het logo van {name} is eigendom van de zaak; elke reproductie of elk gebruik zonder toestemming is verboden.',
         ],
       },
       {

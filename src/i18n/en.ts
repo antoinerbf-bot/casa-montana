@@ -149,7 +149,6 @@ export const en: Dict = {
       ],
       scroll: 'Later, the good times go on',
       scrollAria: 'Scroll down to continue',
-      ring: 'CASA MONTANA · ITALIAN APERITIVO · WAVRE · ',
       brandAlt: 'Casa Montana logo',
     },
     marquee: ['Spritz', 'Vini', 'Antipasti', 'Musica', 'Amici', 'Aperitivo'],
@@ -562,7 +561,7 @@ export const en: Dict = {
         id: 'creation',
         title: 'Creation and design',
         paragraphs: [
-          'Art direction, design and development: {design}. Photography: {photos}. The {name} logo is the property of the venue; the provisional version used on this site is a photographic crop of the original sign, pending the official file.',
+          'Art direction, design and development: {design}. Photography: {photos}. The {name} logo is the property of the venue; any reproduction or use without permission is prohibited.',
         ],
       },
       {

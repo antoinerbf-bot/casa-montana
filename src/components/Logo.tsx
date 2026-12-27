@@ -8,8 +8,8 @@ interface LogoProps {
 }
 
 /**
- * Logo provisoire : photographie recadrée de l'enseigne originale (IMG_5158.jpeg).
- * À remplacer par le fichier vectoriel officiel avant mise en ligne (public/brand/).
+ * Logo officiel : médaillon rond « Casa Montana » (public/brand/logo-master.png).
+ * Les déclinaisons (logo-160/320/512/640.png) sont générées par `npm run brand`.
  */
 export function Logo({ variant = 'light', className = '', compact = false }: LogoProps) {
   const { t } = useI18n();
@@ -19,8 +19,8 @@ export function Logo({ variant = 'light', className = '', compact = false }: Log
         className="brand__mark"
         src={compact ? '/brand/logo-160.png' : '/brand/logo-320.png'}
         alt=""
-        width={compact ? 40 : 52}
-        height={compact ? 49 : 63}
+        width={compact ? 48 : 56}
+        height={compact ? 48 : 56}
       />
       <span className="brand__text">
         <span className="brand__name">Casa Montana</span>

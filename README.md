@@ -67,7 +67,7 @@ Aucun secret n'est écrit dans le code. Ne jamais committer de fichier `.env`. U
 - **Événements confirmés** : `src/data/events.ts` (`events: []` aujourd'hui). Ajouter un objet `{ id, title, date, startTime, endTime, description, image, imageAlt, bookingUrl }` ; il apparaît sur `/evenements`.
 - **Occasions** : `src/data/occasions.ts`.
 - **Photos de la galerie** : `src/data/photos.ts`. Les images proviennent de `scripts/images.config.mjs` → `npm run images`.
-- **Logo** : `public/brand/logo-provisoire.png` est un recadrage photographique provisoire de l'enseigne (`IMG_5158.jpeg`). Remplacer par le fichier officiel avant mise en ligne, puis régénérer `logo-160.png` / `logo-320.png` (ou adapter `Logo.tsx` / `Footer.tsx`).
+- **Logo** : logo officiel dans `public/brand/logo-master.png` (médaillon rond, 1024×1024, fond transparent). Déclinaisons générées par `npm run brand` : `logo-160/320/512/640.png`, `favicon-32/48.png`, `apple-touch-icon.png` (180×180) et l'image Open Graph. Pour changer de logo : `node scripts/brand-assets.mjs --from <fichier carré>` puis `npm run build`.
 - **Textes des pages** : `src/pages/*.tsx`, styles dans `src/styles/app.css`.
 - **Traductions** : `src/i18n/fr.ts` est la référence ; `src/i18n/en.ts` et `src/i18n/nl.ts` contiennent les versions anglaise et néerlandaise. Toute clé ajoutée dans `fr.ts` doit exister dans les deux autres langues (vérifié par TypeScript).
 
@@ -111,7 +111,7 @@ server/index.mjs            serveur statique + API (aucune dépendance)
 scripts/                    pipeline images, prérendu, téléchargement des originaux
 originals/                  89 photos originales (448 Mo, non servies, à conserver séparément)
 public/images/              312 fichiers AVIF/WebP générés
-public/brand/, public/og/   logo provisoire et image Open Graph 1200×630
+public/brand/, public/og/   logo officiel, ses déclinaisons et l'image Open Graph 1200×630
 src/pages/, src/components/ pages et composants
 src/data/                   menu, occasions, événements, photos, manifeste images
 src/lib/                    business, horaires, analytique
@@ -128,4 +128,4 @@ docs/                       livraison, déploiement, contenus à confirmer, inve
 
 ## État de la mise en ligne
 
-Le site est en ligne sur **https://casa-montana.vercel.app** (build avec `VITE_SITE_URL=https://casa-montana.vercel.app`). Le logo est provisoire et plusieurs informations doivent être confirmées : voir `docs/CONTENU-A-CONFIRMER.md`. Sans `RESERVATION_WEBHOOK_URL`, les demandes envoyées sur Vercel ne sont pas conservées durablement (voir `docs/DEPLOYMENT.md`, section 4).
+Le site est en ligne sur **https://casa-montana.vercel.app** (build avec `VITE_SITE_URL=https://casa-montana.vercel.app`). Le logo officiel est en place. Plusieurs informations doivent encore être confirmées : voir `docs/CONTENU-A-CONFIRMER.md`. Sans `RESERVATION_WEBHOOK_URL`, les demandes envoyées sur Vercel ne sont pas conservées durablement (voir `docs/DEPLOYMENT.md`, section 4).

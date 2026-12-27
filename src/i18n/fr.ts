@@ -154,7 +154,6 @@ export const fr = {
       ],
       scroll: 'Plus tard, les bons moments continuent',
       scrollAria: 'Faire défiler vers la suite',
-      ring: 'CASA MONTANA · APERITIVO ITALIANO · WAVRE · ',
       brandAlt: 'Logo Casa Montana',
     },
     marquee: ['Spritz', 'Vini', 'Antipasti', 'Musica', 'Amici', 'Aperitivo'],
@@ -567,7 +566,7 @@ export const fr = {
         id: 'creation',
         title: 'Création et conception',
         paragraphs: [
-          'Direction artistique, conception et développement : {design}. Photographies : {photos}. Le logo de {name} est la propriété de l’établissement ; la version provisoire utilisée sur ce site est un recadrage photographique de l’enseigne originale en attendant le fichier officiel.',
+          'Direction artistique, conception et développement : {design}. Photographies : {photos}. Le logo de {name} est la propriété de l’établissement ; toute reproduction ou utilisation sans autorisation est interdite.',
         ],
       },
       {

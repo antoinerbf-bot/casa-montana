@@ -14,7 +14,7 @@ export function Footer() {
         <div className="site-foot__top">
           <div>
             <div className="foot-brand">
-              <img className="foot-brand__logo" src="/brand/logo-320.png" alt={t.common.logoAlt} width={84} height={102} loading="lazy" />
+              <img className="foot-brand__logo" src="/brand/logo-320.png" alt={t.common.logoAlt} width={88} height={88} loading="lazy" />
               <p className="foot-brand__name">
                 Casa <em>Montana</em>
               </p>

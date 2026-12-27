@@ -9,7 +9,7 @@ Date des tests : 17 décembre 2026. Environnement : Windows, Node.js v26.13.1, n
 | TypeScript strict | `npx tsc --noEmit` | OK, 0 erreur |
 | Build complet | `npm run build` | OK : build client, build SSR, 10 routes prérendues (`/`, `/la-casa`, `/la-carte`, `/evenements`, `/galerie`, `/reservation`, `/contact`, `/mentions-legales`, `/confidentialite`, `/404`), `sitemap.xml`, `robots.txt` |
 | Poids du bundle | sortie Vite | JS ≈ 387 kB (gzip ≈ 117 kB), CSS ≈ 67 kB (gzip ≈ 14 kB) |
-| Images | `npm run images` | 312 fichiers AVIF + WebP créés dans `public/images/` (≈ 17 Mo), 46 originaux utilisés, logo 160/320 px et image OG 1200×630 générés |
+| Images | `npm run images` | 312 fichiers AVIF + WebP créés dans `public/images/` (≈ 17 Mo), 46 originaux utilisés, image OG 1200×630 générée. Logo officiel (27/12/2026) : `logo-master.png` 1024 px + déclinaisons 160/320/512/640, favicons 32/48, icône Apple 180 et image OG avec logo via `npm run brand` |
 
 ## 2. API de réservation (curl sur le serveur local)
 
@@ -72,7 +72,7 @@ Remarque : un premier essai d'envoi a échoué en `429` (limitation de débit d�
 - **Instagram** `@casa.montana.wavre` : profil public accessible (bio « L'arte di vivere all'italiana », « Spritz • Vini • Antipasti », « Live Music & Events », mise en avant EVENT/AGENDA). Utilisé pour le ton et les catégories confirmées. Les publications n'ont pas été archivées.
 - **Facebook** : la page `Casa.Montana.Wavre` n'a pas pu être consultée lors des tests (accès refusé) et l'URL fournie par un message de groupe était inutilisable ; l'URL retenue est donc à confirmer.
 - **Photos** : 89 fichiers originaux re-téléchargés depuis le lien SwissTransfer fourni (2 dossiers : Photo Flo 29, SELECTION CASA 60), inventoriés dans `docs/INVENTAIRE-PHOTOS.md`.
-- **Logo** : recadrage de l'enseigne photographiée `IMG_5158.jpeg` (provisoire).
+- **Logo** : logo officiel fourni par l'établissement le 27 décembre 2026 (image carrée 1600×1600), détouré en médaillon rond transparent.
 - Les horaires, le téléphone et l'e-mail n'ont pas été publiés depuis des sources tierces non validées.
 
 ## 6. Non testé / non mesuré
@@ -88,6 +88,6 @@ Remarque : un premier essai d'envoi a échoué en `429` (limitation de débit d�
 
 ## 7. Points d'attention
 
-- Le logo est provisoire et l'URL de site est un exemple : ne pas publier en l'état sans valider `docs/CONTENU-A-CONFIRMER.md`.
+- Le logo officiel est en place ; l'URL de site par défaut reste un exemple et plusieurs informations doivent être validées : voir `docs/CONTENU-A-CONFIRMER.md`.
 - Le dossier `originals/` (448 Mo) est exclu de Git via `.gitignore` ; il faut le conserver à part.
 - `data/` est exclu de Git et vide après nettoyage des tests.

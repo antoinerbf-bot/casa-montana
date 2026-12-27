@@ -8,6 +8,7 @@
     "dev": "vite",
     "dev:api": "node server/index.mjs --api-only",
     "images": "node scripts/optimize-images.mjs",
+    "brand": "node scripts/brand-assets.mjs",
     "build": "tsc --noEmit --skipLibCheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs",
     "start": "node server/index.mjs",
     "preview": "vite preview"

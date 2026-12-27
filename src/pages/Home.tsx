@@ -118,15 +118,7 @@ export default function Home() {
         <div className="hero__brand" aria-hidden="true">
           <Tilt max={12} lift={0}>
             <div className="brand-medallion">
-              <svg className="brand-medallion__ring" viewBox="0 0 200 200">
-                <defs>
-                  <path id="cm-ring-path" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" />
-                </defs>
-                <text>
-                  <textPath href="#cm-ring-path" startOffset="0" textLength="528" lengthAdjust="spacing">{t.home.hero.ring}</textPath>
-                </text>
-              </svg>
-              <img className="brand-medallion__logo" src="/brand/logo-320.png" alt="" width={320} height={371} />
+              <img className="brand-medallion__logo" src="/brand/logo-640.png" alt={t.home.hero.brandAlt} width={640} height={640} />
             </div>
           </Tilt>
         </div>

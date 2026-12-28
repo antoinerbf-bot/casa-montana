@@ -333,7 +333,7 @@ export const nl: Dict = {
       title2: 'tot leven komt.',
       sub: 'Liveconcerten, dj-sets, avonden met vrienden: muziek zit in het DNA van Casa Montana. Zo komt de Casa tot leven.',
       crumb: 'Avonden & muziek',
-      alt: 'Twee gitaristen live voor de houten vaten van Casa Montana',
+      alt: 'Twee gitaristen op het podium gezien vanuit het publiek bij Casa Montana',
     },
     note: {
       eyebrow: 'La Casa Live',
@@ -348,7 +348,7 @@ export const nl: Dict = {
       items: [
         { title: 'Liveconcerten', text: 'Muzikanten installeren zich tussen de vaten en spelen de nummers die iedereen kent. De zaal zingt mee, proost en vraagt om meer.', alt: 'Twee gitaristen live voor de vaten van Casa Montana' },
         { title: 'Dj-sets', text: 'Als de nacht valt, neemt de mengtafel over. Sets die de tafels in beweging brengen en de aperitivo tot laat laten duren.', alt: 'Dj met koptelefoon aan de mengtafel' },
-        { title: 'Avonden om te delen', text: 'Verjaardagen, afterworks, spontane reünies: de Casa is het ideale decor voor momenten die mensen samenbrengen.', alt: 'Publiek dat applaudisseert voor een liveband in een warme sfeer' },
+        { title: 'Avonden om te delen', text: 'Verjaardagen, afterworks, spontane reünies: de Casa is het ideale decor voor momenten die mensen samenbrengen. Voor een groep, een volle tafel of een privéavond helpt het team je om je avond te organiseren.', alt: 'Publiek dat applaudisseert voor een liveband in een warme sfeer' },
       ],
     },
     disclaimer: 'De foto’s hieronder werden genomen tijdens echte momenten bij Casa Montana. Ze illustreren de geest van onze avonden en vormen geen officieel programma.',
@@ -356,6 +356,36 @@ export const nl: Dict = {
       eyebrow: 'La Casa Live in beeld',
       title1: 'Op het podium,',
       title2: 'bij ons.',
+    },
+    privatisation: {
+      eyebrow: 'Groepen, vieringen & privéverhuur',
+      title1: 'Een avond alleen voor jullie,',
+      title2: 'in de Casa.',
+      lead: 'Verjaardag, afterwork, familiereünie of bedrijfsfeest: vertel ons wat je plant. Het team komt bij je terug met een voorstel op maat van jullie moment.',
+      cards: [
+        {
+          title: 'Avonden om te delen',
+          text: 'Kom je met vrienden, familie of collega’s? Reserveer je tafel online voor 1 tot 12 personen. Meer dan dat? Kies “Meer dan 12 personen” in het formulier: je aanvraag gaat rechtstreeks naar het team voor een voorstel op maat.',
+          points: [
+            'Van 1 tot 12 personen: online aanvraag, persoonlijk bevestigd door het team',
+            'Meer dan 12 personen: aanvraag op maat via het reserveringsformulier',
+            'Verjaardagen, afterworks, reünies: vermeld de gelegenheid en jullie wensen in het bericht',
+          ],
+        },
+        {
+          title: 'Privéverhuur',
+          text: 'Wil je je mensen samenbrengen in een eigen kader? De Casa kan gehuurd worden voor een privéavond. Stuur je aanvraag met de datum, het aantal personen en de sfeer die je wenst: we antwoorden met de details.',
+          points: [
+            'Privé-evenementen: verjaardagen, huwelijken, bedrijfsfeesten, lanceringen',
+            'Aanvraag via het reserveringsformulier of op Instagram',
+            'Datum, aantal personen, uren en formule: alles wordt geval per geval bekeken',
+            'Er worden geen prijzen online gepubliceerd',
+          ],
+        },
+      ],
+      note: 'Privéverhuur is mogelijk op aanvraag, afhankelijk van de beschikbaarheid van de Casa. Hoe eerder je schrijft, hoe beter we je avond kunnen voorbereiden.',
+      cta1: 'Privéverhuur aanvragen',
+      cta2: 'Stuur ons een bericht op Instagram',
     },
     cta: {
       title1: 'Een avond in het vooruitzicht',
@@ -369,7 +399,7 @@ export const nl: Dict = {
       title2: 'in beeld.',
       sub: 'Tafels die vollopen, glazen die omhooggaan, muzikanten die zich installeren: dit is het leven van Casa Montana, ter plaatse vastgelegd.',
       crumb: 'Galerij',
-      alt: 'Casa Montana-bord op een lichte muur, omringd door groen blad',
+      alt: 'De zaal van Casa Montana vol vrienden aan tafel voor muren vol kaders',
     },
     intro: {
       eyebrow: 'Het familiealbum',
@@ -704,7 +734,7 @@ export const nl: Dict = {
       vini: {
         title: 'Vini',
         subtitle: 'Wijnen',
-        imageAlt: 'Wijnservice aan de bar',
+        imageAlt: 'Een lange tafel die glazen wijn deelt bij Casa Montana',
         intro: 'Een selectie Italiaanse wijnen en lokale pareltjes, per glas of per fles. Vraag ons gerust om advies: we praten graag over wat we schenken.',
         highlights: ['Italiaanse wijnen', 'Lokale pareltjes', 'Per glas of per fles'],
       },

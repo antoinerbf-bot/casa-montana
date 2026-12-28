@@ -64,7 +64,10 @@ export function PageHero({ image, alt, title, sub, crumb, sizes = '100vw' }: Pag
     };
   }, []);
 
+  const marquee = [...t.home.marquee, ...t.home.marquee, ...t.home.marquee];
+
   return (
+    <>
     <section className="page-hero" ref={sectionRef}>
       <div className="page-hero__media parallax-hero" aria-hidden="true">
         <Pic name={image} alt={alt} sizes={sizes} priority />
@@ -80,5 +83,15 @@ export function PageHero({ image, alt, title, sub, crumb, sizes = '100vw' }: Pag
         </div>
       </div>
     </section>
+    <div className="marquee page-marquee" aria-hidden="true">
+      <div className="marquee__track">
+        {marquee.map((word, i) => (
+          <span key={`${word}-${i}`} className="marquee__item">
+            {word} <i>✦</i>
+          </span>
+        ))}
+      </div>
+    </div>
+    </>
   );
 }

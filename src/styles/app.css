@@ -17,9 +17,13 @@
   --color-espresso-deep: #2c1814;
   --color-wood: #a37850;
   --color-olive: #39483a;
+  --color-olive-deep: #2a362b;
+  --color-olive-soft: #4d5f4a;
   --color-noir: #211b18;
   --color-amber: #e3b37a;
   --color-amber-soft: #f0cf9f;
+  --color-giallo: #efc46e;
+  --color-giallo-soft: #f7e3ad;
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
   --font-hand: 'Caveat', 'Segoe Script', cursive;
@@ -38,9 +42,13 @@
   --espresso-deep: #2c1814;
   --wood: #a37850;
   --olive: #39483a;
+  --olive-deep: #2a362b;
+  --olive-soft: #4d5f4a;
   --noir: #211b18;
   --amber: #e3b37a;
   --amber-soft: #f0cf9f;
+  --giallo: #efc46e;
+  --giallo-soft: #f7e3ad;
   --ink-soft: #6b5447;
   --line: rgba(73, 40, 34, 0.16);
   --line-light: rgba(244, 229, 211, 0.2);
@@ -2706,14 +2714,22 @@ html.js .reveal.is-visible {
   border: 1px solid var(--line-light);
 }
 .event-card__media {
+  position: relative;
   margin: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  background: var(--espresso-deep);
+}
+.event-card__media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 .event-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 32%;
 }
 .event-card__body {
   padding: 1.3rem 1.3rem 1.5rem;
@@ -5157,5 +5173,294 @@ main.page-enter {
   }
   .chapitre__bg {
     inset: 0;
+  }
+}
+
+/* ---------- 16. Couleur & mouvement : terracotta, olive, crème, jaune pâle ----------
+   Le jaune pâle (--giallo) rejoint la palette du bar : étoiles du bandeau, accents
+   sur fond sombre, survols. Les halos colorés et le zoom lent donnent du rythme aux
+   pages intérieures. Tout est coupé en mouvement réduit. */
+
+.marquee {
+  background: linear-gradient(90deg, var(--olive-deep) 0%, var(--olive) 22%, var(--olive) 78%, var(--olive-deep) 100%);
+  color: var(--cream);
+  border-block-color: rgba(239, 196, 110, 0.28);
+  padding: 0.85rem 0;
+}
+.marquee__item {
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+}
+.marquee__item i {
+  color: var(--giallo);
+}
+.page-marquee {
+  position: relative;
+  z-index: 3;
+}
+
+/* Héros des pages secondaires : zoom lent + halo chaud */
+.page-hero::after {
+  background:
+    linear-gradient(180deg, rgba(24, 14, 10, 0.58) 0%, rgba(24, 14, 10, 0.2) 38%, rgba(24, 14, 10, 0.86) 100%),
+    linear-gradient(90deg, rgba(24, 14, 10, 0.58) 0%, rgba(24, 14, 10, 0) 62%),
+    radial-gradient(58% 80% at 88% 16%, rgba(239, 196, 110, 0.28), transparent 70%);
+}
+.page-hero__media img {
+  animation: heroZoom 13s var(--ease-out) both;
+}
+.page-hero__title em {
+  color: var(--giallo);
+}
+
+/* Halos de couleur sur les sections claires et sombres */
+.section--cream,
+.section--ivory,
+.section--olive,
+.section--espresso {
+  isolation: isolate;
+}
+.section--cream::before,
+.section--ivory::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34rem 22rem at 100% 0%, rgba(239, 196, 110, 0.3), transparent 70%),
+    radial-gradient(28rem 20rem at 0% 100%, rgba(188, 88, 53, 0.1), transparent 72%);
+}
+.section--olive {
+  background:
+    radial-gradient(46rem 30rem at 88% 6%, rgba(239, 196, 110, 0.2), transparent 68%),
+    radial-gradient(40rem 28rem at 4% 96%, rgba(188, 88, 53, 0.36), transparent 70%),
+    linear-gradient(160deg, var(--olive-soft) 0%, var(--olive) 42%, var(--olive-deep) 100%);
+}
+.section--espresso::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 26rem at 92% 8%, rgba(188, 88, 53, 0.32), transparent 68%),
+    radial-gradient(32rem 24rem at 4% 96%, rgba(239, 196, 110, 0.14), transparent 70%);
+}
+
+/* Accents jaune pâle sur fond sombre */
+.eyebrow--light {
+  color: var(--giallo);
+}
+.display--light em {
+  color: var(--giallo-soft);
+}
+.chapitre__num,
+.s-final__content .chapitre__num {
+  color: var(--giallo);
+}
+.chapitre__notice {
+  color: var(--giallo-soft);
+}
+.chapitre__notice svg {
+  color: var(--giallo);
+}
+.foot-brand__name em {
+  color: var(--giallo);
+}
+.occasion-visual__caption span {
+  color: var(--giallo);
+}
+.hero__glow--a {
+  background: radial-gradient(circle, rgba(239, 196, 110, 0.58), transparent 65%);
+}
+
+/* Accueil : chapitre II et chapitre V (occasions) passent à l'olive */
+.chapitre--cream {
+  background:
+    radial-gradient(40rem 26rem at 96% 4%, rgba(239, 196, 110, 0.34), transparent 68%),
+    linear-gradient(180deg, var(--ivory) 0%, var(--cream) 100%);
+}
+.chapitre--espresso {
+  background:
+    radial-gradient(60% 75% at 88% 12%, rgba(188, 88, 53, 0.4), transparent 66%),
+    linear-gradient(165deg, var(--olive-soft) 0%, var(--olive) 44%, var(--olive-deep) 100%);
+}
+.occasion-btn:hover {
+  border-color: rgba(239, 196, 110, 0.6);
+  background: rgba(239, 196, 110, 0.08);
+}
+.occasion-btn[aria-pressed='true'] {
+  background: linear-gradient(135deg, var(--terra) 0%, var(--terra-deep) 100%);
+  border-color: var(--terra);
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.7);
+}
+
+/* Boutons principaux : dégradé terracotta et reflet au survol */
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--terra) 0%, var(--terra-deep) 100%);
+}
+.btn--primary:hover {
+  background: linear-gradient(135deg, var(--terra-deep) 0%, var(--terra-deeper) 100%);
+  box-shadow: 0 20px 34px -20px rgba(154, 67, 38, 1);
+}
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 244, 214, 0.38), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.7s var(--ease-out);
+  pointer-events: none;
+}
+.btn--primary:hover::after,
+.btn--primary:focus-visible::after {
+  left: 115%;
+}
+
+/* Filtres de la galerie : survol jaune pâle */
+.gallery-filters button:not([aria-pressed='true']):hover {
+  border-color: var(--terra-deep);
+  background: rgba(239, 196, 110, 0.24);
+}
+
+/* Galerie : la légende apparaît au survol et au clavier */
+.gallery-masonry__item::after {
+  z-index: 0;
+}
+.gallery-masonry__cap {
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.8rem;
+  z-index: 1;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: var(--ivory);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-out);
+  pointer-events: none;
+}
+.gallery-masonry__item:hover .gallery-masonry__cap,
+.gallery-masonry__item:focus-visible .gallery-masonry__cap {
+  opacity: 1;
+  transform: none;
+}
+
+/* Pied de page : halos terracotta et olive */
+.site-foot::before {
+  background:
+    radial-gradient(44rem 26rem at 85% 10%, rgba(188, 88, 53, 0.24), transparent 65%),
+    radial-gradient(30rem 22rem at 5% 90%, rgba(57, 72, 58, 0.6), transparent 70%);
+}
+
+/* Section privatisations (/evenements) */
+.privatisation__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+}
+.privatisation__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  border-radius: 6px;
+  background: rgba(255, 248, 239, 0.07);
+  border: 1px solid rgba(239, 196, 110, 0.24);
+  transition: transform 0.45s var(--ease-out), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.45s ease;
+}
+.privatisation__card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 248, 239, 0.11);
+  border-color: rgba(239, 196, 110, 0.55);
+  box-shadow: 0 28px 50px -30px rgba(0, 0, 0, 0.7);
+}
+.privatisation__num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--giallo);
+}
+.privatisation__card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.1;
+  color: var(--ivory);
+}
+.privatisation__card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(244, 229, 211, 0.86);
+}
+.privatisation__card ul {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+.privatisation__card li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(255, 248, 239, 0.92);
+}
+.privatisation__card li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.75rem;
+  line-height: 1.95;
+  color: var(--giallo);
+}
+.privatisation__foot {
+  margin-top: clamp(1.8rem, 3.5vw, 2.8rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+}
+.privatisation__foot p {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: rgba(244, 229, 211, 0.74);
+}
+@media (max-width: 820px) {
+  .privatisation__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero__media img {
+    animation: none;
+  }
+  .btn--primary::after {
+    display: none;
+  }
+  .privatisation__card:hover {
+    transform: none;
+  }
+  .gallery-masonry__cap {
+    transition: none;
   }
 }

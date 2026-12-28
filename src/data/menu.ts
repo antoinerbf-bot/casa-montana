@@ -20,6 +20,6 @@ export interface MenuCategory {
 export const menuCategories: MenuCategory[] = [
   { id: 'aperitivo', image: 'spritz-green' },
   { id: 'cocktails', image: 'cocktail-amber' },
-  { id: 'vini', image: 'service-wine' },
+  { id: 'vini', image: 'vini-table' },
   { id: 'antipasti', image: 'antipasti-table' },
 ];

@@ -338,7 +338,7 @@ export const fr = {
       title2: 'prend vie.',
       sub: 'Concerts live, DJ sets, soirées entre amis : la musique fait partie de l’ADN de Casa Montana. Voici comment la Casa s’anime.',
       crumb: 'Soirées & musique',
-      alt: 'Deux guitaristes en concert devant les tonneaux en bois de Casa Montana',
+      alt: 'Deux guitaristes sur scène vus depuis le public à Casa Montana',
     },
     note: {
       eyebrow: 'La Casa Live',
@@ -353,7 +353,7 @@ export const fr = {
       items: [
         { title: 'Concerts live', text: 'Des musiciens qui s’installent entre les tonneaux et reprennent les morceaux que tout le monde connaît. La salle chante, trinque et en redemande.', alt: 'Deux guitaristes en concert devant les tonneaux de Casa Montana' },
         { title: 'DJ sets', text: 'Quand la nuit tombe, la table de mixage prend le relais. Des sets qui font bouger les tables et prolongent l’aperitivo jusque tard.', alt: 'DJ casque sur les oreilles à sa table de mixage' },
-        { title: 'Soirées à partager', text: 'Anniversaires, afterworks, retrouvailles improvisées : la Casa est un décor idéal pour les moments qui rassemblent.', alt: 'Public applaudissant un groupe live dans une ambiance chaleureuse' },
+        { title: 'Soirées à partager', text: 'Anniversaires, afterworks, retrouvailles improvisées : la Casa est un décor idéal pour les moments qui rassemblent. Pour un groupe, une grande tablée ou une privatisation, l’équipe vous aide à organiser votre soirée.', alt: 'Public applaudissant un groupe live dans une ambiance chaleureuse' },
       ],
     },
     disclaimer: 'Les photographies ci-dessous ont été prises lors de moments réels à Casa Montana. Elles illustrent l’esprit des soirées et ne constituent pas une programmation officielle.',
@@ -361,6 +361,36 @@ export const fr = {
       eyebrow: 'La Casa Live en images',
       title1: 'Sur scène,',
       title2: 'chez nous.',
+    },
+    privatisation: {
+      eyebrow: 'Groupes, célébrations & privatisations',
+      title1: 'Une soirée rien qu’à vous,',
+      title2: 'à la Casa.',
+      lead: 'Anniversaire, afterwork, retrouvailles en famille ou soirée d’entreprise : dites-nous ce que vous préparez. L’équipe revient vers vous avec une proposition adaptée à votre moment.',
+      cards: [
+        {
+          title: 'Soirées à partager',
+          text: 'Vous venez entre amis, en famille ou entre collègues ? Réservez votre table en ligne pour 1 à 12 personnes. Au-delà, choisissez « Plus de 12 personnes » dans le formulaire : votre demande est transmise à l’équipe pour une proposition personnalisée.',
+          points: [
+            'De 1 à 12 personnes : demande en ligne, confirmée personnellement par l’équipe',
+            'Au-delà de 12 personnes : demande personnalisée via le formulaire de réservation',
+            'Anniversaires, afterworks, retrouvailles : indiquez l’occasion et vos envies dans le message',
+          ],
+        },
+        {
+          title: 'Privatisations',
+          text: 'Envie de réunir vos proches ou votre équipe dans un cadre bien à vous ? La Casa peut être privatisée pour une soirée privée. Envoyez votre demande avec la date, le nombre de personnes et l’ambiance souhaitée : nous vous répondons avec les modalités.',
+          points: [
+            'Événements privés : anniversaires, mariages, soirées d’entreprise, lancements',
+            'Demande via le formulaire de réservation ou sur Instagram',
+            'Date, nombre de personnes, horaires et formule : tout est étudié au cas par cas',
+            'Aucun tarif n’est publié en ligne',
+          ],
+        },
+      ],
+      note: 'Une privatisation est possible sur demande, selon les disponibilités de la Casa. Plus tôt vous nous écrivez, mieux nous pouvons préparer votre soirée.',
+      cta1: 'Faire une demande de privatisation',
+      cta2: 'Nous écrire sur Instagram',
     },
     cta: {
       title1: 'Une soirée à venir',
@@ -374,7 +404,7 @@ export const fr = {
       title2: 'en images.',
       sub: 'Des tables qui se remplissent, des verres qui se lèvent, des musiciens qui s’installent : voici la vie de Casa Montana, capturée sur le vif.',
       crumb: 'Galerie',
-      alt: 'Enseigne Casa Montana sur un mur clair, entourée de feuillage vert',
+      alt: 'Salle de Casa Montana remplie d’amis attablés devant des murs couverts de cadres',
     },
     intro: {
       eyebrow: 'L’album de famille',
@@ -709,7 +739,7 @@ export const fr = {
       vini: {
         title: 'Vini',
         subtitle: 'Vins',
-        imageAlt: 'Service du vin au comptoir',
+        imageAlt: 'Une grande tablée partageant des verres de vin à Casa Montana',
         intro: 'Une sélection de vins italiens et de pépites locales, au verre ou à la bouteille. Demandez-nous conseil : on aime parler de ce qu’on sert.',
         highlights: ['Vins italiens', 'Pépites locales', 'Au verre ou à la bouteille'],
       },

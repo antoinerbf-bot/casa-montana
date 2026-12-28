@@ -11,7 +11,7 @@ export const occasions: Occasion[] = [
   { id: 'amis', people: 4, image: 'people-laugh' },
   { id: 'deux', people: 2, image: 'people-couple' },
   { id: 'musique', people: 3, image: 'music-duo' },
-  { id: 'afterwork', people: 6, image: 'people-smiling' },
+  { id: 'afterwork', people: 6, image: 'people-table' },
   { id: 'celebrer', people: 8, image: 'hero-3' },
   { id: 'autre', people: 2, image: 'people-applause' },
 ];

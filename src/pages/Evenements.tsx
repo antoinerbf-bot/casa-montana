@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarDays, Clock, Instagram } from 'lucide-react';
+import { CalendarCheck, CalendarDays, Clock, Instagram } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { Pic } from '../components/Pic';
 import { Reveal } from '../components/Reveal';
@@ -13,11 +13,16 @@ import { track } from '../lib/analytics';
 import { useI18n } from '../i18n';
 
 const VIBE_IMAGES = ['music-duo', 'music-dj', 'people-crowd'];
+const HERO_IMAGE = 'music-duo-2';
 
 export default function Evenements() {
   const { t } = useI18n();
   const c = t.events;
-  const musicPhotos = useMemo(() => galleryPhotos.filter((p) => p.category === 'musique'), []);
+  // La galerie du bas ne reprend pas les photos déjà montrées plus haut (hero et cartes).
+  const musicPhotos = useMemo(
+    () => galleryPhotos.filter((p) => p.category === 'musique' && p.name !== HERO_IMAGE && !VIBE_IMAGES.includes(p.name)),
+    [],
+  );
   const [index, setIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -27,7 +32,7 @@ export default function Evenements() {
   return (
     <>
       <PageHero
-        image="music-duo"
+        image={HERO_IMAGE}
         alt={c.hero.alt}
         title={
           <>
@@ -114,7 +119,54 @@ export default function Evenements() {
         </div>
       </section>
 
-      <section className="section section--cream !pt-0">
+      <section className="section section--olive privatisation" id="privatisations" aria-labelledby="privatisation-title">
+        <div className="container">
+          <Reveal className="section-head max-w-[44rem]" effect="3d">
+            <p className="eyebrow eyebrow--light">{c.privatisation.eyebrow}</p>
+            <h2 id="privatisation-title" className="display display--light h2">
+              {c.privatisation.title1} <em>{c.privatisation.title2}</em>
+            </h2>
+            <p className="body-text body-text--light mt-5">{c.privatisation.lead}</p>
+          </Reveal>
+          <div className="privatisation__grid">
+            {c.privatisation.cards.map((card, i) => (
+              <Reveal key={card.title} as="article" className="privatisation__card" delay={i * 90} effect="3d">
+                <span className="privatisation__num">0{i + 1}</span>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+                <ul>
+                  {card.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="privatisation__foot" effect="3d">
+            <p>{c.privatisation.note}</p>
+            <div className="btn-row">
+              <Link
+                to="/reservation?occasion=celebrer&people=group"
+                className="btn btn--primary"
+                onClick={() => track('reservation_start', { from: 'evenements_privatisation', occasion: 'celebrer' })}
+              >
+                <CalendarCheck aria-hidden="true" /> {c.privatisation.cta1}
+              </Link>
+              <a
+                href={business.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--outline-light"
+                onClick={() => track('instagram_click', { from: 'evenements_privatisation' })}
+              >
+                <Instagram aria-hidden="true" /> {c.privatisation.cta2}
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--cream">
         <div className="container">
           <Reveal className="mb-8" effect="3d">
             <p className="eyebrow">{c.gallery.eyebrow}</p>

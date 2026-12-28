@@ -29,7 +29,7 @@ export default function Galerie() {
   return (
     <>
       <PageHero
-        image="casa-logo-plants"
+        image="hero-3"
         alt={c.hero.alt}
         title={
           <>
@@ -69,6 +69,7 @@ export default function Galerie() {
                 <Reveal key={p.name} delay={(i % 4) * 45}>
                   <button type="button" className="gallery-masonry__item" aria-label={`${t.common.enlarge} : ${pText?.caption ?? p.name}`} onClick={() => setIndex(i)}>
                     <Pic name={p.name} alt={pText?.alt ?? ''} sizes="(max-width: 760px) 48vw, (max-width: 1080px) 33vw, 24vw" />
+                    {pText?.caption && <span className="gallery-masonry__cap">{pText.caption}</span>}
                   </button>
                 </Reveal>
               );

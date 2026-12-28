@@ -333,7 +333,7 @@ export const en: Dict = {
       title2: 'comes alive.',
       sub: 'Live concerts, DJ sets, evenings with friends: music is part of Casa Montana’s DNA. Here is how the Casa comes to life.',
       crumb: 'Live nights & music',
-      alt: 'Two guitarists playing live in front of the wooden barrels at Casa Montana',
+      alt: 'Two guitarists on stage seen from the crowd at Casa Montana',
     },
     note: {
       eyebrow: 'La Casa Live',
@@ -348,7 +348,7 @@ export const en: Dict = {
       items: [
         { title: 'Live concerts', text: 'Musicians settle in among the barrels and play the songs everyone knows. The room sings, clinks glasses and asks for more.', alt: 'Two guitarists playing live in front of the Casa Montana barrels' },
         { title: 'DJ sets', text: 'When night falls, the mixing desk takes over. Sets that get the tables moving and stretch the aperitivo late into the night.', alt: 'DJ with headphones on at the mixing desk' },
-        { title: 'Evenings to share', text: 'Birthdays, afterworks, improvised reunions: the Casa is an ideal setting for moments that bring people together.', alt: 'Crowd clapping a live band in a warm atmosphere' },
+        { title: 'Evenings to share', text: 'Birthdays, afterworks, improvised reunions: the Casa is an ideal setting for moments that bring people together. For a group, a full table or a private hire, the team helps you plan your evening.', alt: 'Crowd clapping a live band in a warm atmosphere' },
       ],
     },
     disclaimer: 'The photos below were taken during real moments at Casa Montana. They illustrate the spirit of our evenings and are not an official programme.',
@@ -356,6 +356,36 @@ export const en: Dict = {
       eyebrow: 'La Casa Live in pictures',
       title1: 'On stage,',
       title2: 'at our place.',
+    },
+    privatisation: {
+      eyebrow: 'Groups, celebrations & private hire',
+      title1: 'An evening just for you,',
+      title2: 'at the Casa.',
+      lead: 'Birthday, afterwork, family reunion or company party: tell us what you are planning. The team gets back to you with a proposal that fits your moment.',
+      cards: [
+        {
+          title: 'Evenings to share',
+          text: 'Coming with friends, family or colleagues? Book your table online for 1 to 12 people. Above that, pick “More than 12 people” in the form: your request goes straight to the team for a custom proposal.',
+          points: [
+            'From 1 to 12 people: online request, personally confirmed by the team',
+            'More than 12 people: custom request through the booking form',
+            'Birthdays, afterworks, reunions: tell us the occasion and your wishes in the message',
+          ],
+        },
+        {
+          title: 'Private hire',
+          text: 'Want to bring your people together in a place of your own? The Casa can be hired for a private evening. Send your request with the date, the number of people and the mood you want: we reply with the details.',
+          points: [
+            'Private events: birthdays, weddings, company parties, launches',
+            'Request through the booking form or on Instagram',
+            'Date, number of people, times and formula: everything is looked at case by case',
+            'No prices are published online',
+          ],
+        },
+      ],
+      note: 'Private hire is possible on request, depending on the Casa’s availability. The earlier you write, the better we can prepare your evening.',
+      cta1: 'Request a private hire',
+      cta2: 'Message us on Instagram',
     },
     cta: {
       title1: 'An evening coming up',
@@ -369,7 +399,7 @@ export const en: Dict = {
       title2: 'in pictures.',
       sub: 'Tables filling up, glasses raised, musicians settling in: this is the life of Casa Montana, caught on the spot.',
       crumb: 'Gallery',
-      alt: 'Casa Montana sign on a light wall, surrounded by green foliage',
+      alt: 'The Casa Montana room full of friends at their tables in front of walls covered with framed pictures',
     },
     intro: {
       eyebrow: 'The family album',
@@ -704,7 +734,7 @@ export const en: Dict = {
       vini: {
         title: 'Vini',
         subtitle: 'Wines',
-        imageAlt: 'Wine service at the bar',
+        imageAlt: 'A long table sharing glasses of wine at Casa Montana',
         intro: 'A selection of Italian wines and local gems, by the glass or by the bottle. Ask us for advice: we love talking about what we pour.',
         highlights: ['Italian wines', 'Local gems', 'By the glass or bottle'],
       },

@@ -10,7 +10,6 @@ export interface GalleryPhoto {
 export const galleryPhotos: GalleryPhoto[] = [
   // Aperitivo, boissons, cuisine
   { name: 'spritz-red', category: 'aperitivo' },
-  { name: 'spritz-barrel', category: 'aperitivo' },
   { name: 'spritz-green', category: 'aperitivo' },
   { name: 'cocktail-amber', category: 'aperitivo' },
   { name: 'cocktail-citrus', category: 'aperitivo' },
@@ -57,7 +56,6 @@ export const galleryPhotos: GalleryPhoto[] = [
   { name: 'music-drummer', category: 'musique' },
   { name: 'music-singer', category: 'musique' },
   { name: 'music-guitar-3', category: 'musique' },
-  { name: 'music-guitar-4', category: 'musique' },
 ];
 
 export function getPhoto(name: string): GalleryPhoto | undefined {

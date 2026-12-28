@@ -16,7 +16,7 @@ import { useI18n, fmt } from '../i18n';
 // Album de la galerie en 3D (chapitre IV).
 const ALBUM_ITEMS: { name: string; sizes: string }[] = [
   { name: 'people-trio', sizes: '(max-width: 760px) 82vw, 38vw' },
-  { name: 'people-couple', sizes: '(max-width: 760px) 82vw, 24vw' },
+  { name: 'people-smile', sizes: '(max-width: 760px) 82vw, 24vw' },
   { name: 'people-bar', sizes: '(max-width: 760px) 66vw, 20vw' },
   { name: 'people-smiling', sizes: '(max-width: 760px) 82vw, 36vw' },
   { name: 'people-women', sizes: '(max-width: 760px) 72vw, 20vw' },

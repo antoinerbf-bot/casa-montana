@@ -36,6 +36,7 @@ export const images = [
   { key: 'antipasti-table', src: SEL + 'CASA-32.jpg', widths: [480, 768, 1080, 1440] },
   { key: 'cocktail-pour', src: SEL + 'CASA-34.jpg', widths: [480, 768, 1080] },
   { key: 'service-wine', src: SEL + 'CASA-35.jpg', widths: [480, 768, 1080] },
+  { key: 'vini-table', src: FLO + 'FLOD1270.jpeg', widths: [480, 768, 1080, 1440] },
   { key: 'bar-chef', src: SEL + 'CASA-38.jpg', widths: [480, 768, 1080, 1440] },
 
   // Visages et convivialité

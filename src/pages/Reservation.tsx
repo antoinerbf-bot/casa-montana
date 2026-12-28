@@ -124,7 +124,7 @@ export default function Reservation() {
   const [form, setForm] = useState<FormState>({
     ...INITIAL,
     occasion: getOccasion(initialOccasion) ? initialOccasion : '',
-    people: initialPeople && /^([1-9]|1[0-2])$/.test(initialPeople) ? initialPeople : '2',
+    people: initialPeople === 'group' ? 'group' : initialPeople && /^([1-9]|1[0-2])$/.test(initialPeople) ? initialPeople : '2',
   });
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [errors, setErrors] = useState<Errors>({});

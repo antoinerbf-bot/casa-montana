@@ -27,7 +27,7 @@ for (const route of ROUTES) {
   const renderPath = route.path === '/404' ? '/page-introuvable' : route.path;
   let appHtml = '';
   try {
-    appHtml = render(renderPath);
+    appHtml = await render(renderPath);
   } catch (err) {
     console.error('Erreur de rendu pour', route.path, err);
     process.exit(1);

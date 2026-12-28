@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CalendarCheck, ChevronDown, ChevronRight, Instagram, MapPin, Music2, Navigation, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarCheck, ChevronDown, Instagram, MapPin, Music2, Navigation, Sparkles } from 'lucide-react';
 import { Pic } from '../components/Pic';
-import { Reveal } from '../components/Reveal';
-import { Parallax } from '../components/Parallax';
-import { Tilt } from '../components/Tilt';
 import { Coverflow3D } from '../components/Coverflow3D';
 import { FacadeScene } from '../components/FacadeScene';
 import { HoursList } from '../components/HoursList';
@@ -16,45 +13,19 @@ import { business, mapsDirectionsUrl } from '../lib/business';
 import { track } from '../lib/analytics';
 import { useI18n, fmt } from '../i18n';
 
-const RAIL_ITEMS: { name: string; shape: 'wide' | 'tall' }[] = [
-  { name: 'people-trio', shape: 'wide' },
-  { name: 'people-couple', shape: 'tall' },
-  { name: 'people-smiling', shape: 'wide' },
-  { name: 'people-women', shape: 'tall' },
-  { name: 'people-applause', shape: 'wide' },
-  { name: 'hero-2', shape: 'wide' },
-  { name: 'people-bar', shape: 'tall' },
-  { name: 'people-table', shape: 'wide' },
+// Album de la galerie en 3D (chapitre IV).
+const ALBUM_ITEMS: { name: string; sizes: string }[] = [
+  { name: 'people-trio', sizes: '(max-width: 760px) 82vw, 38vw' },
+  { name: 'people-couple', sizes: '(max-width: 760px) 82vw, 24vw' },
+  { name: 'people-bar', sizes: '(max-width: 760px) 66vw, 20vw' },
+  { name: 'people-smiling', sizes: '(max-width: 760px) 82vw, 36vw' },
+  { name: 'people-women', sizes: '(max-width: 760px) 72vw, 20vw' },
 ];
 
-const JOURNAL_ITEMS: { name: string; cls: string }[] = [
-  { name: 'people-trio', cls: 'journal-item--a' },
-  { name: 'spritz-red', cls: 'journal-item--b' },
-  { name: 'music-dj', cls: 'journal-item--c' },
-  { name: 'antipasti-table', cls: 'journal-item--d' },
-  { name: 'music-guitar-2', cls: 'journal-item--e' },
-  { name: 'people-couple', cls: 'journal-item--f' },
-];
-
-const APERITIVO_MOSAIC: { name: string; cls: string; sizes: string; caption?: boolean }[] = [
-  { name: 'spritz-red', cls: 'editorial-mosaic__item--a', sizes: '(max-width: 760px) 48vw, 34vw', caption: true },
-  { name: 'cocktail-amber', cls: 'editorial-mosaic__item--b', sizes: '(max-width: 760px) 48vw, 26vw' },
-  { name: 'antipasti-plating', cls: 'editorial-mosaic__item--c', sizes: '(max-width: 760px) 48vw, 28vw' },
-  { name: 'spritz-green', cls: 'editorial-mosaic__item--d', sizes: '(max-width: 760px) 90vw, 48vw', caption: true },
-];
-
-const ALBUM_ITEMS: { name: string; cls: string; sizes: string }[] = [
-  { name: 'people-trio', cls: 'album__photo--1', sizes: '(max-width: 760px) 82vw, 38vw' },
-  { name: 'people-couple', cls: 'album__photo--2', sizes: '(max-width: 760px) 82vw, 24vw' },
-  { name: 'people-bar', cls: 'album__photo--3', sizes: '(max-width: 760px) 66vw, 20vw' },
-  { name: 'people-smiling', cls: 'album__photo--4', sizes: '(max-width: 760px) 82vw, 36vw' },
-  { name: 'people-women', cls: 'album__photo--5', sizes: '(max-width: 760px) 72vw, 20vw' },
-];
-
-// Auto-advancing hero images
+// Photos du hero qui défilent lentement.
 const HERO_IMAGES = ['hero-1', 'hero-2', 'hero-3'] as const;
 
-// Braises dorées qui montent dans le hero (profondeur, mouvement lent).
+// Braises dorées qui montent dans le hero.
 const EMBERS: CSSProperties[] = Array.from({ length: 14 }, (_, i) => ({
   '--x': `${(i * 37 + 11) % 100}%`,
   '--s': `${(3 + (i % 4) * 1.5).toFixed(1)}px`,
@@ -63,16 +34,18 @@ const EMBERS: CSSProperties[] = Array.from({ length: 14 }, (_, i) => ({
   '--drift': `${(i % 2 ? 1 : -1) * (30 + ((i * 13) % 60))}px`,
 }) as CSSProperties);
 
+const depth = (d: number) => ({ '--d': d }) as CSSProperties;
+
 export default function Home() {
   const { t } = useI18n();
   const [occasionId, setOccasionId] = useState(occasions[0].id);
   const occasion = occasions.find((o) => o.id === occasionId) ?? occasions[0];
   const occasionText = t.occasions[occasion.id];
-  const heroRef = useRef<HTMLElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const [heroIndex, setHeroIndex] = useState(0);
   const photo = (name: string) => t.photos[name] ?? { caption: '', alt: '' };
 
-  // Auto-transition hero images every 8 seconds (off when reduced motion is requested)
+  // Le hero change de photo toutes les 8 secondes (sauf mouvement réduit).
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const interval = window.setInterval(() => {
@@ -81,67 +54,76 @@ export default function Home() {
     return () => window.clearInterval(interval);
   }, []);
 
-  // Parallax du hero : la photo et le médaillon glissent à des vitesses différentes.
+  // Moteur de profondeur partagé par tout le récit : un seul écouteur de
+  // défilement et un seul pointeur pour le hero et les chapitres.
+  // Chaque chapitre reçoit --p (-1 … 1) selon sa position à l'écran ;
+  // --mx / --my ne bougent que sur un pointeur fin. Tout est coupé si
+  // l'utilisateur demande moins de mouvement.
   useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
+    const root = rootRef.current;
+    if (!root) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const y = window.scrollY;
-      const h = window.innerHeight || 1;
-      const p = Math.min(1.2, y / h);
-      el.style.setProperty('--hero-shift', `${(p * 86).toFixed(1)}px`);
-      el.style.setProperty('--hero-brand-shift', `${(p * 150).toFixed(1)}px`);
-      el.style.setProperty('--hero-fade', Math.max(0, 1 - p * 0.75).toFixed(2));
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  // Profondeur 3D du hero : la photo, les halos, le médaillon et le texte
-  // réagissent au pointeur à des vitesses différentes (--mx / --my dans [-1, 1]).
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const chapters = Array.from(root.querySelectorAll<HTMLElement>('[data-chapter]'));
     let raf = 0;
     let tx = 0;
     let ty = 0;
     let cx = 0;
     let cy = 0;
-    const apply = () => {
+    let pointerMoving = false;
+
+    const update = () => {
       raf = 0;
-      cx += (tx - cx) * 0.09;
-      cy += (ty - cy) * 0.09;
-      el.style.setProperty('--mx', cx.toFixed(3));
-      el.style.setProperty('--my', cy.toFixed(3));
-      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = window.requestAnimationFrame(apply);
+      const vh = window.innerHeight || 1;
+      if (fine) {
+        cx += (tx - cx) * 0.09;
+        cy += (ty - cy) * 0.09;
+        pointerMoving = Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001;
+        root.style.setProperty('--mx', cx.toFixed(3));
+        root.style.setProperty('--my', cy.toFixed(3));
+      }
+      const p = Math.min(1.2, Math.max(0, window.scrollY / vh));
+      root.style.setProperty('--hero-shift', `${(p * 86).toFixed(1)}px`);
+      root.style.setProperty('--hero-brand-shift', `${(p * 150).toFixed(1)}px`);
+      root.style.setProperty('--hero-fade', Math.max(0, 1 - p * 0.75).toFixed(2));
+      for (const el of chapters) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh * 0.3 || r.top > vh * 1.3) continue;
+        const prog = (r.top + r.height / 2 - vh / 2) / (vh * 0.75);
+        el.style.setProperty('--p', Math.max(-1, Math.min(1, prog)).toFixed(3));
+      }
+      if (fine && pointerMoving) raf = window.requestAnimationFrame(update);
+    };
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
     };
     const onMove = (e: PointerEvent) => {
+      if (!fine) return;
       tx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
       ty = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
-      if (!raf) raf = window.requestAnimationFrame(apply);
+      pointerMoving = true;
+      schedule();
     };
     const onLeave = () => {
       tx = 0;
       ty = 0;
-      if (!raf) raf = window.requestAnimationFrame(apply);
+      pointerMoving = true;
+      schedule();
     };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onLeave);
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    if (fine) {
+      window.addEventListener('pointermove', onMove, { passive: true });
+      document.documentElement.addEventListener('pointerleave', onLeave);
+    }
     return () => {
-      window.removeEventListener('pointermove', onMove);
-      document.documentElement.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (fine) {
+        window.removeEventListener('pointermove', onMove);
+        document.documentElement.removeEventListener('pointerleave', onLeave);
+      }
       if (raf) window.cancelAnimationFrame(raf);
     };
   }, []);
@@ -153,9 +135,9 @@ export default function Home() {
   });
 
   return (
-    < >
-      {/* ============ 1. HERO ============ */}
-      <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
+    <div className="soiree" ref={rootRef}>
+      {/* ============ CHAPITRE I — LA PORTE EST OUVERTE (hero) ============ */}
+      <section className="hero" aria-labelledby="hero-title" data-chapter>
         <div className="hero__media" aria-hidden="true">
           {HERO_IMAGES.map((name, i) => (
             <div key={name} className={`hero__slide ${i === heroIndex ? 'is-active' : ''}`}>
@@ -206,7 +188,7 @@ export default function Home() {
                 <b>{c.time}</b> {c.label}
               </span>
             ))}
-            <a href="#benvenuti" className="hero__scroll" aria-label={t.home.hero.scrollAria}>
+            <a href="#aperitivo" className="hero__scroll" aria-label={t.home.hero.scrollAria}>
               <span>{t.home.hero.scroll}</span>
               <ChevronDown aria-hidden="true" />
             </a>
@@ -214,7 +196,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ MARQUEE ============ */}
+      {/* Bandeau défilant */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee__track">
           {marquee.map((word, i) => (
@@ -225,129 +207,69 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ============ 2. BENVENUTI A CASA ============ */}
-      <section className="section s-benvenuti" id="benvenuti" aria-labelledby="benvenuti-title">
-        <span className="ambient-orb ambient-orb--terra" aria-hidden="true" />
-        <div className="container s-benvenuti__grid">
-          <Reveal className="editorial-media" effect="3d">
-            <Tilt className="editorial-media__tilt" max={6} lift={10}>
-              <Parallax as="figure" className="editorial-media__main" speed={26}>
-                <Pic name="casa-logo-wall" alt={t.home.benvenuti.imgMainAlt} sizes="(max-width: 920px) 72vw, 36vw" />
-              </Parallax>
-              <span className="editorial-media__stamp" aria-hidden="true">
-                <span>{t.home.benvenuti.stamp[0]}</span>
-                <i>{t.home.benvenuti.stamp[1]}</i>
-                <span>{t.home.benvenuti.stamp[2]}</span>
-              </span>
-              <Parallax as="figure" className="editorial-media__detail" speed={-18}>
-                <Pic name="casa-lamps" alt={t.home.benvenuti.imgDetailAlt} sizes="(max-width: 920px) 40vw, 20vw" />
-              </Parallax>
-            </Tilt>
-          </Reveal>
-
-          <Reveal className="s-benvenuti__copy" effect="3d">
-            <p className="eyebrow">{t.home.benvenuti.eyebrow}</p>
-            <h2 id="benvenuti-title" className="display h2">
-              {t.home.benvenuti.title1} <em>{t.home.benvenuti.title2}</em>
+      {/* ============ CHAPITRE II — L'HEURE DE L'APERITIVO ============ */}
+      <section className="chapitre chapitre--cream" data-chapter id="aperitivo" aria-labelledby="ch-aperitivo-title">
+        <div className="container chapitre__inner">
+          <div className="chapitre__copy">
+            <p className="chapitre__num" aria-hidden="true">
+              II
+            </p>
+            <p className="eyebrow">{t.home.aperitivo.eyebrow}</p>
+            <h2 id="ch-aperitivo-title" className="display h2">
+              {t.home.aperitivo.title1} <em>{t.home.aperitivo.title2}</em>
             </h2>
-            <p className="lead">{t.home.benvenuti.lead}</p>
-            <p className="hand s-benvenuti__hand">{t.home.benvenuti.hand}</p>
-            <Link to="/la-casa" className="link-arrow">
-              {t.home.benvenuti.link} <ArrowRight aria-hidden="true" />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ============ 3. L'HEURE DE L'APERITIVO ============ */}
-      <section className="section s-aperitivo" id="aperitivo" aria-labelledby="aperitivo-title">
-        <div className="container">
-          <Reveal className="s-aperitivo__head" effect="3d">
-            <div>
-              <p className="eyebrow">{t.home.aperitivo.eyebrow}</p>
-              <h2 id="aperitivo-title" className="display h2">
-                {t.home.aperitivo.title1} <em>{t.home.aperitivo.title2}</em>
-              </h2>
+            <p className="chapitre__text">{t.home.benvenuti.lead}</p>
+            <p className="chapitre__hand" aria-hidden="true">
+              {t.home.benvenuti.hand}
+            </p>
+            <div className="chapitre__chips" role="group" aria-label={t.home.aperitivo.catsAria}>
+              {menuCategories.map((c) => (
+                <Link key={c.id} to={`/la-carte#${c.id}`} className="cat-chip">
+                  {t.menu.categories[c.id].title} <small>{t.menu.categories[c.id].subtitle}</small>
+                </Link>
+              ))}
             </div>
-            <Link to="/la-carte" className="link-arrow s-aperitivo__link">
-              {t.home.aperitivo.link} <ArrowRight aria-hidden="true" />
-            </Link>
-          </Reveal>
-
-          <div className="editorial-mosaic">
-            {APERITIVO_MOSAIC.map((m, i) => {
-              const p = photo(m.name);
-              return (
-                <Reveal as="figure" key={m.name} className={`editorial-mosaic__item ${m.cls}`} delay={i * 70} effect="3d">
-                  <Tilt max={7} lift={8}>
-                    <Parallax speed={i % 2 === 0 ? 22 : -16}>
-                      <Pic name={m.name} alt={p.alt ?? ''} sizes={m.sizes} />
-                    </Parallax>
-                  </Tilt>
-                  {m.caption && <figcaption>{p.caption}</figcaption>}
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <Reveal className="s-aperitivo__cats" aria-label={t.home.aperitivo.catsAria}>
-            {menuCategories.map((c) => (
-              <Link key={c.id} to={`/la-carte#${c.id}`} className="cat-chip">
-                {t.menu.categories[c.id].title} <small>{t.menu.categories[c.id].subtitle}</small>
+            <div className="chapitre__actions">
+              <Link to="/la-carte" className="btn btn--primary">
+                {t.home.aperitivo.link} <ArrowRight aria-hidden="true" />
               </Link>
-            ))}
-          </Reveal>
+            </div>
+          </div>
+          <div className="chapitre__gallery">
+            <figure className="chapitre__photo chapitre__photo--main" style={depth(18)}>
+              <Pic name="spritz-red" alt={photo('spritz-red').alt ?? ''} sizes="(max-width: 920px) 62vw, 34vw" />
+              <figcaption>{photo('spritz-red').caption}</figcaption>
+            </figure>
+            <figure className="chapitre__photo chapitre__photo--front" style={depth(44)}>
+              <Pic name="antipasti-plating" alt={photo('antipasti-plating').alt ?? ''} sizes="(max-width: 920px) 44vw, 24vw" />
+            </figure>
+            <figure className="chapitre__photo chapitre__photo--back" style={depth(8)}>
+              <Pic name="cocktail-amber" alt={photo('cocktail-amber').alt ?? ''} sizes="(max-width: 920px) 30vw, 18vw" />
+            </figure>
+          </div>
         </div>
       </section>
 
-      {/* ============ 4. UNE CASA QUI VIT ============ */}
-      <section className="section s-vivante" id="vivante" aria-labelledby="vivante-title">
-        <div className="container s-vivante__head">
-          <Reveal effect="3d">
-            <p className="eyebrow">{t.home.vivante.eyebrow}</p>
-            <h2 id="vivante-title" className="display h2">
-              {t.home.vivante.title1} <em>{t.home.vivante.title2}</em>
-            </h2>
-            <p className="body-text mt-5 max-w-[30rem]">{t.home.vivante.sub}</p>
-          </Reveal>
-          <Reveal className="s-vivante__hint" delay={120}>
-            {t.home.vivante.hint} <ChevronRight aria-hidden="true" />
-          </Reveal>
+      {/* ============ CHAPITRE III — LA CASA LIVE ============ */}
+      <section className="chapitre chapitre--live" data-chapter id="live" aria-labelledby="ch-live-title">
+        <div className="chapitre__bg" aria-hidden="true">
+          <Pic name="music-duo-2" alt="" sizes="100vw" />
         </div>
-
-        <div className="rail" role="region" aria-label={t.home.vivante.railAria} tabIndex={0}>
-          {RAIL_ITEMS.slice(0, 2).map((item) => (
-            <RailFigure key={item.name} item={item} photo={photo(item.name)} />
-          ))}
-          <Reveal as="div" className="rail__quote">
-            <p>{t.home.vivante.quote}</p>
-            <span>{t.home.vivante.quoteBy}</span>
-          </Reveal>
-          {RAIL_ITEMS.slice(2).map((item) => (
-            <RailFigure key={item.name} item={item} photo={photo(item.name)} />
-          ))}
-        </div>
-
-        <div className="s-vivante__cta">
-          <Link to="/la-casa" className="btn btn--primary">
-            {t.home.vivante.cta} <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      {/* ============ 5. LA CASA LIVE ============ */}
-      <section className="section s-live" id="live" aria-labelledby="live-title">
-        <div className="container s-live__grid">
-          <Reveal className="s-live__copy" effect="3d">
+        <div className="chapitre__shade" aria-hidden="true" />
+        <div className="container chapitre__inner">
+          <div className="chapitre__copy">
+            <p className="chapitre__num" aria-hidden="true">
+              III
+            </p>
             <p className="eyebrow eyebrow--light">{t.home.live.eyebrow}</p>
-            <h2 id="live-title" className="display display--light h2">
+            <h2 id="ch-live-title" className="display display--light h2">
               {t.home.live.title1} <em>{t.home.live.title2}</em>
             </h2>
-            <p className="body-text body-text--light">{t.home.live.text}</p>
-            <p className="s-live__notice">
+            <p className="chapitre__text">{t.home.live.text}</p>
+            <p className="chapitre__notice">
               <Music2 width={18} height={18} aria-hidden="true" /> {t.home.live.notice}
             </p>
-            <div className="btn-row">
+            <div className="chapitre__actions">
               <a
                 href={business.social.instagram}
                 target="_blank"
@@ -361,149 +283,90 @@ export default function Home() {
                 {t.home.live.cta} <ArrowRight aria-hidden="true" />
               </Link>
             </div>
-          </Reveal>
-
-          <Reveal className="s-live__collage">
-            <Tilt as="figure" className="c1" max={6} lift={8}>
-              <Parallax speed={20}>
-                <Pic name="music-guitar" alt={t.home.live.alts[0]} sizes="(max-width: 920px) 50vw, 30vw" />
-              </Parallax>
-            </Tilt>
-            <Tilt as="figure" className="c2" max={8} lift={8}>
-              <Parallax speed={-14}>
-                <Pic name="music-duo" alt={t.home.live.alts[1]} sizes="(max-width: 920px) 40vw, 22vw" />
-              </Parallax>
-            </Tilt>
-            <Tilt as="figure" className="c3" max={8} lift={8}>
-              <Parallax speed={14}>
-                <Pic name="music-dj" alt={t.home.live.alts[2]} sizes="(max-width: 920px) 40vw, 22vw" />
-              </Parallax>
-            </Tilt>
-          </Reveal>
+          </div>
+          <div className="chapitre__cards">
+            <figure style={depth(20)}>
+              <Pic name="music-guitar" alt={t.home.live.alts[0]} sizes="(max-width: 920px) 62vw, 32vw" />
+            </figure>
+            <figure style={depth(40)}>
+              <Pic name="music-dj" alt={t.home.live.alts[2]} sizes="(max-width: 920px) 44vw, 24vw" />
+            </figure>
+          </div>
         </div>
       </section>
 
-      {/* ============ 6. LES VISAGES ============ */}
-      <section className="section s-visages" id="visages" aria-labelledby="visages-title">
-        <div className="container">
-          <Reveal className="s-visages__head" effect="3d">
-            <div>
-              <p className="eyebrow eyebrow--light">{t.home.visages.eyebrow}</p>
-              <h2 id="visages-title" className="display display--light h2">
-                {t.home.visages.title1} <em>{t.home.visages.title2}</em>
-              </h2>
-            </div>
-          </Reveal>
-
+      {/* ============ CHAPITRE IV — LES VISAGES ============ */}
+      <section className="chapitre chapitre--visages" data-chapter id="visages" aria-labelledby="ch-visages-title">
+        <div className="container chapitre__inner chapitre__inner--center">
+          <div className="chapitre__head">
+            <p className="chapitre__num" aria-hidden="true">
+              IV
+            </p>
+            <p className="eyebrow eyebrow--light">{t.home.visages.eyebrow}</p>
+            <h2 id="ch-visages-title" className="display display--light h2">
+              {t.home.visages.title1} <em>{t.home.visages.title2}</em>
+            </h2>
+          </div>
           <Coverflow3D items={albumSlides} />
         </div>
       </section>
 
-      {/* ============ 7. OCCASIONS ============ */}
-      <section className="section s-occasions" id="occasions" aria-labelledby="occasions-title">
-        <div className="container">
-          <Reveal className="max-w-[40rem]" effect="3d">
+      {/* ============ CHAPITRE V — LES OCCASIONS ============ */}
+      <section className="chapitre chapitre--espresso" data-chapter id="occasions" aria-labelledby="ch-occasions-title">
+        <div className="container chapitre__inner">
+          <div className="chapitre__copy">
+            <p className="chapitre__num" aria-hidden="true">
+              V
+            </p>
             <p className="eyebrow eyebrow--light">{t.home.occasions.eyebrow}</p>
-            <h2 id="occasions-title" className="display display--light h2">
+            <h2 id="ch-occasions-title" className="display display--light h2">
               {t.home.occasions.title1} <em>{t.home.occasions.title2}</em>
             </h2>
-          </Reveal>
-
-          <div className="s-occasions__grid">
-            <Tilt className="occasion-visual" max={5} lift={0}>
+            <div className="occasion-list chapitre__occasions" role="group" aria-label={t.home.occasions.aria}>
+              {occasions.map((o) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  className="occasion-btn"
+                  aria-pressed={occasionId === o.id}
+                  onClick={() => {
+                    setOccasionId(o.id);
+                    track('reservation_start', { from: 'home_occasion_picker', occasion: o.id });
+                  }}
+                >
+                  {t.occasions[o.id].label}
+                  <ArrowUpRight aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            <div className="occasion-detail">
+              <p className="occasion-detail__text">{occasionText.text}</p>
+              <Link to={`/reservation?occasion=${occasion.id}&people=${occasion.people}`} className="btn btn--primary">
+                <Sparkles aria-hidden="true" />
+                {occasion.id === 'celebrer' ? t.home.occasions.groupCta : t.home.occasions.cta}
+              </Link>
+            </div>
+          </div>
+          <div className="chapitre__visual">
+            <div className="occasion-visual">
               <div className="occasion-visual__inner" aria-live="polite">
-                <Pic key={occasion.image} name={occasion.image} alt="" sizes="(max-width: 920px) 92vw, 44vw" />
+                <Pic key={occasion.image} name={occasion.image} alt="" sizes="(max-width: 920px) 92vw, 42vw" />
                 <div className="occasion-visual__caption">
                   <p>{occasionText.label}</p>
                   <span>{fmt(t.home.occasions.people, { n: occasion.people })}</span>
                 </div>
               </div>
-            </Tilt>
-
-            <div>
-              <div className="occasion-list" role="group" aria-label={t.home.occasions.aria}>
-                {occasions.map((o) => (
-                  <button
-                    key={o.id}
-                    type="button"
-                    className="occasion-btn"
-                    aria-pressed={occasionId === o.id}
-                    onClick={() => {
-                      setOccasionId(o.id);
-                      track('reservation_start', { from: 'home_occasion_picker', occasion: o.id });
-                    }}
-                  >
-                    {t.occasions[o.id].label}
-                    <ArrowUpRight aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-              <div className="occasion-detail">
-                <p className="occasion-detail__text">{occasionText.text}</p>
-                <Link to={`/reservation?occasion=${occasion.id}&people=${occasion.people}`} className="btn btn--primary">
-                  <Sparkles aria-hidden="true" />
-                  {occasion.id === 'celebrer' ? t.home.occasions.groupCta : t.home.occasions.cta}
-                </Link>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ============ 8. JOURNAL ============ */}
-      <section className="section s-journal" id="journal" aria-labelledby="journal-title">
-        <div className="container">
-          <Reveal className="s-journal__head" effect="3d">
-            <div>
-              <p className="eyebrow">{t.home.journal.eyebrow}</p>
-              <h2 id="journal-title" className="display h2">
-                {t.home.journal.title1} <em>{t.home.journal.title2}</em>
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="journal-grid">
-            {JOURNAL_ITEMS.map((j, i) => {
-              const p = photo(j.name);
-              return (
-                <Reveal key={j.name} delay={i * 60}>
-                  <a
-                    href={business.social.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`journal-item tilt ${j.cls}`}
-                    onClick={() => track('instagram_click', { from: 'home_journal' })}
-                    aria-label={`${p.caption || j.name} — ${t.common.viewOnInstagram}`}
-                  >
-                    <Parallax speed={14}>
-                      <Pic name={j.name} alt={p.alt ?? ''} sizes="(max-width: 760px) 48vw, 30vw" />
-                    </Parallax>
-                    <span className="journal-item__cap">
-                      {p.caption} <Instagram aria-hidden="true" />
-                    </span>
-                  </a>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <Reveal className="s-journal__foot">
-            <a
-              href={business.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--outline"
-              onClick={() => track('instagram_click', { from: 'home_journal_cta' })}
-            >
-              <Instagram aria-hidden="true" /> {fmt(t.home.journal.follow, { handle: business.social.instagramHandle })}
-            </a>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ============ 9. RÉSERVATION FINALE ============ */}
+      {/* ============ CHAPITRE VI — CE SOIR, ON SE RETROUVE À LA CASA ? ============ */}
       <FacadeScene>
-        <Reveal className="container s-final__content" effect="3d">
+        <div className="container s-final__content">
+          <p className="chapitre__num chapitre__num--light" aria-hidden="true">
+            VI
+          </p>
           <p className="eyebrow eyebrow--light eyebrow--plain justify-center">{t.home.final.eyebrow}</p>
           <h2 id="final-title" className="display display--light h2">
             {t.home.final.title1} <em>{t.home.final.title2}</em>
@@ -520,22 +383,13 @@ export default function Home() {
           <div className="mt-6 flex justify-center">
             <ShareButton className="btn btn--outline-light btn--sm" showLabel label={t.common.sendToFriend} />
           </div>
-        </Reveal>
+        </div>
       </FacadeScene>
 
-      {/* ============ 10. ADRESSE ============ */}
-      <section className="section s-adresse" id="adresse" aria-labelledby="adresse-title">
-        <div className="container s-adresse__grid">
-          <Tilt as="figure" className="s-adresse__photo" max={5} lift={8}>
-            <Parallax speed={18}>
-              <Pic name="casa-facade" alt={t.home.adresse.imgAlt} sizes="(max-width: 920px) 92vw, 45vw" />
-            </Parallax>
-            <figcaption>
-              <MapPin aria-hidden="true" /> {t.home.adresse.caption}
-            </figcaption>
-          </Tilt>
-
-          <Reveal className="s-adresse__copy" effect="3d">
+      {/* Infos pratiques : adresse, horaires, carte */}
+      <section className="soiree-pratique" id="adresse" aria-labelledby="adresse-title">
+        <div className="container soiree-pratique__grid">
+          <div>
             <p className="eyebrow">{t.home.adresse.eyebrow}</p>
             <h2 id="adresse-title" className="display h2">
               {t.home.adresse.title1} <em>{t.home.adresse.title2}</em>
@@ -547,11 +401,7 @@ export default function Home() {
               <br />
               {business.address.postalCode} {business.address.city}, {business.address.country}
             </address>
-            <div className="mt-6">
-              <HoursList showNote />
-            </div>
-            <MapEmbed />
-            <div className="s-adresse__actions">
+            <div className="soiree-pratique__actions">
               <a
                 className="btn btn--primary"
                 href={mapsDirectionsUrl}
@@ -565,22 +415,19 @@ export default function Home() {
                 {t.home.adresse.cta} <ArrowRight aria-hidden="true" />
               </Link>
             </div>
-          </Reveal>
+            <HoursList showNote />
+          </div>
+          <div>
+            <figure className="soiree-pratique__photo">
+              <Pic name="casa-facade" alt={t.home.adresse.imgAlt} sizes="(max-width: 920px) 92vw, 45vw" />
+              <figcaption>
+                <MapPin aria-hidden="true" /> {t.home.adresse.caption}
+              </figcaption>
+            </figure>
+            <MapEmbed />
+          </div>
         </div>
       </section>
-    </ >
-  );
-}
-
-function RailFigure({ item, photo }: { item: { name: string; shape: 'wide' | 'tall' }; photo: { alt?: string; caption?: string } }) {
-  return (
-    <Reveal as="figure" className={`rail__item ${item.shape === 'wide' ? 'rail__item--wide' : 'rail__item--tall'}`} effect="3d">
-      <Tilt max={7} lift={8}>
-        <Parallax speed={12}>
-          <Pic name={item.name} alt={photo.alt ?? ''} sizes={item.shape === 'wide' ? '(max-width: 760px) 82vw, 44vw' : '(max-width: 760px) 62vw, 28vw'} />
-        </Parallax>
-      </Tilt>
-      <figcaption>{photo.caption ?? ''}</figcaption>
-    </Reveal>
+    </div>
   );
 }

@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarCheck } from 'lucide-react';
-import { Pic } from './Pic';
-import { Parallax } from './Parallax';
 import { Reveal } from './Reveal';
+import { FacadeScene } from './FacadeScene';
 import { useI18n } from '../i18n';
 
+/** Bandeau d'appel à l'action des pages secondaires : même scène 3D que l'accueil. */
 export function CtaBand({
   image = 'casa-facade-2',
   title,
@@ -17,10 +17,7 @@ export function CtaBand({
 }) {
   const { t } = useI18n();
   return (
-    <section className="s-final" aria-labelledby="cta-final-title">
-      <Parallax className="s-final__media" speed={34}>
-        <Pic name={image} alt="" sizes="100vw" />
-      </Parallax>
+    <FacadeScene id="cta-final" labelledBy="cta-final-title" image={image}>
       <Reveal effect="3d" className="container s-final__content">
         <p className="eyebrow eyebrow--light eyebrow--plain justify-center">{t.home.final.eyebrow}</p>
         <h2 id="cta-final-title" className="display display--light h2">
@@ -40,6 +37,6 @@ export function CtaBand({
           </Link>
         </div>
       </Reveal>
-    </section>
+    </FacadeScene>
   );
 }

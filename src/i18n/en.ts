@@ -12,7 +12,7 @@ export const en: Dict = {
       description: 'The spirit of Casa Montana in Wavre: a warm place inspired by the Italian arte di vivere, good company, antipasti and evenings that bring people together.',
     },
     '/la-carte': {
-      title: 'Menu | Casa Montana Wavre — Spritz, cocktails, wines & antipasti',
+      title: 'Menu | Casa Montana Wavre — Spritz & antipasti',
       description: 'See the Casa Montana menu in Wavre: spritz and cocktails, wines, antipasti and boards to share. A menu that changes with the seasons.',
     },
     '/evenements': {

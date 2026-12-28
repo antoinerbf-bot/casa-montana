@@ -8,6 +8,7 @@ Concept : « La Dolce Vita, à deux pas de chez vous. » — signature : « On v
 
 - React 19 + TypeScript strict + Vite 6 + Tailwind CSS v4 (`@tailwindcss/vite`) + `react-router-dom` 7 + `lucide-react`.
 - Rendu prérendu (SSR) à la compilation : `src/entry-server.tsx` + `scripts/prerender.mjs` génèrent un HTML complet par route, `sitemap.xml` et `robots.txt`.
+- Découpage par route : chaque page est chargée à la demande (`React.lazy` dans `src/App.tsx`) et a son propre fichier JavaScript. `src/main.tsx` charge le fichier de la route courante avant d'hydrater le HTML prérendu.
 - Serveur Node.js sans dépendance (`server/index.mjs`, Node ≥ 20) : héberge `dist/` et expose l'API de demande de réservation. Une variante serverless Vercel existe dans `api/` (voir `docs/DEPLOYMENT.md`).
 - Pipeline images : `sharp` → AVIF + WebP responsives (480 / 768 / 1080 / 1440 / 1920 px), manifeste `src/data/images.generated.json`.
 
@@ -68,7 +69,8 @@ Aucun secret n'est écrit dans le code. Ne jamais committer de fichier `.env`. U
 - **Occasions** : `src/data/occasions.ts`.
 - **Photos de la galerie** : `src/data/photos.ts`. Les images proviennent de `scripts/images.config.mjs` → `npm run images`.
 - **Logo** : logo officiel dans `public/brand/logo-master.png` (médaillon rond, 1024×1024, fond transparent). Déclinaisons générées par `npm run brand` : `logo-160/320/512/640.png`, `favicon-32/48.png`, `apple-touch-icon.png` (180×180) et l'image Open Graph. Pour changer de logo : `node scripts/brand-assets.mjs --from <fichier carré>` puis `npm run build`.
-- **Effets 3D et mouvement** : `Tilt` (inclinaison + reflet qui suit le pointeur), `Parallax` (profondeur au défilement), `Reveal` avec `effect="3d"` (apparition en perspective) et `Coverflow3D` (album 3D de la section « Les visages », `src/components/Coverflow3D.tsx` : flèches, points, clavier, glissement tactile, lecture automatique). Le hero et les en-têtes de page réagissent au pointeur. Les effets au pointeur sont réservés aux appareils à pointeur fin et tout est désactivé si `prefers-reduced-motion` est actif. Chaque changement de page entre en perspective (`PageTransition` dans `src/components/Layout.tsx`). La section finale de l'accueil (`FacadeScene`, `src/components/FacadeScene.tsx`) est une scène 3D : façade, halos, faisceau, poussières et médaillon sur des plans de profondeur différents, caméra qui suit le pointeur.
+- **Effets 3D et mouvement** : `Tilt` (inclinaison + reflet qui suit le pointeur), `Parallax` (profondeur au défilement), `Reveal` avec `effect="3d"` (apparition en perspective) et `Coverflow3D` (album 3D de la section « Les visages », `src/components/Coverflow3D.tsx` : flèches, points, clavier, glissement tactile, lecture automatique). Le hero et les en-têtes de page réagissent au pointeur. Les effets au pointeur sont réservés aux appareils à pointeur fin et tout est désactivé si `prefers-reduced-motion` est actif. Chaque changement de page entre en perspective (`PageTransition` dans `src/components/Layout.tsx`). La section finale de l'accueil (`FacadeScene`, `src/components/FacadeScene.tsx`) est une scène 3D : façade, halos, faisceau, poussières et médaillon sur des plans de profondeur différents, caméra qui suit le pointeur ; les pages secondaires utilisent la même scène via `CtaBand`.
+- **Accueil « Une soirée à la Casa »** : six tableaux plein écran (hero, l'aperitivo, la Casa Live, les visages, les occasions, la façade) dans `src/pages/Home.tsx`, styles `.chapitre*` en fin de `src/styles/app.css`. Un seul moteur de profondeur (un écouteur de défilement, un pointeur) règle `--p` par chapitre et `--mx` / `--my` sur la racine ; chaque photo choisit son amplitude avec `--d`. Le défilement agit aussi sur mobile ; le pointeur, seulement sur pointeur fin ; tout est coupé si `prefers-reduced-motion` est actif.
 - **Textes des pages** : `src/pages/*.tsx`, styles dans `src/styles/app.css`.
 - **Traductions** : `src/i18n/fr.ts` est la référence ; `src/i18n/en.ts` et `src/i18n/nl.ts` contiennent les versions anglaise et néerlandaise. Toute clé ajoutée dans `fr.ts` doit exister dans les deux autres langues (vérifié par TypeScript).
 
@@ -102,7 +104,7 @@ La table n'est **jamais** confirmée automatiquement : l'écran final et les pag
 - GA4 n'est chargé que si `config/business.json` → `features.analyticsGa4Id` est renseigné **et** que l'utilisateur a accepté.
 - Événements suivis : `reservation_start`, `reservation_request_submitted`, `menu_view`, `event_view`, `directions_click`, `phone_click`, `instagram_click`, `share_click` (`src/lib/analytics.ts`).
 - Carte OpenStreetMap chargée uniquement après clic ; aucun son d'ambiance (aucun fichier sous licence disponible, champ `features.ambienceAudioUrl` vide → non affiché).
-- Polices : Google Fonts (Cormorant Garamond, Manrope, Caveat).
+- Polices : hébergées localement dans `public/fonts` (Cormorant Garamond, Manrope, Caveat — sous-ensembles latin et latin-ext, fichiers variables). `src/styles/fonts.css` est généré par `npm run fonts`.
 
 ## Structure
 

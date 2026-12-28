@@ -12,7 +12,7 @@ export const fr = {
         "L'esprit de Casa Montana à Wavre : un lieu chaleureux inspiré de l'arte di vivere italienne, des rencontres, des antipasti et des soirées qui rassemblent.",
     },
     '/la-carte': {
-      title: 'La carte | Casa Montana Wavre — Spritz, cocktails, vins & antipasti',
+      title: 'La carte | Casa Montana Wavre — Spritz & antipasti',
       description:
         'Découvrez la carte de Casa Montana à Wavre : spritz et cocktails, vins, antipasti et planches à partager. Une carte qui évolue au fil des saisons.',
     },

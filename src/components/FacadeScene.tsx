@@ -17,6 +17,8 @@ interface FacadeSceneProps {
   children: ReactNode;
   id?: string;
   labelledBy?: string;
+  /** Photo de fond de la scène (par défaut la façade). */
+  image?: string;
 }
 
 /**
@@ -25,7 +27,7 @@ interface FacadeSceneProps {
  * du logo sont sur des plans de profondeur différents. La caméra suit le
  * pointeur (pointeur fin uniquement, désactivé si prefers-reduced-motion).
  */
-export function FacadeScene({ children, id = 'reserver', labelledBy = 'final-title' }: FacadeSceneProps) {
+export function FacadeScene({ children, id = 'reserver', labelledBy = 'final-title', image = 'casa-facade-2' }: FacadeSceneProps) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -71,7 +73,7 @@ export function FacadeScene({ children, id = 'reserver', labelledBy = 'final-tit
     <section className="s-final facade3d" id={id} aria-labelledby={labelledBy} ref={ref}>
       <div className="facade3d__camera" aria-hidden="true">
         <Parallax className="s-final__media" speed={34}>
-          <Pic name="casa-facade-2" alt="" sizes="100vw" />
+          <Pic name={image} alt="" sizes="100vw" />
         </Parallax>
       </div>
       <div className="facade3d__world" aria-hidden="true">

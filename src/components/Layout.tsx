@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -24,6 +24,22 @@ function ScrollManager() {
   return null;
 }
 
+/** Transition de page en 3D : chaque nouvelle page entre en perspective.
+ * Pas d'animation au premier chargement (le HTML pré-rendu s'affiche tout de suite).
+ */
+function PageTransition({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const loads = useRef(0);
+  useEffect(() => {
+    loads.current += 1;
+  }, [pathname]);
+  return (
+    <main id="contenu" key={pathname} className={loads.current > 0 ? 'page-enter' : undefined}>
+      {children}
+    </main>
+  );
+}
+
 export function Layout({ children }: { children: ReactNode }) {
   useDocumentSeo();
   const { t } = useI18n();
@@ -35,7 +51,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {t.common.skip}
       </a>
       <Header />
-      <main id="contenu">{children}</main>
+      <PageTransition>{children}</PageTransition>
       <Footer />
       <MobileBar />
       <ConsentBanner />

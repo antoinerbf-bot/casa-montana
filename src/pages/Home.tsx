@@ -6,6 +6,7 @@ import { Reveal } from '../components/Reveal';
 import { Parallax } from '../components/Parallax';
 import { Tilt } from '../components/Tilt';
 import { Coverflow3D } from '../components/Coverflow3D';
+import { FacadeScene } from '../components/FacadeScene';
 import { HoursList } from '../components/HoursList';
 import { MapEmbed } from '../components/MapEmbed';
 import { ShareButton } from '../components/ShareButton';
@@ -501,10 +502,7 @@ export default function Home() {
       </section>
 
       {/* ============ 9. RÉSERVATION FINALE ============ */}
-      <section className="s-final" id="reserver" aria-labelledby="final-title">
-        <Parallax className="s-final__media" speed={34}>
-          <Pic name="casa-facade-2" alt="" sizes="100vw" />
-        </Parallax>
+      <FacadeScene>
         <Reveal className="container s-final__content" effect="3d">
           <p className="eyebrow eyebrow--light eyebrow--plain justify-center">{t.home.final.eyebrow}</p>
           <h2 id="final-title" className="display display--light h2">
@@ -523,7 +521,7 @@ export default function Home() {
             <ShareButton className="btn btn--outline-light btn--sm" showLabel label={t.common.sendToFriend} />
           </div>
         </Reveal>
-      </section>
+      </FacadeScene>
 
       {/* ============ 10. ADRESSE ============ */}
       <section className="section s-adresse" id="adresse" aria-labelledby="adresse-title">

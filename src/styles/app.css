@@ -4534,8 +4534,182 @@ a.journal-item.tilt:hover {
   }
 }
 
-/* ---------- 12. Mouvement réduit : tout est stable ---------- */
+/* ---------- 12. Transition de page en 3D ---------- */
+@keyframes pageEnter3d {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(0, 34px, -80px) rotateX(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+main.page-enter {
+  animation: pageEnter3d 0.72s var(--ease-out) both;
+  transform-origin: 50% 0;
+}
+
+/* ---------- 13. Scène de façade 3D (CTA finale) ---------- */
+.facade3d {
+  perspective: 1300px;
+  perspective-origin: 50% 45%;
+}
+.facade3d__camera {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--fx, 0) * -18px), calc(var(--fy, 0) * -11px), 0) scale(1.045);
+  will-change: transform;
+}
+.facade3d__world {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform: translate3d(calc(var(--fx, 0) * 10px), calc(var(--fy, 0) * 6px), 0);
+  will-change: transform;
+}
+.facade3d__glow {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.facade3d__glow--a {
+  right: 6%;
+  top: 4%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: radial-gradient(circle, rgba(255, 190, 120, 0.34), rgba(255, 170, 90, 0) 68%);
+  transform: translate3d(calc(var(--fx, 0) * 38px), calc(var(--fy, 0) * 22px), 70px);
+}
+.facade3d__glow--b {
+  left: 2%;
+  bottom: -10%;
+  width: 38vw;
+  height: 38vw;
+  max-width: 520px;
+  max-height: 520px;
+  background: radial-gradient(circle, rgba(188, 88, 53, 0.42), rgba(188, 88, 53, 0) 70%);
+  transform: translate3d(calc(var(--fx, 0) * -30px), calc(var(--fy, 0) * -18px), 40px);
+}
+.facade3d__sweep {
+  position: absolute;
+  top: -30%;
+  left: 0;
+  width: 34vw;
+  height: 160%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 220, 170, 0) 0%,
+    rgba(255, 220, 170, 0.16) 45%,
+    rgba(255, 240, 214, 0.26) 50%,
+    rgba(255, 220, 170, 0.16) 55%,
+    rgba(255, 220, 170, 0) 100%
+  );
+  mix-blend-mode: screen;
+  animation: facadeSweep 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes facadeSweep {
+  0% {
+    transform: translateZ(90px) translateX(-45vw) skewX(-16deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    transform: translateZ(90px) translateX(125vw) skewX(-16deg);
+    opacity: 0;
+  }
+}
+.facade3d__dust {
+  position: absolute;
+  inset: 0;
+}
+.facade3d__dust i {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--s, 3px);
+  height: var(--s, 3px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 160, 0.95), rgba(255, 160, 90, 0) 72%);
+  opacity: 0.6;
+  animation: facadeDust var(--d, 14s) ease-in-out infinite;
+  animation-delay: var(--dl, 0s);
+  will-change: transform, opacity;
+}
+@keyframes facadeDust {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(var(--dx, 16px), var(--dy, -28px), 0) scale(1.1);
+  }
+}
+.facade3d__badge {
+  position: absolute;
+  top: 11%;
+  right: 7%;
+  width: clamp(86px, 8.6vw, 132px);
+  transform: translateZ(110px) translate3d(calc(var(--fx, 0) * -26px), calc(var(--fy, 0) * -16px), 0)
+    rotateY(calc(var(--fx, 0) * 12deg)) rotateX(calc(var(--fy, 0) * -9deg));
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.55));
+  will-change: transform;
+}
+.facade3d__badge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  animation: facadeBadge 9s ease-in-out infinite;
+}
+@keyframes facadeBadge {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+@media (max-width: 920px) {
+  .facade3d__badge {
+    display: none;
+  }
+}
+
+/* ---------- 14. Mouvement réduit : tout est stable ---------- */
 @media (prefers-reduced-motion: reduce) {
+  main.page-enter {
+    animation: none;
+  }
+  .facade3d__camera,
+  .facade3d__world,
+  .facade3d__glow--a,
+  .facade3d__glow--b,
+  .facade3d__badge,
+  .facade3d__sweep {
+    transform: none !important;
+  }
+  .facade3d__sweep,
+  .facade3d__dust {
+    display: none;
+  }
+  .facade3d__badge img {
+    animation: none;
+  }
   html.js .reveal--3d {
     opacity: 1 !important;
     transform: none !important;

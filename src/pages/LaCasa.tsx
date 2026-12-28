@@ -27,13 +27,15 @@ export default function LaCasa() {
 
       <section className="section section--ivory">
         <div className="container story-intro">
-          <Reveal className="story-intro__media">
-            <Parallax speed={24}>
-              <Pic name="casa-logo-sign" alt={c.intro.imgAlt} sizes="(max-width: 920px) 92vw, 44vw" />
-            </Parallax>
+          <Reveal className="story-intro__media" effect="3d">
+            <Tilt max={6} lift={8}>
+              <Parallax speed={24}>
+                <Pic name="casa-logo-sign" alt={c.intro.imgAlt} sizes="(max-width: 920px) 92vw, 44vw" />
+              </Parallax>
+            </Tilt>
             <p className="story-intro__quote">{c.intro.quote}</p>
           </Reveal>
-          <Reveal>
+          <Reveal effect="3d">
             <p className="eyebrow">{c.intro.eyebrow}</p>
             <h2 className="display h2">
               {c.intro.title1} <em>{c.intro.title2}</em>
@@ -58,7 +60,7 @@ export default function LaCasa() {
 
       <section className="section section--olive">
         <div className="container">
-          <Reveal className="max-w-[38rem] mb-12">
+          <Reveal className="max-w-[38rem] mb-12" effect="3d">
             <p className="eyebrow eyebrow--light">{c.pillars.eyebrow}</p>
             <h2 className="display display--light h2">
               {c.pillars.title1} <em>{c.pillars.title2}</em>
@@ -66,7 +68,7 @@ export default function LaCasa() {
           </Reveal>
           <div className="pillars">
             {c.pillars.items.map((p, i) => (
-              <Reveal key={p.title} className="pillar" delay={i * 100}>
+              <Reveal key={p.title} className="pillar" delay={i * 100} effect="3d">
                 <span className="pillar__num">0{i + 1}</span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
@@ -78,7 +80,7 @@ export default function LaCasa() {
 
       <section className="section section--cream">
         <div className="container split">
-          <Reveal className="split__media">
+          <Reveal className="split__media" effect="3d">
             <Tilt as="figure" max={6} lift={8}>
               <Parallax speed={18}>
                 <Pic name="casa-billiard" alt={c.place.imgAlt1} sizes="(max-width: 920px) 50vw, 28vw" />
@@ -90,7 +92,7 @@ export default function LaCasa() {
               </Parallax>
             </Tilt>
           </Reveal>
-          <Reveal>
+          <Reveal effect="3d">
             <p className="eyebrow">{c.place.eyebrow}</p>
             <h2 className="display h2">
               {c.place.title1} <em>{c.place.title2}</em>
@@ -117,7 +119,7 @@ export default function LaCasa() {
 
       <section className="section section--espresso">
         <div className="container">
-          <Reveal className="max-w-[38rem] mb-12">
+          <Reveal className="max-w-[38rem] mb-12" effect="3d">
             <p className="eyebrow eyebrow--light">{c.chapters.eyebrow}</p>
             <h2 className="display display--light h2">
               {c.chapters.title1} <em>{c.chapters.title2}</em>
@@ -125,7 +127,7 @@ export default function LaCasa() {
           </Reveal>
           <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
             {c.chapters.items.map((chapter, i) => (
-              <Reveal key={chapter.time} className="pillar" delay={i * 80}>
+              <Reveal key={chapter.time} className="pillar" delay={i * 80} effect="3d">
                 <span className="pillar__num">{chapter.time}</span>
                 <h3>{chapter.title}</h3>
                 <p>{chapter.text}</p>

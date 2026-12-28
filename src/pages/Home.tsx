@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, CalendarCheck, ChevronDown, ChevronRight, Instagram, MapPin, Music2, Navigation, Sparkles } from 'lucide-react';
 import { Pic } from '../components/Pic';
 import { Reveal } from '../components/Reveal';
 import { Parallax } from '../components/Parallax';
 import { Tilt } from '../components/Tilt';
+import { Coverflow3D } from '../components/Coverflow3D';
 import { HoursList } from '../components/HoursList';
 import { MapEmbed } from '../components/MapEmbed';
 import { ShareButton } from '../components/ShareButton';
@@ -52,6 +53,15 @@ const ALBUM_ITEMS: { name: string; cls: string; sizes: string }[] = [
 // Auto-advancing hero images
 const HERO_IMAGES = ['hero-1', 'hero-2', 'hero-3'] as const;
 
+// Braises dorées qui montent dans le hero (profondeur, mouvement lent).
+const EMBERS: CSSProperties[] = Array.from({ length: 14 }, (_, i) => ({
+  '--x': `${(i * 37 + 11) % 100}%`,
+  '--s': `${(3 + (i % 4) * 1.5).toFixed(1)}px`,
+  '--d': `${12 + (i % 5) * 3}s`,
+  '--dl': `${(-i * 2.3).toFixed(1)}s`,
+  '--drift': `${(i % 2 ? 1 : -1) * (30 + ((i * 13) % 60))}px`,
+}) as CSSProperties);
+
 export default function Home() {
   const { t } = useI18n();
   const [occasionId, setOccasionId] = useState(occasions[0].id);
@@ -96,7 +106,50 @@ export default function Home() {
     };
   }, []);
 
+  // Profondeur 3D du hero : la photo, les halos, le médaillon et le texte
+  // réagissent au pointeur à des vitesses différentes (--mx / --my dans [-1, 1]).
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    const apply = () => {
+      raf = 0;
+      cx += (tx - cx) * 0.09;
+      cy += (ty - cy) * 0.09;
+      el.style.setProperty('--mx', cx.toFixed(3));
+      el.style.setProperty('--my', cy.toFixed(3));
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = window.requestAnimationFrame(apply);
+    };
+    const onMove = (e: PointerEvent) => {
+      tx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+      ty = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+      if (!raf) raf = window.requestAnimationFrame(apply);
+    };
+    const onLeave = () => {
+      tx = 0;
+      ty = 0;
+      if (!raf) raf = window.requestAnimationFrame(apply);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
   const marquee = [...t.home.marquee, ...t.home.marquee, ...t.home.marquee];
+  const albumSlides = ALBUM_ITEMS.map((a) => {
+    const p = photo(a.name);
+    return { name: a.name, alt: p.alt ?? '', caption: p.caption ?? '', sizes: a.sizes };
+  });
 
   return (
     < >
@@ -112,15 +165,21 @@ export default function Home() {
         <div className="hero__mobile-media" aria-hidden="true">
           <Pic name="hero-mobile" alt="" sizes="100vw" />
         </div>
-        <span className="hero__glow hero__glow--a" aria-hidden="true" />
-        <span className="hero__glow hero__glow--b" aria-hidden="true" />
+        <div className="hero__glows" aria-hidden="true">
+          <span className="hero__glow hero__glow--a" />
+          <span className="hero__glow hero__glow--b" />
+        </div>
+        <span className="hero__spot" aria-hidden="true" />
+        <div className="hero__embers" aria-hidden="true">
+          {EMBERS.map((s, i) => (
+            <i key={i} style={s} />
+          ))}
+        </div>
 
         <div className="hero__brand" aria-hidden="true">
-          <Tilt max={12} lift={0}>
-            <div className="brand-medallion">
-              <img className="brand-medallion__logo" src="/brand/logo-640.png" alt={t.home.hero.brandAlt} width={640} height={640} />
-            </div>
-          </Tilt>
+          <div className="brand-medallion">
+            <img className="brand-medallion__logo" src="/brand/logo-640.png" alt={t.home.hero.brandAlt} width={640} height={640} />
+          </div>
         </div>
 
         <div className="container hero__content">
@@ -169,7 +228,7 @@ export default function Home() {
       <section className="section s-benvenuti" id="benvenuti" aria-labelledby="benvenuti-title">
         <span className="ambient-orb ambient-orb--terra" aria-hidden="true" />
         <div className="container s-benvenuti__grid">
-          <Reveal className="editorial-media">
+          <Reveal className="editorial-media" effect="3d">
             <Tilt className="editorial-media__tilt" max={6} lift={10}>
               <Parallax as="figure" className="editorial-media__main" speed={26}>
                 <Pic name="casa-logo-wall" alt={t.home.benvenuti.imgMainAlt} sizes="(max-width: 920px) 72vw, 36vw" />
@@ -185,7 +244,7 @@ export default function Home() {
             </Tilt>
           </Reveal>
 
-          <Reveal className="s-benvenuti__copy">
+          <Reveal className="s-benvenuti__copy" effect="3d">
             <p className="eyebrow">{t.home.benvenuti.eyebrow}</p>
             <h2 id="benvenuti-title" className="display h2">
               {t.home.benvenuti.title1} <em>{t.home.benvenuti.title2}</em>
@@ -202,7 +261,7 @@ export default function Home() {
       {/* ============ 3. L'HEURE DE L'APERITIVO ============ */}
       <section className="section s-aperitivo" id="aperitivo" aria-labelledby="aperitivo-title">
         <div className="container">
-          <Reveal className="s-aperitivo__head">
+          <Reveal className="s-aperitivo__head" effect="3d">
             <div>
               <p className="eyebrow">{t.home.aperitivo.eyebrow}</p>
               <h2 id="aperitivo-title" className="display h2">
@@ -218,10 +277,12 @@ export default function Home() {
             {APERITIVO_MOSAIC.map((m, i) => {
               const p = photo(m.name);
               return (
-                <Reveal as="figure" key={m.name} className={`editorial-mosaic__item ${m.cls}`} delay={i * 70}>
-                  <Parallax speed={i % 2 === 0 ? 22 : -16}>
-                    <Pic name={m.name} alt={p.alt ?? ''} sizes={m.sizes} />
-                  </Parallax>
+                <Reveal as="figure" key={m.name} className={`editorial-mosaic__item ${m.cls}`} delay={i * 70} effect="3d">
+                  <Tilt max={7} lift={8}>
+                    <Parallax speed={i % 2 === 0 ? 22 : -16}>
+                      <Pic name={m.name} alt={p.alt ?? ''} sizes={m.sizes} />
+                    </Parallax>
+                  </Tilt>
                   {m.caption && <figcaption>{p.caption}</figcaption>}
                 </Reveal>
               );
@@ -241,7 +302,7 @@ export default function Home() {
       {/* ============ 4. UNE CASA QUI VIT ============ */}
       <section className="section s-vivante" id="vivante" aria-labelledby="vivante-title">
         <div className="container s-vivante__head">
-          <Reveal>
+          <Reveal effect="3d">
             <p className="eyebrow">{t.home.vivante.eyebrow}</p>
             <h2 id="vivante-title" className="display h2">
               {t.home.vivante.title1} <em>{t.home.vivante.title2}</em>
@@ -276,7 +337,7 @@ export default function Home() {
       {/* ============ 5. LA CASA LIVE ============ */}
       <section className="section s-live" id="live" aria-labelledby="live-title">
         <div className="container s-live__grid">
-          <Reveal className="s-live__copy">
+          <Reveal className="s-live__copy" effect="3d">
             <p className="eyebrow eyebrow--light">{t.home.live.eyebrow}</p>
             <h2 id="live-title" className="display display--light h2">
               {t.home.live.title1} <em>{t.home.live.title2}</em>
@@ -324,7 +385,7 @@ export default function Home() {
       {/* ============ 6. LES VISAGES ============ */}
       <section className="section s-visages" id="visages" aria-labelledby="visages-title">
         <div className="container">
-          <Reveal className="s-visages__head">
+          <Reveal className="s-visages__head" effect="3d">
             <div>
               <p className="eyebrow eyebrow--light">{t.home.visages.eyebrow}</p>
               <h2 id="visages-title" className="display display--light h2">
@@ -333,24 +394,14 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div className="album">
-            {ALBUM_ITEMS.map((a) => {
-              const p = photo(a.name);
-              return (
-                <Tilt as="figure" key={a.name} className={`album__photo ${a.cls}`} max={7} lift={10}>
-                  <Pic name={a.name} alt={p.alt ?? ''} sizes={a.sizes} />
-                  <figcaption>{p.caption}</figcaption>
-                </Tilt>
-              );
-            })}
-          </div>
+          <Coverflow3D items={albumSlides} />
         </div>
       </section>
 
       {/* ============ 7. OCCASIONS ============ */}
       <section className="section s-occasions" id="occasions" aria-labelledby="occasions-title">
         <div className="container">
-          <Reveal className="max-w-[40rem]">
+          <Reveal className="max-w-[40rem]" effect="3d">
             <p className="eyebrow eyebrow--light">{t.home.occasions.eyebrow}</p>
             <h2 id="occasions-title" className="display display--light h2">
               {t.home.occasions.title1} <em>{t.home.occasions.title2}</em>
@@ -401,7 +452,7 @@ export default function Home() {
       {/* ============ 8. JOURNAL ============ */}
       <section className="section s-journal" id="journal" aria-labelledby="journal-title">
         <div className="container">
-          <Reveal className="s-journal__head">
+          <Reveal className="s-journal__head" effect="3d">
             <div>
               <p className="eyebrow">{t.home.journal.eyebrow}</p>
               <h2 id="journal-title" className="display h2">
@@ -451,10 +502,10 @@ export default function Home() {
 
       {/* ============ 9. RÉSERVATION FINALE ============ */}
       <section className="s-final" id="reserver" aria-labelledby="final-title">
-        <div className="s-final__media" aria-hidden="true">
+        <Parallax className="s-final__media" speed={34}>
           <Pic name="casa-facade-2" alt="" sizes="100vw" />
-        </div>
-        <Reveal className="container s-final__content">
+        </Parallax>
+        <Reveal className="container s-final__content" effect="3d">
           <p className="eyebrow eyebrow--light eyebrow--plain justify-center">{t.home.final.eyebrow}</p>
           <h2 id="final-title" className="display display--light h2">
             {t.home.final.title1} <em>{t.home.final.title2}</em>
@@ -486,7 +537,7 @@ export default function Home() {
             </figcaption>
           </Tilt>
 
-          <Reveal className="s-adresse__copy">
+          <Reveal className="s-adresse__copy" effect="3d">
             <p className="eyebrow">{t.home.adresse.eyebrow}</p>
             <h2 id="adresse-title" className="display h2">
               {t.home.adresse.title1} <em>{t.home.adresse.title2}</em>
@@ -525,10 +576,12 @@ export default function Home() {
 
 function RailFigure({ item, photo }: { item: { name: string; shape: 'wide' | 'tall' }; photo: { alt?: string; caption?: string } }) {
   return (
-    <Reveal as="figure" className={`rail__item ${item.shape === 'wide' ? 'rail__item--wide' : 'rail__item--tall'}`}>
-      <Parallax speed={12}>
-        <Pic name={item.name} alt={photo.alt ?? ''} sizes={item.shape === 'wide' ? '(max-width: 760px) 82vw, 44vw' : '(max-width: 760px) 62vw, 28vw'} />
-      </Parallax>
+    <Reveal as="figure" className={`rail__item ${item.shape === 'wide' ? 'rail__item--wide' : 'rail__item--tall'}`} effect="3d">
+      <Tilt max={7} lift={8}>
+        <Parallax speed={12}>
+          <Pic name={item.name} alt={photo.alt ?? ''} sizes={item.shape === 'wide' ? '(max-width: 760px) 82vw, 44vw' : '(max-width: 760px) 62vw, 28vw'} />
+        </Parallax>
+      </Tilt>
       <figcaption>{photo.caption ?? ''}</figcaption>
     </Reveal>
   );

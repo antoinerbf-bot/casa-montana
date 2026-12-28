@@ -8,10 +8,12 @@ interface RevealProps {
   as?: 'div' | 'section' | 'article' | 'figure' | 'li' | 'span' | 'header' | 'p';
   style?: CSSProperties;
   id?: string;
+  /** 'fade' : glissement vertical simple. '3d' : la carte se redresse en perspective. */
+  effect?: 'fade' | '3d';
 }
 
 /** Révélation douce au défilement (sans dépendance, désactivée si prefers-reduced-motion). */
-export function Reveal({ children, className = '', delay = 0, as = 'div', style, id }: RevealProps) {
+export function Reveal({ children, className = '', delay = 0, as = 'div', style, id, effect = 'fade' }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const el = ref.current;
@@ -39,7 +41,7 @@ export function Reveal({ children, className = '', delay = 0, as = 'div', style,
     <Tag
       id={id}
       ref={ref as React.Ref<HTMLDivElement>}
-      className={`reveal ${className}`.trim()}
+      className={`reveal${effect === '3d' ? ' reveal--3d' : ''} ${className}`.trim()}
       style={{ ...style, ...(delay ? ({ '--reveal-delay': `${delay}ms` } as CSSProperties) : {}) }}
     >
       {children}

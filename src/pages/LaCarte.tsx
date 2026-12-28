@@ -3,6 +3,8 @@ import { ArrowRight, Info } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { Pic } from '../components/Pic';
 import { Reveal } from '../components/Reveal';
+import { Tilt } from '../components/Tilt';
+import { Parallax } from '../components/Parallax';
 import { CtaBand } from '../components/CtaBand';
 import { menuCategories } from '../data/menu';
 import { track } from '../lib/analytics';
@@ -48,10 +50,14 @@ export default function LaCarte() {
 
       <section className="section section--ivory">
         <div className="container menu-intro">
-          <Reveal className="menu-intro__media">
-            <Pic name="spritz-barrel" alt={c.intro.imgAlt} sizes="(max-width: 920px) 92vw, 46vw" />
+          <Reveal className="menu-intro__media" effect="3d">
+            <Tilt max={6} lift={8}>
+              <Parallax speed={20}>
+                <Pic name="spritz-barrel" alt={c.intro.imgAlt} sizes="(max-width: 920px) 92vw, 46vw" />
+              </Parallax>
+            </Tilt>
           </Reveal>
-          <Reveal>
+          <Reveal effect="3d">
             <p className="eyebrow">{c.intro.eyebrow}</p>
             <h2 className="display h2">
               {c.intro.title1} <em>{c.intro.title2}</em>
@@ -81,10 +87,12 @@ export default function LaCarte() {
           {menuCategories.map((cat, i) => {
             const m = t.menu.categories[cat.id];
             return (
-              <Reveal key={cat.id} as="article" id={cat.id} className="menu-cat">
-                <figure className="menu-cat__media">
-                  <Pic name={cat.image} alt={m.imageAlt} sizes="(max-width: 920px) 92vw, 38vw" />
-                </figure>
+              <Reveal key={cat.id} as="article" id={cat.id} className="menu-cat" effect="3d">
+                <Tilt as="figure" className="menu-cat__media" max={7} lift={10}>
+                  <Parallax speed={16}>
+                    <Pic name={cat.image} alt={m.imageAlt} sizes="(max-width: 920px) 92vw, 38vw" />
+                  </Parallax>
+                </Tilt>
                 <div>
                   <span className="menu-cat__index">0{i + 1}</span>
                   <h2>{m.title}</h2>

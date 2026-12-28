@@ -9,13 +9,15 @@ interface TiltProps {
   lift?: number;
   as?: 'div' | 'figure';
   style?: CSSProperties;
+  /** Reflet lumineux qui suit le pointeur sur la carte. */
+  glare?: boolean;
 }
 
-/** Effet 3D raffiné au survol : la carte s'incline vers le curseur avec une légère élévation.
+/** Effet 3D au survol : la carte s'incline vers le curseur avec une légère élévation,
+ * une ombre portée et un reflet lumineux (classe .tilt__glare).
  * Actif uniquement sur les appareils à pointeur fin et sans reduced-motion.
- * Ajoute un effet de perspective et des ombres douces pour un look plus immersif.
  */
-export function Tilt({ children, className = '', max = 6, lift = 12, as = 'div', style }: TiltProps) {
+export function Tilt({ children, className = '', max = 6, lift = 12, as = 'div', style, glare = true }: TiltProps) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -81,6 +83,7 @@ export function Tilt({ children, className = '', max = 6, lift = 12, as = 'div',
       style={tiltStyle}
     >
       {children}
+      {glare && <span className="tilt__glare" aria-hidden="true" />}
     </Tag>
   );
 }

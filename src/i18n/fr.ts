@@ -199,6 +199,9 @@ export const fr = {
       eyebrow: 'Les visages de la Casa',
       title1: 'Une maison, des visages,',
       title2: 'des histoires.',
+      aria: 'Album photo en 3D',
+      goTo: 'Voir la photo : {caption}',
+      hint: 'Glissez ou utilisez les flèches',
     },
     occasions: {
       eyebrow: 'Et si on se retrouvait à la Casa ?',

@@ -62,7 +62,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
           <button type="button" className="lightbox__prev" onClick={() => onNavigate((index! - 1 + photos.length) % photos.length)} aria-label={t.common.prev}>
             <ChevronLeft aria-hidden="true" />
           </button>
-          <figure>
+          <figure key={photo.name}>
             <PictureLarge name={photo.name} alt={photoText?.alt ?? ''} />
             <figcaption>
               {photoText?.caption}

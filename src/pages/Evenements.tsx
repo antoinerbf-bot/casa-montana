@@ -40,7 +40,7 @@ export default function Evenements() {
 
       <section className="section section--dark">
         <div className="container">
-          <Reveal>
+          <Reveal effect="3d">
             <div className="events-note">
               <div>
                 <p className="eyebrow eyebrow--light">{c.note.eyebrow}</p>
@@ -62,7 +62,7 @@ export default function Evenements() {
           {events.length > 0 && (
             <div className="events-grid">
               {events.map((ev, i) => (
-                <Reveal key={ev.id} as="article" className="event-card" delay={i * 70}>
+                <Reveal key={ev.id} as="article" className="event-card" delay={i * 70} effect="3d">
                   <figure className="event-card__media">
                     <Pic name={ev.image} alt={ev.imageAlt} sizes="(max-width: 760px) 92vw, 30vw" />
                   </figure>
@@ -89,7 +89,7 @@ export default function Evenements() {
 
       <section className="section section--cream">
         <div className="container">
-          <Reveal className="section-head max-w-[42rem]">
+          <Reveal className="section-head max-w-[42rem]" effect="3d">
             <p className="eyebrow">{c.vibes.eyebrow}</p>
             <h2 className="display h2">
               {c.vibes.title1} <em>{c.vibes.title2}</em>
@@ -97,7 +97,7 @@ export default function Evenements() {
           </Reveal>
           <div className="events-grid !mt-0">
             {c.vibes.items.map((v, i) => (
-              <Reveal key={v.title} as="article" className="event-card !bg-[var(--ivory)] !border-[var(--line)]" delay={i * 80}>
+              <Reveal key={v.title} as="article" className="event-card !bg-[var(--ivory)] !border-[var(--line)]" delay={i * 80} effect="3d">
                 <figure className="event-card__media">
                   <Pic name={VIBE_IMAGES[i]} alt={v.alt} sizes="(max-width: 760px) 92vw, 30vw" />
                 </figure>
@@ -116,7 +116,7 @@ export default function Evenements() {
 
       <section className="section section--cream !pt-0">
         <div className="container">
-          <Reveal className="mb-8">
+          <Reveal className="mb-8" effect="3d">
             <p className="eyebrow">{c.gallery.eyebrow}</p>
             <h2 className="display h2">
               {c.gallery.title1} <em>{c.gallery.title2}</em>

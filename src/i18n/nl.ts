@@ -194,6 +194,9 @@ export const nl: Dict = {
       eyebrow: 'De gezichten van de Casa',
       title1: 'Een huis, gezichten,',
       title2: 'verhalen.',
+      aria: '3D-fotoalbum',
+      goTo: 'Bekijk de foto: {caption}',
+      hint: 'Sleep of gebruik de pijltjestoetsen',
     },
     occasions: {
       eyebrow: 'Zullen we afspreken in de Casa?',

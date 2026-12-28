@@ -4145,3 +4145,441 @@ a.journal-item.tilt:hover {
     opacity: 1;
   }
 }
+
+/* ============================================================
+   IMMERSION 3D — profondeur, reflets, carrousel, révélations
+   ============================================================ */
+
+/* ---------- 1. Cartes Tilt : reflet qui suit le pointeur ---------- */
+.tilt {
+  position: relative;
+}
+.tilt__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    26rem 18rem at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+    rgba(255, 238, 208, 0.34),
+    rgba(255, 238, 208, 0) 62%
+  );
+  mix-blend-mode: screen;
+}
+.tilt.is-tilting > .tilt__glare {
+  opacity: 1;
+}
+.editorial-media__tilt .editorial-media__stamp {
+  transform: rotate(7deg) translateZ(44px);
+}
+
+/* ---------- 2. Révélation 3D au défilement ---------- */
+html.js .reveal--3d {
+  opacity: 0;
+  transform: perspective(1200px) translateY(46px) rotateX(12deg);
+  transform-origin: 50% 100%;
+  transition: opacity 0.95s ease, transform 1.1s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js .reveal--3d.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 3. Hero : profondeur au pointeur, braises, halo ---------- */
+.hero {
+  perspective: 1200px;
+  perspective-origin: 50% 42%;
+}
+.hero__media {
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--hero-shift, 0px) + var(--my, 0) * -12px), 0) scale(1.06);
+  will-change: transform;
+}
+.hero__glows {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate3d(calc(var(--mx, 0) * 42px), calc(var(--my, 0) * 28px), 0);
+  will-change: transform;
+}
+.hero__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    32rem 24rem at calc(50% + var(--mx, 0) * 26%) calc(40% + var(--my, 0) * 20%),
+    rgba(255, 196, 130, 0.2),
+    transparent 68%
+  );
+}
+.hero__embers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__embers i {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: -2rem;
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 204, 140, 0.95), rgba(255, 140, 70, 0) 72%);
+  opacity: 0;
+  animation: emberRise var(--d, 15s) linear infinite;
+  animation-delay: var(--dl, 0s);
+  will-change: transform, opacity;
+}
+@keyframes emberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 30px), -92vh, 0) scale(1.2);
+  }
+}
+.hero__brand {
+  transform: translate3d(calc(var(--mx, 0) * 24px), calc(var(--hero-brand-shift, 0px) - 50% + var(--my, 0) * 14px), 0);
+  perspective: 900px;
+}
+.brand-medallion {
+  transform: rotateX(calc(var(--my, 0) * -10deg)) rotateY(calc(var(--mx, 0) * 12deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+.hero__content {
+  transform: translate3d(calc(var(--mx, 0) * -9px), calc(var(--my, 0) * -7px), 0);
+}
+
+/* ---------- 4. Bandeau défilant en 3D ---------- */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 1.05rem 0;
+  background: var(--terra-deep);
+  color: var(--ivory);
+  border-block: 1px solid rgba(255, 248, 239, 0.14);
+  perspective: 700px;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  transform-origin: 50% 100%;
+  animation: marquee3d 42s linear infinite;
+  will-change: transform;
+}
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0 1.15rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.marquee__item i {
+  font-style: normal;
+  color: var(--amber);
+}
+@keyframes marquee3d {
+  from {
+    transform: rotateX(16deg) translateX(0);
+  }
+  to {
+    transform: rotateX(16deg) translateX(-33.333%);
+  }
+}
+
+/* ---------- 5. Hero des pages secondaires : profondeur ---------- */
+.page-hero {
+  perspective: 1100px;
+}
+.page-hero__media,
+.page-hero__media.parallax-hero {
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--sy, 0px) + var(--my, 0) * -10px), 0) scale(1.08);
+  will-change: transform;
+}
+.page-hero__content {
+  transform: translate3d(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * 5px), 0);
+}
+
+/* ---------- 6. Album 3D (carrousel des visages) ---------- */
+.show3d {
+  position: relative;
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.show3d:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 10px;
+  border-radius: 10px;
+}
+.show3d__stage {
+  position: relative;
+  height: clamp(290px, 40vw, 520px);
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.show3d__stage:active {
+  cursor: grabbing;
+}
+.show3d__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(240px, 40vw, 540px);
+  margin: 0;
+  padding: 0.6rem 0.6rem 0.75rem;
+  background: var(--ivory);
+  border-radius: 3px;
+  box-shadow: 0 40px 70px -34px rgba(0, 0, 0, 0.9);
+  transform: translate(-50%, -50%) translateX(calc(var(--offset, 0) * 54%))
+    translateZ(calc(var(--abs, 0) * -150px)) rotateY(calc(var(--offset, 0) * -34deg))
+    scale(calc(1 - var(--abs, 0) * 0.05));
+  opacity: calc(1 - var(--abs, 0) * 0.16);
+  transition: transform 0.85s cubic-bezier(0.22, 0.68, 0.28, 1), opacity 0.6s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.show3d__card.is-active {
+  box-shadow: 0 48px 80px -34px rgba(0, 0, 0, 0.95);
+}
+.show3d__card:not(.is-active) {
+  cursor: pointer;
+}
+.show3d__card.is-far {
+  opacity: 0;
+  pointer-events: none;
+}
+.show3d__frame {
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--espresso);
+}
+.show3d__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3.05;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.show3d__card figcaption {
+  padding: 0.6rem 0.3rem 0.15rem;
+  font-family: var(--hand);
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  line-height: 1.1;
+  color: var(--espresso);
+  text-align: center;
+}
+.show3d__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+.show3d__arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 229, 211, 0.38);
+  background: rgba(255, 248, 239, 0.04);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.show3d__arrow:hover {
+  background: var(--terra);
+  border-color: var(--terra);
+  transform: translateY(-2px);
+}
+.show3d__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.show3d__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.show3d__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(244, 229, 211, 0.32);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+.show3d__dot.is-active {
+  width: 26px;
+  border-radius: 99px;
+  background: var(--amber);
+}
+.show3d__hint {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 229, 211, 0.5);
+}
+
+/* ---------- 7. CTA finale : photo en profondeur ---------- */
+.s-final__media {
+  inset: -12% 0;
+}
+.s-final__media img {
+  height: 100%;
+}
+
+/* ---------- 8. Médias Tilt des pages intérieures ---------- */
+.menu-intro__media .tilt,
+.story-intro__media .tilt {
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+}
+.menu-intro__media .tilt img,
+.story-intro__media .tilt img {
+  box-shadow: none;
+}
+.menu-cat__media {
+  overflow: hidden;
+}
+.menu-cat__media .parallax {
+  margin: -4% -3%;
+}
+
+/* ---------- 9. Cartes et tuiles : relief 3D au survol ---------- */
+.journal-item,
+.pillar,
+.event-card,
+.gallery-masonry__item {
+  transform-style: preserve-3d;
+}
+a.journal-item.tilt:hover {
+  transform: perspective(1000px) translateY(-8px) rotateX(3.5deg) rotateY(-2deg);
+  box-shadow: 0 30px 54px -26px rgba(0, 0, 0, 0.85);
+}
+.pillar:hover {
+  transform: perspective(900px) translateY(-6px) rotateX(3deg);
+}
+.event-card:hover {
+  transform: perspective(1000px) translateY(-6px) rotateX(2.5deg);
+  box-shadow: 0 26px 46px -26px rgba(0, 0, 0, 0.55);
+}
+.gallery-masonry__item {
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s ease;
+  will-change: transform;
+}
+.gallery-masonry__item:hover,
+.gallery-masonry__item:focus-visible {
+  transform: perspective(900px) translateY(-6px) rotateX(3deg) scale(1.02);
+  box-shadow: 0 26px 46px -24px rgba(33, 27, 24, 0.55);
+  z-index: 2;
+}
+
+/* ---------- 10. Occasions : bascule en 3D de la photo ---------- */
+@keyframes occasionFade {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateZ(-70px) rotateY(-14deg) scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translateZ(0) rotateY(0) scale(1);
+  }
+}
+
+/* ---------- 11. Visionneuse : ouverture en 3D ---------- */
+.lightbox[open] figure {
+  animation: lightboxIn 0.6s var(--ease-out) both;
+}
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: perspective(1300px) translateZ(-90px) rotateY(6deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1300px) translateZ(0) rotateY(0) scale(1);
+  }
+}
+
+/* ---------- 12. Mouvement réduit : tout est stable ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal--3d {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .tilt,
+  .tilt.is-tilting,
+  a.journal-item.tilt:hover,
+  .pillar:hover,
+  .event-card:hover,
+  .gallery-masonry__item:hover,
+  .gallery-masonry__item:focus-visible {
+    transform: none !important;
+    box-shadow: none;
+  }
+  .tilt__glare {
+    display: none;
+  }
+  .hero__media,
+  .hero__glows,
+  .hero__spot,
+  .brand-medallion,
+  .hero__content,
+  .page-hero__media,
+  .page-hero__content,
+  .s-final__media {
+    transform: none !important;
+  }
+  .hero__brand {
+    transform: translateY(-50%) !important;
+  }
+  .hero__embers {
+    display: none;
+  }
+  .marquee__track {
+    animation: none;
+    transform: none;
+  }
+  .show3d__card {
+    transition: none;
+  }
+  .occasion-visual img {
+    animation: none;
+  }
+  .lightbox[open] figure {
+    animation: none;
+  }
+}

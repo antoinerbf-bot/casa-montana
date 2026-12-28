@@ -42,7 +42,7 @@ export default function Galerie() {
 
       <section className="section section--cream">
         <div className="container">
-          <Reveal className="max-w-[42rem] mb-8">
+          <Reveal className="max-w-[42rem] mb-8" effect="3d">
             <p className="eyebrow">{c.intro.eyebrow}</p>
             <h2 className="display h2">
               {c.intro.title1} <em>{c.intro.title2}</em>

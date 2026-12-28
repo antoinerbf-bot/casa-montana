@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Pic } from './Pic';
 import { ShareButton } from './ShareButton';
@@ -16,8 +16,56 @@ interface PageHeroProps {
 
 export function PageHero({ image, alt, title, sub, crumb, sizes = '100vw' }: PageHeroProps) {
   const { t } = useI18n();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  // Profondeur 3D : la photo et le texte glissent à des vitesses différentes
+  // avec le pointeur et le défilement (désactivé si reduced-motion).
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let raf = 0;
+    const updateScroll = () => {
+      raf = 0;
+      const rect = el.getBoundingClientRect();
+      const h = rect.height || 1;
+      const p = Math.min(1, Math.max(0, -rect.top / h));
+      el.style.setProperty('--sy', `${(p * 48).toFixed(1)}px`);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateScroll);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateScroll();
+
+    let onMove: ((e: PointerEvent) => void) | null = null;
+    const onLeave = () => {
+      el.style.setProperty('--mx', '0');
+      el.style.setProperty('--my', '0');
+    };
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      onMove = (e: PointerEvent) => {
+        const rect = el.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const my = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        el.style.setProperty('--mx', Math.max(-1, Math.min(1, mx)).toFixed(3));
+        el.style.setProperty('--my', Math.max(-1, Math.min(1, my)).toFixed(3));
+      };
+      el.addEventListener('pointermove', onMove, { passive: true });
+      el.addEventListener('pointerleave', onLeave);
+    }
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (onMove) el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section className="page-hero">
+    <section className="page-hero" ref={sectionRef}>
       <div className="page-hero__media parallax-hero" aria-hidden="true">
         <Pic name={image} alt={alt} sizes={sizes} priority />
       </div>

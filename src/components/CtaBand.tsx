@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarCheck } from 'lucide-react';
 import { Pic } from './Pic';
+import { Parallax } from './Parallax';
 import { Reveal } from './Reveal';
 import { useI18n } from '../i18n';
 
@@ -17,10 +18,10 @@ export function CtaBand({
   const { t } = useI18n();
   return (
     <section className="s-final" aria-labelledby="cta-final-title">
-      <div className="s-final__media" aria-hidden="true">
+      <Parallax className="s-final__media" speed={34}>
         <Pic name={image} alt="" sizes="100vw" />
-      </div>
-      <Reveal className="container s-final__content">
+      </Parallax>
+      <Reveal effect="3d" className="container s-final__content">
         <p className="eyebrow eyebrow--light eyebrow--plain justify-center">{t.home.final.eyebrow}</p>
         <h2 id="cta-final-title" className="display display--light h2">
           {title ?? (

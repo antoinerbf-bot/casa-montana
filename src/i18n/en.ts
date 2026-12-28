@@ -194,6 +194,9 @@ export const en: Dict = {
       eyebrow: 'The faces of the Casa',
       title1: 'A house, faces,',
       title2: 'stories.',
+      aria: '3D photo album',
+      goTo: 'Show photo: {caption}',
+      hint: 'Drag or use the arrow keys',
     },
     occasions: {
       eyebrow: 'Shall we meet at the Casa?',

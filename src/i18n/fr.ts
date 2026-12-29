@@ -614,7 +614,7 @@ export const fr = {
         title: 'Responsabilité',
         paragraphs: [
           'Les informations pratiques (horaires, adresse, carte, événements) sont fournies à titre indicatif et peuvent évoluer. Les horaires affichés sont des horaires indicatifs à confirmer auprès de l’établissement. {name} s’efforce d’assurer l’exactitude des informations diffusées mais ne peut garantir l’absence d’erreurs ou d’omissions.',
-          'Les liens externes (Google Maps, OpenStreetMap, Instagram, Facebook, Google Fonts) renvoient vers des services tiers dont le contenu et les politiques de confidentialité ne relèvent pas de la responsabilité de l’éditeur.',
+          'Les liens externes (Google Maps, OpenStreetMap, Instagram, Facebook) renvoient vers des services tiers dont le contenu et les politiques de confidentialité ne relèvent pas de la responsabilité de l’éditeur.',
         ],
       },
       {
@@ -672,14 +672,14 @@ export const fr = {
         title: 'Destinataires et sous-traitants',
         paragraphs: [
           'Vos données sont accessibles uniquement à l’équipe de {name} et, le cas échéant, à notre hébergeur technique, qui agit sur instruction et dans le cadre d’un contrat conforme à l’article 28 du RGPD. Les demandes sont stockées sur un serveur accessible uniquement par l’éditeur.',
-          'Le site charge des polices d’écriture depuis Google Fonts (Google Ireland Limited / Google LLC). Lors du chargement, votre adresse IP est transmise à Google pour afficher les polices ; ce service ne dépose pas de cookie publicitaire. La carte OpenStreetMap n’est chargée qu’après votre clic explicite. Les liens vers Instagram, Facebook et Google Maps vous conduisent vers des services tiers soumis à leurs propres politiques.',
+          'Les polices d’écriture sont hébergées directement sur ce site : votre adresse IP n’est transmise à aucun service de polices externe. La carte OpenStreetMap n’est chargée qu’après votre clic explicite. Les liens vers Instagram, Facebook et Google Maps vous conduisent vers des services tiers soumis à leurs propres politiques.',
         ],
       },
       {
         id: 'cookies',
         title: 'Cookies, stockage local et mesure d’audience',
         paragraphs: [
-          'Aucune publicité n’est diffusée sur ce site. Aucun cookie publicitaire n’est déposé. Le site stocke uniquement votre choix de consentement et votre langue dans le stockage local de votre navigateur (clés « cm_consent_v1 » et « cm_lang_v1 »).',
+          'Aucune publicité n’est diffusée sur ce site. Aucun cookie publicitaire n’est déposé. Le site stocke uniquement votre choix de consentement dans le stockage local de votre navigateur (clé « cm_consent_v1 »).',
           'La mesure d’audience (Google Analytics 4, si configuré) n’est activée que si vous cliquez sur « Accepter ». Elle enregistre alors des événements agrégés : pages consultées, clics sur « Réserver », « Itinéraire », « Instagram » et partages. Vous pouvez refuser ou retirer votre consentement à tout moment en supprimant les données du site dans votre navigateur ; la mesure d’audience est alors désactivée.',
         ],
       },

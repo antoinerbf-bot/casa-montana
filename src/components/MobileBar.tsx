@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LocalLink';
 import { Wine, CalendarCheck, Navigation } from 'lucide-react';
 import { mapsDirectionsUrl } from '../lib/business';
 import { setConsent, track } from '../lib/analytics';

@@ -16,7 +16,7 @@ Concept : « La Dolce Vita, à deux pas de chez vous. » — signature : « On v
 
 ```bash
 npm install
-npm run build          # typecheck + build client + build SSR + prérendu des 10 routes
+npm run build          # typecheck + build client + build SSR + prérendu des 28 routes (9 pages × 3 langues + 404)
 npm start              # site + API sur http://127.0.0.1:3000 (PORT pour changer)
 ```
 
@@ -55,11 +55,20 @@ Aucun secret n'est écrit dans le code. Ne jamais committer de fichier `.env`. U
 | `/la-casa` | L'esprit du lieu, récit, chapitres de soirée, décor |
 | `/la-carte` | 4 catégories confirmées : L'aperitivo (Spritz), Cocktails, Vini, Gli antipasti — sans prix ni produits inventés |
 | `/evenements` | La Casa Live : univers concerts / DJ / soirées, galerie musique, renvoi Instagram. Aucun événement inventé |
-| `/galerie` | 43 photos avec filtres (Tout, L'aperitivo, La Casa, Les visages, En musique) et visionneuse |
+| `/galerie` | 41 photos avec filtres (Tout, L'aperitivo, La Casa, Les visages, En musique) et visionneuse |
 | `/reservation` | Demande de réservation en 3 étapes + récapitulatif + écran de confirmation |
 | `/contact` | Adresse, horaires indicatifs, carte OpenStreetMap chargée au clic, réseaux sociaux |
 | `/mentions-legales`, `/confidentialite` | Pages légales (RGPD) |
 | `*` | Page 404 en HTTP 404 et `noindex` |
+
+## Langues et adresses
+
+- Chaque page existe en trois langues avec sa propre adresse : `/la-carte` (français), `/nl/la-carte` (néerlandais), `/en/la-carte` (anglais). La page d'accueil néerlandaise est `/nl`, l'anglaise `/en`.
+- La langue est lue dans l'adresse : le HTML prérendu et la page affichée sont toujours dans la même langue, y compris pour les robots et les partages sociaux.
+- Le sélecteur de langue de l'en-tête renvoie vers la même page dans l'autre langue. Les anciennes adresses `?lang=nl` et `?lang=en` sont redirigées vers la nouvelle adresse.
+- Chaque page déclare ses versions `hreflang` (fr, nl, en, x-default) et son adresse `canonical` dans la langue courante. Le plan du site (`sitemap.xml`) liste les 27 pages dans les trois langues avec leurs versions alternes.
+- Les liens internes utilisent `LocalLink` (`src/components/LocalLink.tsx`) : il ajoute le préfixe de langue automatiquement.
+- Les titres, descriptions et textes légaux existent dans les trois langues (`src/i18n/{fr,nl,en}.ts`).
 
 ## Modifier les contenus
 
@@ -70,7 +79,7 @@ Aucun secret n'est écrit dans le code. Ne jamais committer de fichier `.env`. U
 - **Photos de la galerie** : `src/data/photos.ts`. Les images proviennent de `scripts/images.config.mjs` → `npm run images`.
 - **Logo** : logo officiel dans `public/brand/logo-master.png` (médaillon rond, 1024×1024, fond transparent). Déclinaisons générées par `npm run brand` : `logo-160/320/512/640.png`, `favicon-32/48.png`, `apple-touch-icon.png` (180×180) et l'image Open Graph. Pour changer de logo : `node scripts/brand-assets.mjs --from <fichier carré>` puis `npm run build`.
 - **Effets 3D et mouvement** : `Tilt` (inclinaison + reflet qui suit le pointeur), `Parallax` (profondeur au défilement), `Reveal` avec `effect="3d"` (apparition en perspective) et `Coverflow3D` (album 3D de la section « Les visages », `src/components/Coverflow3D.tsx` : flèches, points, clavier, glissement tactile, lecture automatique). Le hero et les en-têtes de page réagissent au pointeur. Les effets au pointeur sont réservés aux appareils à pointeur fin et tout est désactivé si `prefers-reduced-motion` est actif. Chaque changement de page entre en perspective (`PageTransition` dans `src/components/Layout.tsx`). La section finale de l'accueil (`FacadeScene`, `src/components/FacadeScene.tsx`) est une scène 3D : façade, halos, faisceau, poussières et médaillon sur des plans de profondeur différents, caméra qui suit le pointeur ; les pages secondaires utilisent la même scène via `CtaBand`.
-- **Accueil « Une soirée à la Casa »** : six tableaux plein écran (hero, l'aperitivo, la Casa Live, les visages, les occasions, la façade) dans `src/pages/Home.tsx`, styles `.chapitre*` en fin de `src/styles/app.css`. Un seul moteur de profondeur (un écouteur de défilement, un pointeur) règle `--p` par chapitre et `--mx` / `--my` sur la racine ; chaque photo choisit son amplitude avec `--d`. Le défilement agit aussi sur mobile ; le pointeur, seulement sur pointeur fin ; tout est coupé si `prefers-reduced-motion` est actif.
+- **Accueil « Une soirée à la Casa »** : onze sections (hero, Benvenuti, Aperitivo, Une Casa qui vit, La Casa Live, Visages, Occasions, Journal, CTA final, Adresse & carte, pied de page), dont six tableaux plein écran (hero, l'aperitivo, la Casa Live, les visages, les occasions, la façade) dans `src/pages/Home.tsx`, styles `.chapitre*` en fin de `src/styles/app.css`. Un seul moteur de profondeur (un écouteur de défilement, un pointeur) règle `--p` par chapitre et `--mx` / `--my` sur la racine ; chaque photo choisit son amplitude avec `--d`. Le défilement agit aussi sur mobile ; le pointeur, seulement sur pointeur fin ; tout est coupé si `prefers-reduced-motion` est actif.
 - **Textes des pages** : `src/pages/*.tsx`, styles dans `src/styles/app.css`.
 - **Traductions** : `src/i18n/fr.ts` est la référence ; `src/i18n/en.ts` et `src/i18n/nl.ts` contiennent les versions anglaise et néerlandaise. Toute clé ajoutée dans `fr.ts` doit exister dans les deux autres langues (vérifié par TypeScript).
 
@@ -113,7 +122,7 @@ config/business.json        configuration unique (établissement, horaires, rés
 server/index.mjs            serveur statique + API (aucune dépendance)
 scripts/                    pipeline images, prérendu, téléchargement des originaux
 originals/                  89 photos originales (448 Mo, non servies, à conserver séparément)
-public/images/              312 fichiers AVIF/WebP générés
+public/images/              320 fichiers AVIF/WebP générés
 public/brand/, public/og/   logo officiel, ses déclinaisons et l'image Open Graph 1200×630
 src/pages/, src/components/ pages et composants
 src/data/                   menu, occasions, événements, photos, manifeste images

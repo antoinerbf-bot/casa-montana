@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LocalLink';
 import { ArrowRight, CalendarCheck } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { FacadeScene } from './FacadeScene';

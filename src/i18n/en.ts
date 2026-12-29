@@ -609,7 +609,7 @@ export const en: Dict = {
         title: 'Liability',
         paragraphs: [
           'Practical information (hours, address, menu, events) is provided for guidance only and may change. The hours shown are indicative and must be confirmed with the venue. {name} strives to ensure the accuracy of the information published but cannot guarantee the absence of errors or omissions.',
-          'External links (Google Maps, OpenStreetMap, Instagram, Facebook, Google Fonts) lead to third-party services whose content and privacy policies are not the responsibility of the publisher.',
+          'External links (Google Maps, OpenStreetMap, Instagram, Facebook) lead to third-party services whose content and privacy policies are not the responsibility of the publisher.',
         ],
       },
       {
@@ -667,14 +667,14 @@ export const en: Dict = {
         title: 'Recipients and processors',
         paragraphs: [
           'Your data is accessible only to the {name} team and, where applicable, our technical host, who acts on instruction under a contract compliant with Article 28 GDPR. Requests are stored on a server accessible only to the publisher.',
-          'The site loads fonts from Google Fonts (Google Ireland Limited / Google LLC). When loading, your IP address is sent to Google to display the fonts; this service does not set advertising cookies. The OpenStreetMap map is loaded only after your explicit click. Links to Instagram, Facebook and Google Maps lead to third-party services subject to their own policies.',
+          'The fonts are hosted directly on this site: your IP address is not sent to any external font service. The OpenStreetMap map is loaded only after your explicit click. Links to Instagram, Facebook and Google Maps lead to third-party services subject to their own policies.',
         ],
       },
       {
         id: 'cookies',
         title: 'Cookies, local storage and audience measurement',
         paragraphs: [
-          'No advertising is shown on this site. No advertising cookies are set. The site stores only your consent choice and your language in your browser’s local storage (keys “cm_consent_v1” and “cm_lang_v1”).',
+          'No advertising is shown on this site. No advertising cookies are set. The site stores only your consent choice in your browser’s local storage (key “cm_consent_v1”).',
           'Audience measurement (Google Analytics 4, if configured) is enabled only if you click “Accept”. It then records aggregated events: pages viewed, clicks on “Book”, “Directions”, “Instagram” and shares. You can decline or withdraw your consent at any time by deleting the site data in your browser; audience measurement is then disabled.',
         ],
       },

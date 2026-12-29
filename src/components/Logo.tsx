@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from './LocalLink';
 import { useI18n } from '../i18n';
 
 interface LogoProps {

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from './LocalLink';
 import { ArrowRight, Instagram, Facebook, MapPin } from 'lucide-react';
 import { business, mapsDirectionsUrl, shortAddress } from '../lib/business';
 import { track } from '../lib/analytics';

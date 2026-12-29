@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { fr } from './fr';
 import { en } from './en';
 import { nl } from './nl';
@@ -20,7 +21,6 @@ export const LANGS: { code: Lang; label: string; short: string }[] = [
 ];
 
 const DICTS: Record<Lang, Dict> = { fr, en, nl };
-const STORAGE_KEY = 'cm_lang_v1';
 
 export function isLang(value: unknown): value is Lang {
   return value === 'fr' || value === 'en' || value === 'nl';
@@ -28,6 +28,33 @@ export function isLang(value: unknown): value is Lang {
 
 export function localeFor(lang: Lang): string {
   return lang === 'fr' ? 'fr-BE' : lang === 'nl' ? 'nl-BE' : 'en-GB';
+}
+
+/** Préfixe d'URL de chaque langue : le français reste à la racine, le néerlandais sous /nl, l'anglais sous /en. */
+export const LANG_PREFIX: Record<Lang, string> = { fr: '', nl: '/nl', en: '/en' };
+
+/** Langue d'après l'adresse : /nl/... → nl, /en/... → en, sinon fr. */
+export function langFromPath(pathname: string): Lang {
+  const first = pathname.split(/[?#]/)[0].split('/').filter(Boolean)[0];
+  return first === 'en' || first === 'nl' ? first : 'fr';
+}
+
+/** Chemin sans préfixe de langue : /nl/la-carte → /la-carte, /nl → /. */
+export function stripLang(pathname: string): string {
+  const clean = (pathname.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
+  const parts = clean.split('/').filter(Boolean);
+  if (parts[0] === 'en' || parts[0] === 'nl') parts.shift();
+  return '/' + parts.join('/');
+}
+
+/** Chemin localisé à partir d'un chemin de base (liens internes, chemins avec ? et #). */
+export function localizedPath(to: string, lang: Lang): string {
+  if (!to.startsWith('/') || to.startsWith('//')) return to;
+  const match = to.match(/^([^?#]*)(.*)$/);
+  const base = stripLang(match?.[1] || '/');
+  const rest = match?.[2] || '';
+  const prefix = LANG_PREFIX[lang];
+  return (prefix + (base === '/' ? '' : base) || '/') + rest;
 }
 
 /** Remplace les variables {nom} d'une chaîne traduite. */
@@ -43,32 +70,27 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue>({ lang: 'fr', setLang: () => {}, t: fr });
 
+/** La langue vient de l'adresse (comme le HTML prérendu), pas du navigateur : le rendu serveur et le navigateur restent identiques. */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('fr');
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const lang = langFromPath(pathname);
 
-  useEffect(() => {
-    let initial: Lang = 'fr';
-    try {
-      const query = new URLSearchParams(window.location.search).get('lang');
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (isLang(query)) initial = query;
-      else if (isLang(stored)) initial = stored;
-    } catch {
-      /* stockage indisponible */
-    }
-    setLangState(initial);
-  }, []);
+  const setLang = useCallback(
+    (code: Lang) => {
+      const base = stripLang(pathname);
+      const prefix = LANG_PREFIX[code];
+      const next = (prefix + (base === '/' ? '' : base) || '/') + search + hash;
+      navigate(next);
+    },
+    [pathname, search, hash, navigate],
+  );
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* stockage indisponible */
-    }
   }, [lang]);
 
-  const value = useMemo<I18nContextValue>(() => ({ lang, setLang: setLangState, t: DICTS[lang] }), [lang]);
+  const value = useMemo<I18nContextValue>(() => ({ lang, setLang, t: DICTS[lang] }), [lang, setLang]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

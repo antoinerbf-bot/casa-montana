@@ -37,9 +37,9 @@ export function LanguageSwitcher({ variant = 'head' }: { variant?: 'head' | 'pan
   }, [open]);
 
   function choose(code: Lang) {
-    setLang(code);
     setOpen(false);
-    btnRef.current?.focus();
+    if (code !== lang) setLang(code);
+    else btnRef.current?.focus();
   }
 
   function onMenuKeyDown(e: KeyboardEvent<HTMLUListElement>) {

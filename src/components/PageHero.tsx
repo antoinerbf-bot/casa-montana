@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LocalLink';
 import { Pic } from './Pic';
 import { ShareButton } from './ShareButton';
 import { ChevronRight } from 'lucide-react';

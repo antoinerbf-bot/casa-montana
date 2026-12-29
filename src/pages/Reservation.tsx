@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CalendarCheck, Check, Clock, Info, MapPin, Share2, Users } from 'lucide-react';
+import { Link } from '../components/LocalLink';
 import { PageHero } from '../components/PageHero';
 import { Pic } from '../components/Pic';
 import { Reveal } from '../components/Reveal';
@@ -648,7 +649,7 @@ function ShareButtonDark() {
   const c = t.reservation.share;
   const [copied, setCopied] = useState(false);
   async function share() {
-    const url = window.location.origin + '/';
+    const url = window.location.href;
     track('share_click', { page: 'reservation' });
     try {
       if (navigator.share) {

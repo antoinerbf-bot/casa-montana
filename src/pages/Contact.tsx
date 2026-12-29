@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocalLink';
 import { ArrowRight, CalendarCheck, Facebook, Instagram, Navigation } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { Pic } from '../components/Pic';

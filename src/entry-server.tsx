@@ -4,7 +4,7 @@ import { Writable } from 'node:stream';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { LanguageProvider } from './i18n';
-import { ROUTES, renderHeadTags, DEFAULT_SITE_URL } from './seo';
+import { ROUTES, renderHeadTags, DEFAULT_SITE_URL, SEO_LANGS, localizedRoutePath } from './seo';
 
 /**
  * Rend une route en HTML complet. Les pages sont chargées à la demande
@@ -30,11 +30,11 @@ export function render(url: string): Promise<string> {
     });
     const { pipe, abort } = renderToPipeableStream(
       <StrictMode>
-        <LanguageProvider>
-          <MemoryRouter initialEntries={[url]}>
+        <MemoryRouter initialEntries={[url]}>
+          <LanguageProvider>
             <App />
-          </MemoryRouter>
-        </LanguageProvider>
+          </LanguageProvider>
+        </MemoryRouter>
       </StrictMode>,
       {
         onAllReady() {
@@ -55,4 +55,4 @@ export function render(url: string): Promise<string> {
   });
 }
 
-export { ROUTES, renderHeadTags, DEFAULT_SITE_URL };
+export { ROUTES, renderHeadTags, DEFAULT_SITE_URL, SEO_LANGS, localizedRoutePath };

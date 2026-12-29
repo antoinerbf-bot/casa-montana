@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocalLink';
 import { ArrowRight, ArrowUpRight, CalendarCheck, ChevronDown, Instagram, MapPin, Music2, Navigation, Sparkles } from 'lucide-react';
 import { Pic } from '../components/Pic';
 import { Coverflow3D } from '../components/Coverflow3D';

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocalLink';
 import { ArrowRight, Home } from 'lucide-react';
 import { Pic } from '../components/Pic';
 import { useI18n } from '../i18n';

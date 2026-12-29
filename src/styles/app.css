@@ -5450,6 +5450,51 @@ main.page-enter {
   }
 }
 
+/* Chapitres IV et V : tenir dans un écran aux hauteurs courantes (portable 768 px) */
+@media (min-width: 921px) {
+  .chapitre--visages {
+    padding-top: calc(var(--head-h) + clamp(0.9rem, 2.2vh, 2rem));
+    padding-bottom: clamp(1.2rem, 3vh, 2.4rem);
+  }
+  .chapitre--visages .show3d {
+    margin-top: clamp(0.8rem, 1.8vh, 1.5rem);
+  }
+  .chapitre--visages .show3d__stage {
+    height: clamp(200px, min(32vw, 30vh), 420px);
+  }
+  .chapitre--visages .show3d__card {
+    width: clamp(210px, min(34vw, 42vh), 430px);
+  }
+  .chapitre--visages .show3d__hint {
+    margin-top: 0.5rem;
+  }
+  .chapitre--espresso {
+    padding-top: calc(var(--head-h) + clamp(1rem, 2.5vh, 2rem));
+    padding-bottom: clamp(1.4rem, 3.5vh, 2.4rem);
+  }
+  .chapitre--espresso .chapitre__num {
+    margin-bottom: 0.25rem;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+  }
+  .chapitre--espresso .chapitre__occasions {
+    margin-top: 1.2rem;
+  }
+  .chapitre--espresso .chapitre__occasions .occasion-btn {
+    min-height: 46px;
+    padding: 0.58rem 0.85rem;
+  }
+  .chapitre--espresso .occasion-detail {
+    margin-top: 1rem;
+  }
+  .chapitre--espresso .chapitre__copy .occasion-detail__text {
+    min-height: 3em;
+    margin-bottom: 0.9rem;
+  }
+  .chapitre--espresso .chapitre__actions {
+    margin-top: clamp(1rem, 2.2vh, 1.6rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-hero__media img {
     animation: none;

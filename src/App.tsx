@@ -38,20 +38,32 @@ const MentionsLegales = lazy(loadMentionsLegales);
 const Confidentialite = lazy(loadConfidentialite);
 const NotFound = lazy(loadNotFound);
 
+const PAGES: { path: string; Component: ComponentType }[] = [
+  { path: '/', Component: Home },
+  { path: '/la-casa', Component: LaCasa },
+  { path: '/la-carte', Component: LaCarte },
+  { path: '/evenements', Component: Evenements },
+  { path: '/galerie', Component: Galerie },
+  { path: '/reservation', Component: Reservation },
+  { path: '/contact', Component: Contact },
+  { path: '/mentions-legales', Component: MentionsLegales },
+  { path: '/confidentialite', Component: Confidentialite },
+];
+
+// Le français est à la racine ; le néerlandais et l'anglais ont leur propre adresse (/nl, /en).
+const PREFIXES = ['', '/nl', '/en'] as const;
+
 export default function App() {
   return (
     <Layout>
       <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/la-casa" element={<LaCasa />} />
-          <Route path="/la-carte" element={<LaCarte />} />
-          <Route path="/evenements" element={<Evenements />} />
-          <Route path="/galerie" element={<Galerie />} />
-          <Route path="/reservation" element={<Reservation />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/mentions-legales" element={<MentionsLegales />} />
-          <Route path="/confidentialite" element={<Confidentialite />} />
+          {PREFIXES.flatMap((prefix) =>
+            PAGES.map(({ path, Component }) => {
+              const full = prefix + (path === '/' ? '' : path) || '/';
+              return <Route key={full} path={full} element={<Component />} />;
+            }),
+          )}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

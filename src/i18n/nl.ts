@@ -609,7 +609,7 @@ export const nl: Dict = {
         title: 'Aansprakelijkheid',
         paragraphs: [
           'De praktische informatie (openingsuren, adres, kaart, evenementen) wordt ter indicatie gegeven en kan veranderen. De getoonde uren zijn indicatief en moeten bij de zaak bevestigd worden. {name} streeft naar juiste informatie maar kan de afwezigheid van fouten of omissies niet garanderen.',
-          'Externe links (Google Maps, OpenStreetMap, Instagram, Facebook, Google Fonts) verwijzen naar diensten van derden waarvan de inhoud en het privacybeleid niet onder de verantwoordelijkheid van de uitgever vallen.',
+          'Externe links (Google Maps, OpenStreetMap, Instagram, Facebook) verwijzen naar diensten van derden waarvan de inhoud en het privacybeleid niet onder de verantwoordelijkheid van de uitgever vallen.',
         ],
       },
       {
@@ -667,14 +667,14 @@ export const nl: Dict = {
         title: 'Ontvangers en verwerkers',
         paragraphs: [
           'Je gegevens zijn alleen toegankelijk voor het team van {name} en, indien van toepassing, onze technische host, die handelt op instructie en binnen een overeenkomst conform artikel 28 AVG. Aanvragen worden bewaard op een server die alleen voor de uitgever toegankelijk is.',
-          'De site laadt lettertypen van Google Fonts (Google Ireland Limited / Google LLC). Bij het laden wordt je IP-adres naar Google gestuurd om de lettertypen weer te geven; deze dienst plaatst geen advertentiecookies. De OpenStreetMap-kaart wordt pas geladen na je uitdrukkelijke klik. Links naar Instagram, Facebook en Google Maps leiden naar diensten van derden met hun eigen beleid.',
+          'De lettertypen worden rechtstreeks op deze site gehost: je IP-adres wordt niet naar een externe lettertypenservice gestuurd. De OpenStreetMap-kaart wordt pas geladen na je uitdrukkelijke klik. Links naar Instagram, Facebook en Google Maps leiden naar diensten van derden met hun eigen beleid.',
         ],
       },
       {
         id: 'cookies',
         title: 'Cookies, lokale opslag en bezoekersmeting',
         paragraphs: [
-          'Er wordt geen reclame getoond op deze site. Er worden geen advertentiecookies geplaatst. De site bewaart alleen je toestemmingskeuze en je taal in de lokale opslag van je browser (sleutels “cm_consent_v1” en “cm_lang_v1”).',
+          'Er wordt geen reclame getoond op deze site. Er worden geen advertentiecookies geplaatst. De site bewaart alleen je toestemmingskeuze in de lokale opslag van je browser (sleutel “cm_consent_v1”).',
           'Bezoekersmeting (Google Analytics 4, indien geconfigureerd) wordt alleen ingeschakeld als je op “Accepteren” klikt. Ze registreert dan geaggregeerde gebeurtenissen: bekeken pagina’s, kliks op “Reserveren”, “Route”, “Instagram” en delen. Je kan je toestemming altijd weigeren of intrekken door de sitegegevens in je browser te verwijderen; de bezoekersmeting wordt dan uitgeschakeld.',
         ],
       },

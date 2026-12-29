@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './LocalLink';
 import { Logo } from './Logo';
 import { ShareButton } from './ShareButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { useI18n } from '../i18n';
+import { stripLang, useI18n } from '../i18n';
 import { shortAddress } from '../lib/business';
 
 export const NAV_KEYS: { to: string; key: 'casa' | 'carte' | 'events' | 'galerie' | 'contact' }[] = [
@@ -24,6 +25,7 @@ const SUB_KEYS: Record<'casa' | 'carte' | 'events' | 'galerie' | 'contact', 'cas
 
 export function Header() {
   const { pathname } = useLocation();
+  const basePath = stripLang(pathname);
   const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -51,7 +53,7 @@ export function Header() {
     };
   }, [open]);
 
-  const isActive = (to: string) => pathname === to || pathname.startsWith(to + '/');
+  const isActive = (to: string) => basePath === to || basePath.startsWith(to + '/');
 
   return (
     <>
@@ -90,7 +92,7 @@ export function Header() {
       <div className={`nav-backdrop ${open ? 'is-open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
 
       <nav id="nav-panel" className={`nav-panel ${open ? 'is-open' : ''}`} aria-label={t.common.mobileNav} aria-hidden={!open} inert={!open}>
-        <Link to="/" className={`nav-panel__link ${pathname === '/' ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
+        <Link to="/" className={`nav-panel__link ${basePath === '/' ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
           {t.nav.home} <small>{t.nav.homeSub}</small>
         </Link>
         {NAV_KEYS.map((l) => (

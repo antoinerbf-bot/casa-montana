@@ -1,4 +1,9 @@
 import { business } from './lib/business';
+import { fr } from './i18n/fr';
+import { nl } from './i18n/nl';
+import { en } from './i18n/en';
+
+export type SeoLang = 'fr' | 'en' | 'nl';
 
 export interface RouteMeta {
   path: string;
@@ -7,12 +12,18 @@ export interface RouteMeta {
   noindex?: boolean;
 }
 
+const DICTS = { fr, en, nl } as const;
+
+export const SEO_LANGS: SeoLang[] = ['fr', 'nl', 'en'];
+
+export const OG_LOCALES: Record<SeoLang, string> = { fr: 'fr_BE', nl: 'nl_BE', en: 'en_GB' };
+
 export const ROUTES: RouteMeta[] = [
   {
     path: '/',
     title: 'Casa Montana Wavre | Aperitivo Italiano & Bar à Spritz',
     description:
-      "Découvrez Casa Montana à Wavre : un aperitivo italien, des cocktails, des antipasti et une ambiance chaleureuse. Découvrez la carte et préparez votre visite.",
+      'Découvrez Casa Montana à Wavre : un aperitivo italien, des cocktails, des antipasti et une ambiance chaleureuse. Découvrez la carte et préparez votre visite.',
   },
   {
     path: '/la-casa',
@@ -81,9 +92,35 @@ export function getSiteUrl(): string {
   return url.replace(/\/+$/, '');
 }
 
+/** Chemin d'une route de base dans une langue : /la-carte en nl → /nl/la-carte. */
+export function localizedRoutePath(basePath: string, lang: SeoLang): string {
+  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  return (prefix + (basePath === '/' ? '' : basePath)) || '/';
+}
+
+export function localizedUrl(basePath: string, lang: SeoLang, siteUrl: string): string {
+  return siteUrl + localizedRoutePath(basePath, lang);
+}
+
 export function getRouteMeta(path: string): RouteMeta {
   const clean = path.split('?')[0].replace(/\/+$/, '') || '/';
   return ROUTES.find((r) => r.path === clean) ?? ROUTES[ROUTES.length - 1];
+}
+
+/** Titre et description traduits pour une route de base. */
+export function getLocalizedMeta(path: string, lang: SeoLang): RouteMeta {
+  const base = getRouteMeta(path);
+  if (base.noindex) return base;
+  const localized = DICTS[lang].meta[base.path as keyof typeof fr.meta];
+  return localized ? { ...base, title: localized.title, description: localized.description } : base;
+}
+
+/** Liens hreflang (fr, nl, en + x-default) pour une route de base. */
+export function hreflangLinks(basePath: string, siteUrl: string): { hreflang: string; href: string }[] {
+  return [
+    ...SEO_LANGS.map((lang) => ({ hreflang: lang, href: localizedUrl(basePath, lang, siteUrl) })),
+    { hreflang: 'x-default', href: localizedUrl(basePath, 'fr', siteUrl) },
+  ];
 }
 
 export function buildJsonLd(siteUrl: string): string {
@@ -143,22 +180,30 @@ function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/** Bloc <head> complet pour le prérendu d'une route. */
-export function renderHeadTags(path: string, siteUrl: string): string {
-  const meta = getRouteMeta(path);
-  const canonical = `${siteUrl}${meta.path === '/' ? '/' : meta.path}`;
+/** Bloc <head> complet pour le prérendu d'une route, dans une langue donnée. */
+export function renderHeadTags(path: string, siteUrl: string, lang: SeoLang = 'fr'): string {
+  const meta = getLocalizedMeta(path, lang);
+  const canonical = meta.noindex ? `${siteUrl}/404` : localizedUrl(meta.path, lang, siteUrl);
   const image = `${siteUrl}/og/og-default.jpg`;
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     meta.noindex ? '<meta name="robots" content="noindex, follow" />' : '<meta name="robots" content="index, follow" />',
     `<link rel="canonical" href="${esc(canonical)}" />`,
+  ];
+  if (!meta.noindex) {
+    for (const alt of hreflangLinks(meta.path, siteUrl)) {
+      tags.push(`<link rel="alternate" hreflang="${alt.hreflang}" href="${esc(alt.href)}" />`);
+    }
+  }
+  tags.push(
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="Casa Montana" />',
-    '<meta property="og:locale" content="fr_BE" />',
+    `<meta property="og:locale" content="${OG_LOCALES[lang]}" />`,
+    ...SEO_LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALES[l]}" />`),
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
-    `<meta property="og:url" content="${esc(meta.path === '/404' ? siteUrl : canonical)}" />`,
+    `<meta property="og:url" content="${esc(meta.noindex ? siteUrl : canonical)}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
@@ -168,7 +213,7 @@ export function renderHeadTags(path: string, siteUrl: string): string {
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${esc(image)}" />`,
     `<meta name="twitter:image:alt" content="${esc(meta.title)}" />`,
-  ];
+  );
   if (!meta.noindex) {
     tags.push(`<script type="application/ld+json">${buildJsonLd(siteUrl).replace(/</g, '\\u003c')}</script>`);
   }

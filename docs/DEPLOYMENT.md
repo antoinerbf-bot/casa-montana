@@ -83,10 +83,10 @@ Projet Vercel : `antoinerbf-bots-projects/casa-montana` → **https://casa-monta
 
 - `vercel.json` : build `npm run build`, sortie `dist/`, `trailingSlash: false`, en-têtes de cache et de sécurité, configuration des fonctions de `api/`.
 - `api/health.mjs`, `api/reservations.mjs`, `api/admin/reservations.mjs` : fonctions serverless qui appellent la même logique que le serveur Node (`server/vercel-api.mjs` → `server/index.mjs`). `server/index.mjs` ne démarre pas de serveur HTTP quand `VERCEL` est défini.
-- Variables d'environnement de production : `VITE_SITE_URL=https://casa-montana.vercel.app` et `ADMIN_TOKEN` (secret, pour `GET /api/admin/reservations` ; une copie locale est dans `data/admin-token.txt`, hors dépôt).
+- Variables d'environnement de production : `VITE_SITE_URL=https://casa-montana.vercel.app`, `ADMIN_TOKEN` (secret, pour `GET /api/admin/reservations` ; une copie locale est dans `data/admin-token.txt`, hors dépôt) et les variables de l'intégration Vercel « Upstash for Redis » (`KV_REST_API_URL`, `KV_REST_API_TOKEN`, …).
 - Déployer : `vercel --prod --yes` depuis la racine du projet.
 - **Stockage des demandes** : sur Vercel, le disque `/tmp` n'est pas durable (les demandes peuvent disparaître). Solutions :
-  - **Recommandé** : créer une base Upstash Redis (offre gratuite) et définir `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` dans les variables du projet. Les demandes sont alors enregistrées dans Redis (clé `casa-montana:reservations`, 90 jours de déduplication par `requestId`) et consultables via `GET /api/admin/reservations` avec `ADMIN_TOKEN`.
+  - **En place** : la ressource Upstash Redis `casa-montana-reservations` (intégration marketplace « Upstash for Redis », offre gratuite) est reliée au projet ; ses variables `KV_REST_API_URL` / `KV_REST_API_TOKEN` sont lues par `server/index.mjs` (équivalentes à `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`). Les demandes sont enregistrées dans Redis (clé `casa-montana:reservations`, 90 jours de déduplication par `requestId`) et consultables via `GET /api/admin/reservations` avec `ADMIN_TOKEN`. Gérer la base : https://vercel.com/d/dashboard/integrations/upstash/icfg_FcuONian8FyvZzrSG9b23JPa/resources/store_SHlWBMKK9cg9q2jR
   - Ou définir `RESERVATION_WEBHOOK_URL` pour recevoir chaque demande (Make, n8n, Zapier…).
   - Ou héberger `server/index.mjs` sur un serveur Node (section 3) pour un stockage `reservations.jsonl` permanent.
 - Déploiement automatique : le dépôt GitHub `antoinerbf-bot/casa-montana` est relié au projet ; chaque push sur `main` déclenche un déploiement de production.
@@ -100,7 +100,7 @@ Un hébergement purement statique (sans les fonctions `api/`) ferait fonctionner
 - [x] Logo officiel en place, `npm run build` relancé.
 - [x] `VITE_SITE_URL` = adresse réelle : `https://casa-montana.vercel.app` (vérifier `dist/sitemap.xml`, `dist/robots.txt`, canonical et `og:url` sur `/`). À mettre à jour si un domaine propre est ajouté.
 - [ ] HTTPS actif, redirection HTTP → HTTPS.
-- [ ] `ADMIN_TOKEN` fort et gardé hors dépôt ; `DATA_DIR` persistant et sauvegardé. Sur Vercel : `ADMIN_TOKEN` est déjà configuré ; le stockage durable reste à brancher (Upstash ou webhook).
+- [ ] `ADMIN_TOKEN` fort et gardé hors dépôt ; `DATA_DIR` persistant et sauvegardé. Sur Vercel : `ADMIN_TOKEN` et le stockage Upstash Redis sont configurés.
 - [ ] Canal de réception des demandes testé (webhook ou consultation admin) ; envoi réel d'une demande test puis suppression de la ligne dans `reservations.jsonl`.
 - [x] `mentions-legales` : hébergeur (Vercel Inc.) et responsable de la publication (CASA MONTANA SRL) complétés.
 - [ ] Test sur un vrai mobile : barre fixe « La carte / Réserver / Itinéraire », menu, formulaire.

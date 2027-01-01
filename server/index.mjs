@@ -19,9 +19,10 @@ const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/casa-montan
 const RESERVATIONS_FILE = path.join(DATA_DIR, 'reservations.jsonl');
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 // Stockage durable optionnel (recommandé sur Vercel) : Upstash Redis via son API REST, sans dépendance.
-// Si UPSTASH_REDIS_REST_URL et UPSTASH_REDIS_REST_TOKEN sont définis, les demandes y sont enregistrées.
-const UPSTASH_URL = (process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/+$/, '');
-const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+// Variables acceptées : UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN (Upstash direct)
+// ou KV_REST_API_URL / KV_REST_API_TOKEN (intégration « Upstash for Redis » du marketplace Vercel).
+const UPSTASH_URL = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').replace(/\/+$/, '');
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
 const DURABLE_STORAGE = Boolean(UPSTASH_URL && UPSTASH_TOKEN);
 const RESERVATIONS_KEY = 'casa-montana:reservations';
 const requestKey = (id) => `casa-montana:request:${id}`;

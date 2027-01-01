@@ -154,6 +154,7 @@ export const fr = {
       ],
       scroll: 'Plus tard, les bons moments continuent',
       scrollAria: 'Faire défiler vers la suite',
+      slidesAria: 'Photos de la Casa Montana',
       brandAlt: 'Logo Casa Montana',
     },
     marquee: ['Spritz', 'Vini', 'Antipasti', 'Musica', 'Amici', 'Aperitivo'],

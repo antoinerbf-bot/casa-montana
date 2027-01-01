@@ -5509,3 +5509,274 @@ main.page-enter {
     transition: none;
   }
 }
+
+/* ============================================================
+   17. Finitions 2027 : hiérarchie plus sobre, héros vivant,
+   pellicule de photos en mouvement, relief 3D renforcé.
+   ============================================================ */
+
+/* Le grand médaillon flottant du héros est retiré : il gênait la lecture. */
+.hero__brand {
+  display: none;
+}
+
+/* En-tête : marque un peu plus discrète et mieux alignée */
+.brand {
+  gap: 0.65rem;
+}
+.brand__mark {
+  width: 44px;
+}
+.site-head.is-solid .brand__mark {
+  width: 38px;
+}
+.brand__name {
+  font-size: 1.34rem;
+}
+
+/* Échelle typographique plus mesurée (accueil + pages intérieures) */
+.h1 {
+  font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+}
+.h2 {
+  font-size: clamp(1.85rem, 3.3vw, 2.95rem);
+}
+.lead {
+  font-size: clamp(1.12rem, 1.6vw, 1.38rem);
+}
+.hand {
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+}
+.hero__title {
+  max-width: 13em;
+  font-size: clamp(2.35rem, 5.4vw, 4.6rem);
+  line-height: 0.98;
+}
+.hero__sub {
+  max-width: 33rem;
+  margin-top: 1.2rem;
+  font-size: clamp(0.95rem, 1.05vw, 1.06rem);
+  line-height: 1.7;
+}
+.page-hero__title {
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  line-height: 1.02;
+}
+.page-hero__sub {
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+}
+.chapitre__num,
+.chapitre--espresso .chapitre__num,
+.s-final__content .chapitre__num {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+.chapitre__text {
+  font-size: clamp(0.96rem, 1.15vw, 1.04rem);
+  line-height: 1.75;
+}
+.chapitre__hand {
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+}
+.chapitre__copy .display {
+  max-width: 14em;
+}
+
+/* Puces du héros : la photo peut aussi se choisir à la main */
+.hero__content-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(clamp(5.5rem, 12vh, 8rem) + 0.85rem);
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.hero__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  pointer-events: auto;
+}
+.hero__dot {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 0.3rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hero__dot span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 248, 239, 0.4);
+  transition: width 0.35s var(--ease-out), background-color 0.35s ease;
+}
+.hero__dot:hover span {
+  background: rgba(255, 248, 239, 0.75);
+}
+.hero__dot.is-active span {
+  width: 40px;
+  background: var(--giallo);
+}
+
+/* Pellicule de photos : défilement continu, pause au survol */
+.reel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.1rem, 2.4vw, 2rem) 0;
+  background: var(--espresso-deep);
+  border-top: 1px solid rgba(239, 196, 110, 0.16);
+  perspective: 900px;
+}
+.reel::before,
+.reel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: clamp(2rem, 7vw, 7rem);
+  pointer-events: none;
+}
+.reel::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--espresso-deep), transparent);
+}
+.reel::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--espresso-deep), transparent);
+}
+.reel__track {
+  display: flex;
+  width: max-content;
+  transform-origin: 50% 100%;
+  animation: reelScroll 75s linear infinite;
+  will-change: transform;
+}
+.reel:hover .reel__track,
+.reel:focus-within .reel__track {
+  animation-play-state: paused;
+}
+.reel__group {
+  display: flex;
+  gap: clamp(0.7rem, 1.4vw, 1.2rem);
+  padding-right: clamp(0.7rem, 1.4vw, 1.2rem);
+}
+.reel__card {
+  position: relative;
+  flex: none;
+  width: clamp(180px, 23vw, 300px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--espresso);
+  box-shadow: 0 26px 42px -26px rgba(0, 0, 0, 0.85);
+  transform: rotateX(7deg) rotate(var(--rot, 0deg));
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease;
+}
+.reel__card:hover {
+  transform: rotateX(0deg) rotate(0deg) translateY(-6px);
+  box-shadow: 0 34px 52px -26px rgba(0, 0, 0, 0.95);
+}
+.reel__card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.reel__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 12, 9, 0) 52%, rgba(20, 12, 9, 0.78) 100%);
+}
+.reel__card figcaption {
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(0.86rem, 1.05vw, 1.02rem);
+  line-height: 1.2;
+  color: var(--ivory);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+@keyframes reelScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Relief 3D au défilement sur les photos des chapitres + zoom doux au survol */
+.chapitre__photo,
+.chapitre__cards figure {
+  transform: translate3d(
+      calc(var(--mx, 0) * var(--d, 20) * -0.55px),
+      calc(var(--p, 0) * var(--d, 20) * 1px + var(--my, 0) * var(--d, 20) * -0.3px),
+      0
+    )
+    perspective(900px) rotateY(calc(var(--p, 0) * -4deg)) rotateX(calc(var(--p, 0) * 2deg));
+  transition: box-shadow 0.4s ease;
+}
+.chapitre__photo img,
+.chapitre__cards img {
+  transition: transform 0.9s var(--ease-out);
+}
+.chapitre__photo:hover img,
+.chapitre__cards figure:hover img {
+  transform: scale(1.06);
+}
+.chapitre__visual {
+  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--p, 0) * 20px), 0) perspective(1000px)
+    rotateY(calc(var(--mx, 0) * -5deg));
+}
+
+@media (max-width: 760px) {
+  .brand__mark {
+    width: 34px;
+  }
+  .brand__name {
+    font-size: 1.22rem;
+  }
+  .hero__title {
+    font-size: clamp(2.15rem, 9vw, 3rem);
+  }
+  .hero__content-dots {
+    display: none;
+  }
+  .reel__card {
+    width: clamp(150px, 42vw, 210px);
+  }
+  .reel__card figcaption {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    overflow-x: auto;
+  }
+  .reel__track {
+    animation: none;
+  }
+  .reel__card:hover {
+    transform: rotate(var(--rot, 0deg));
+  }
+  .chapitre__photo img,
+  .chapitre__cards img {
+    transition: none;
+  }
+  .chapitre__photo:hover img,
+  .chapitre__cards figure:hover img {
+    transform: none;
+  }
+}

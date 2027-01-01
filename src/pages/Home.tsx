@@ -7,6 +7,7 @@ import { FacadeScene } from '../components/FacadeScene';
 import { HoursList } from '../components/HoursList';
 import { MapEmbed } from '../components/MapEmbed';
 import { ShareButton } from '../components/ShareButton';
+import { PhotoReel } from '../components/PhotoReel';
 import { occasions } from '../data/occasions';
 import { menuCategories } from '../data/menu';
 import { business, mapsDirectionsUrl } from '../lib/business';
@@ -45,12 +46,12 @@ export default function Home() {
   const [heroIndex, setHeroIndex] = useState(0);
   const photo = (name: string) => t.photos[name] ?? { caption: '', alt: '' };
 
-  // Le hero change de photo toutes les 8 secondes (sauf mouvement réduit).
+  // Le hero change de photo toutes les 6,5 secondes (sauf mouvement réduit).
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const interval = window.setInterval(() => {
       setHeroIndex((i) => (i + 1) % HERO_IMAGES.length);
-    }, 8000);
+    }, 6500);
     return () => window.clearInterval(interval);
   }, []);
 
@@ -181,6 +182,23 @@ export default function Home() {
           </div>
         </div>
 
+        <div className="container hero__content-dots">
+          <div className="hero__dots" role="group" aria-label={t.home.hero.slidesAria}>
+            {HERO_IMAGES.map((name, i) => (
+              <button
+                key={name}
+                type="button"
+                className={`hero__dot${i === heroIndex ? ' is-active' : ''}`}
+                aria-label={fmt(t.home.visages.goTo, { caption: photo(name).caption || name })}
+                aria-current={i === heroIndex ? 'true' : undefined}
+                onClick={() => setHeroIndex(i)}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="hero__chapters">
           <div className="container hero__chapters-inner">
             {t.home.hero.chapters.map((c) => (
@@ -206,6 +224,9 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* Pellicule de photos en mouvement */}
+      <PhotoReel />
 
       {/* ============ CHAPITRE II — L'HEURE DE L'APERITIVO ============ */}
       <section className="chapitre chapitre--cream" data-chapter id="aperitivo" aria-labelledby="ch-aperitivo-title">

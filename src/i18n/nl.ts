@@ -149,6 +149,7 @@ export const nl: Dict = {
       ],
       scroll: 'Later gaan de mooie momenten verder',
       scrollAria: 'Scroll naar beneden',
+      slidesAria: 'Foto’s van Casa Montana',
       brandAlt: 'Logo Casa Montana',
     },
     marquee: ['Spritz', 'Vini', 'Antipasti', 'Musica', 'Amici', 'Aperitivo'],

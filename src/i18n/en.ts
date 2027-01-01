@@ -149,6 +149,7 @@ export const en: Dict = {
       ],
       scroll: 'Later, the good times go on',
       scrollAria: 'Scroll down to continue',
+      slidesAria: 'Casa Montana photos',
       brandAlt: 'Casa Montana logo',
     },
     marquee: ['Spritz', 'Vini', 'Antipasti', 'Musica', 'Amici', 'Aperitivo'],

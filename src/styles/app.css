@@ -5821,3 +5821,126 @@ html.js [data-reveal].is-in {
 }
 
 
+
+/* ---------- 19. Héros plus lumineux, logo plus visible, photos mieux cadrées ----------
+   Retours client : logo du haut trop discret, texte du héros trop gros et gênant,
+   photos de fond trop sombres et qui changent trop lentement, cadrage à revoir. */
+
+/* Logo du haut : plus grand et plus lisible */
+.brand__mark {
+  width: 58px;
+  filter: drop-shadow(0 5px 12px rgba(20, 10, 6, 0.4));
+}
+.site-head.is-solid .brand__mark {
+  width: 50px;
+}
+.brand__name {
+  font-size: 1.52rem;
+}
+
+/* Héros : voile plus léger, les photos se voient enfin */
+.hero::after {
+  background:
+    linear-gradient(180deg, rgba(24, 14, 10, 0.34) 0%, rgba(24, 14, 10, 0.02) 32%, rgba(24, 14, 10, 0.3) 68%, rgba(24, 14, 10, 0.86) 100%),
+    linear-gradient(90deg, rgba(24, 14, 10, 0.52) 0%, rgba(24, 14, 10, 0.12) 46%, rgba(24, 14, 10, 0) 66%);
+}
+.hero__slide {
+  transition: opacity 1.05s ease;
+}
+.hero__slide.is-active img {
+  animation-duration: 4.3s;
+}
+.hero__mobile-media img {
+  animation-duration: 8s;
+}
+
+/* Texte du héros : plus discret pour laisser la photo respirer */
+.hero__title {
+  max-width: 12em;
+  font-size: clamp(2rem, 4.1vw, 3.5rem);
+  letter-spacing: -0.012em;
+}
+.hero__title em {
+  margin-top: 0.05em;
+}
+.hero__eyebrow {
+  margin-bottom: clamp(0.8rem, 1.6vh, 1.3rem);
+  font-size: 0.64rem;
+}
+.hero__sub {
+  max-width: 28rem;
+  margin-top: 1rem;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.65;
+}
+.hero__actions {
+  margin-top: clamp(1.3rem, 2.4vh, 1.9rem);
+}
+
+/* Cadrage des photos du héros : on garde les visages au centre */
+.hero__slide:nth-child(1) img {
+  object-position: center 48%;
+}
+.hero__slide:nth-child(2) img {
+  object-position: center 46%;
+}
+.hero__slide:nth-child(3) img {
+  object-position: center 44%;
+}
+
+/* Pellicule : défilement plus rapide */
+.reel__track {
+  animation-duration: 46s;
+}
+
+/* Chapitre III (la scène) : fond plus clair, parallaxe plus rapide, cadrage centré */
+.chapitre--live .chapitre__shade {
+  background:
+    linear-gradient(180deg, rgba(24, 14, 10, 0.46) 0%, rgba(24, 14, 10, 0.1) 36%, rgba(24, 14, 10, 0.44) 72%, rgba(24, 14, 10, 0.9) 100%),
+    linear-gradient(90deg, rgba(24, 14, 10, 0.62) 0%, rgba(24, 14, 10, 0.2) 48%, rgba(24, 14, 10, 0) 100%);
+}
+.chapitre__bg {
+  inset: -16% 0;
+  transform: translate3d(0, calc((var(--q, 0.5) - 0.5) * 320px), 0) scale(1.24);
+}
+.chapitre--live .chapitre__bg img {
+  object-position: center 44%;
+}
+
+/* Passage plein écran : photos qui se relaient plus vite, plus claires, légendes plus petites */
+.interlude {
+  height: 240vh;
+}
+.interlude__slide img {
+  object-position: center 44%;
+  transform: scale(calc(1.14 - var(--q, 0) * 0.12)) translate3d(0, calc((var(--q, 0) - 0.5) * -40px), 0);
+}
+.interlude__slide::after {
+  background:
+    linear-gradient(180deg, rgba(20, 12, 9, 0.24) 0%, rgba(20, 12, 9, 0) 38%, rgba(20, 12, 9, 0.6) 100%),
+    radial-gradient(75% 65% at 50% 50%, rgba(20, 12, 9, 0) 50%, rgba(20, 12, 9, 0.32) 100%);
+}
+.interlude__slide figcaption {
+  bottom: clamp(1.8rem, 6vh, 3.6rem);
+  font-size: clamp(1.15rem, 2.4vw, 2rem);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .brand__mark {
+    width: 46px;
+  }
+  .site-head.is-solid .brand__mark {
+    width: 42px;
+  }
+  .brand__name {
+    font-size: 1.3rem;
+  }
+  .hero__title {
+    font-size: clamp(1.8rem, 7.2vw, 2.4rem);
+  }
+  .interlude {
+    height: 210vh;
+  }
+}

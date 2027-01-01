@@ -54,7 +54,7 @@ export default function Home() {
     /* Les effets restent actifs même si le système coupe les animations. */
     const interval = window.setInterval(() => {
       setHeroIndex((i) => (i + 1) % HERO_IMAGES.length);
-    }, 6500);
+    }, 4000);
     return () => window.clearInterval(interval);
   }, []);
 
@@ -168,7 +168,7 @@ export default function Home() {
       root.style.setProperty('--sp', Math.min(1, window.scrollY / max).toFixed(4));
       const hp = Math.min(1.25, Math.max(0, window.scrollY / vh));
       root.style.setProperty('--hero-y', `${(hp * 170).toFixed(1)}px`);
-      root.style.setProperty('--hero-zoom', (1.03 + hp * 0.16).toFixed(3));
+      root.style.setProperty('--hero-zoom', (1 + hp * 0.14).toFixed(3));
       root.style.setProperty('--hero-up', `${(-hp * 120).toFixed(1)}px`);
       for (const el of sections) {
         const r = el.getBoundingClientRect();

@@ -18,7 +18,7 @@ export function Parallax({ children, className = '', speed = 28, as = 'div', sty
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* Les effets restent actifs même si le système coupe les animations. */
     let raf = 0;
     const update = () => {
       raf = 0;

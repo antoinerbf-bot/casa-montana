@@ -34,7 +34,7 @@ export function FacadeScene({ children, id = 'reserver', labelledBy = 'final-tit
     const el = ref.current;
     if (!el) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* Les effets restent actifs même si le système coupe les animations. */
 
     let raf = 0;
     let tx = 0;

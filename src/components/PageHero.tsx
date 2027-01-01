@@ -23,7 +23,7 @@ export function PageHero({ image, alt, title, sub, crumb, sizes = '100vw' }: Pag
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* Les effets restent actifs même si le système coupe les animations. */
 
     let raf = 0;
     const updateScroll = () => {

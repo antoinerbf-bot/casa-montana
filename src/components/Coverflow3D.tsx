@@ -39,7 +39,7 @@ export function Coverflow3D({ items, autoPlay = true }: { items: CoverflowSlide[
 
   useEffect(() => {
     if (!autoPlay || hovered || !inView) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* Les effets restent actifs même si le système coupe les animations. */
     const id = window.setInterval(() => setActive((a) => (a + 1) % n), AUTOPLAY_MS);
     return () => window.clearInterval(id);
   }, [autoPlay, hovered, inView, n]);

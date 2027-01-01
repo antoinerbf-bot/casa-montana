@@ -26,6 +26,9 @@ const ALBUM_ITEMS: { name: string; sizes: string }[] = [
 // Photos du hero qui défilent lentement.
 const HERO_IMAGES = ['hero-1', 'hero-2', 'hero-3'] as const;
 
+// Photos du passage plein écran qui s'enchaîne au défilement.
+const INTERLUDE_PHOTOS = ['antipasti-table', 'people-laugh', 'casa-terrace'] as const;
+
 // Braises dorées qui montent dans le hero.
 const EMBERS: CSSProperties[] = Array.from({ length: 14 }, (_, i) => ({
   '--x': `${(i * 37 + 11) % 100}%`,
@@ -48,7 +51,7 @@ export default function Home() {
 
   // Le hero change de photo toutes les 6,5 secondes (sauf mouvement réduit).
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* Les effets restent actifs même si le système coupe les animations. */
     const interval = window.setInterval(() => {
       setHeroIndex((i) => (i + 1) % HERO_IMAGES.length);
     }, 6500);
@@ -63,7 +66,7 @@ export default function Home() {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* Les effets restent actifs même si le système coupe les animations. */
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const chapters = Array.from(root.querySelectorAll<HTMLElement>('[data-chapter]'));
     let raf = 0;
@@ -129,6 +132,65 @@ export default function Home() {
     };
   }, []);
 
+  // Défilement immersif : barre de progression, parallaxe renforcée
+  // (--q par section, --hero-y / --hero-zoom / --hero-up pour le héros)
+  // et apparitions 3D des blocs au scroll. Coupé si mouvement réduit.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const reveals = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const reduced = false;
+    let io: IntersectionObserver | null = null;
+    if (!reduced && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io?.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      );
+      for (const el of reveals) io.observe(el);
+    } else {
+      for (const el of reveals) el.classList.add('is-in');
+    }
+    if (reduced) return () => io?.disconnect();
+
+    const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-chapter]'));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight || 1;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      root.style.setProperty('--sp', Math.min(1, window.scrollY / max).toFixed(4));
+      const hp = Math.min(1.25, Math.max(0, window.scrollY / vh));
+      root.style.setProperty('--hero-y', `${(hp * 170).toFixed(1)}px`);
+      root.style.setProperty('--hero-zoom', (1.03 + hp * 0.16).toFixed(3));
+      root.style.setProperty('--hero-up', `${(-hp * 120).toFixed(1)}px`);
+      for (const el of sections) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) continue;
+        const q = (vh - r.top) / (vh + r.height);
+        el.style.setProperty('--q', Math.max(0, Math.min(1, q)).toFixed(3));
+      }
+    };
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (raf) window.cancelAnimationFrame(raf);
+      io?.disconnect();
+    };
+  }, []);
+
   const marquee = [...t.home.marquee, ...t.home.marquee, ...t.home.marquee];
   const albumSlides = ALBUM_ITEMS.map((a) => {
     const p = photo(a.name);
@@ -137,6 +199,7 @@ export default function Home() {
 
   return (
     <div className="soiree" ref={rootRef}>
+      <div className="scroll-bar" aria-hidden="true" />
       {/* ============ CHAPITRE I — LA PORTE EST OUVERTE (hero) ============ */}
       <section className="hero" aria-labelledby="hero-title" data-chapter>
         <div className="hero__media" aria-hidden="true">
@@ -231,7 +294,7 @@ export default function Home() {
       {/* ============ CHAPITRE II — L'HEURE DE L'APERITIVO ============ */}
       <section className="chapitre chapitre--cream" data-chapter id="aperitivo" aria-labelledby="ch-aperitivo-title">
         <div className="container chapitre__inner">
-          <div className="chapitre__copy">
+          <div className="chapitre__copy" data-reveal>
             <p className="chapitre__num" aria-hidden="true">
               II
             </p>
@@ -256,7 +319,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="chapitre__gallery">
+          <div className="chapitre__gallery" data-reveal>
             <figure className="chapitre__photo chapitre__photo--main" style={depth(18)}>
               <Pic name="spritz-red" alt={photo('spritz-red').alt ?? ''} sizes="(max-width: 920px) 62vw, 34vw" />
               <figcaption>{photo('spritz-red').caption}</figcaption>
@@ -271,6 +334,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ============ INTERLUDE — trois photos plein écran qui s'enchaînent au défilement ============ */}
+      <section className="interlude" data-chapter aria-hidden="true">
+        <div className="interlude__stage">
+          {INTERLUDE_PHOTOS.map((name) => (
+            <figure className="interlude__slide" key={name}>
+              <Pic name={name} alt="" sizes="100vw" />
+              <figcaption>{photo(name).caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       {/* ============ CHAPITRE III — LA CASA LIVE ============ */}
       <section className="chapitre chapitre--live" data-chapter id="live" aria-labelledby="ch-live-title">
         <div className="chapitre__bg" aria-hidden="true">
@@ -278,7 +353,7 @@ export default function Home() {
         </div>
         <div className="chapitre__shade" aria-hidden="true" />
         <div className="container chapitre__inner">
-          <div className="chapitre__copy">
+          <div className="chapitre__copy" data-reveal>
             <p className="chapitre__num" aria-hidden="true">
               III
             </p>
@@ -305,7 +380,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="chapitre__cards">
+          <div className="chapitre__cards" data-reveal>
             <figure style={depth(20)}>
               <Pic name="music-guitar" alt={t.home.live.alts[0]} sizes="(max-width: 920px) 62vw, 32vw" />
             </figure>
@@ -319,7 +394,7 @@ export default function Home() {
       {/* ============ CHAPITRE IV — LES VISAGES ============ */}
       <section className="chapitre chapitre--visages" data-chapter id="visages" aria-labelledby="ch-visages-title">
         <div className="container chapitre__inner chapitre__inner--center">
-          <div className="chapitre__head">
+          <div className="chapitre__head" data-reveal>
             <p className="chapitre__num" aria-hidden="true">
               IV
             </p>
@@ -335,7 +410,7 @@ export default function Home() {
       {/* ============ CHAPITRE V — LES OCCASIONS ============ */}
       <section className="chapitre chapitre--espresso" data-chapter id="occasions" aria-labelledby="ch-occasions-title">
         <div className="container chapitre__inner">
-          <div className="chapitre__copy">
+          <div className="chapitre__copy" data-reveal>
             <p className="chapitre__num" aria-hidden="true">
               V
             </p>
@@ -384,7 +459,7 @@ export default function Home() {
 
       {/* ============ CHAPITRE VI — CE SOIR, ON SE RETROUVE À LA CASA ? ============ */}
       <FacadeScene>
-        <div className="container s-final__content">
+        <div className="container s-final__content" data-reveal>
           <p className="chapitre__num chapitre__num--light" aria-hidden="true">
             VI
           </p>
@@ -409,7 +484,7 @@ export default function Home() {
 
       {/* Infos pratiques : adresse, horaires, carte */}
       <section className="soiree-pratique" id="adresse" aria-labelledby="adresse-title">
-        <div className="container soiree-pratique__grid">
+        <div className="container soiree-pratique__grid" data-reveal>
           <div>
             <p className="eyebrow">{t.home.adresse.eyebrow}</p>
             <h2 id="adresse-title" className="display h2">

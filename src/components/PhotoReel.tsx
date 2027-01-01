@@ -21,7 +21,7 @@ export function PhotoReel() {
   const { t } = useI18n();
   const photo = (name: string) => t.photos[name] ?? { caption: '', alt: '' };
   return (
-    <section className="reel" aria-hidden="true">
+    <section className="reel" aria-hidden="true" data-chapter>
       <div className="reel__track">
         {[0, 1].map((group) => (
           <div className="reel__group" key={group}>

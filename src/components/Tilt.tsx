@@ -24,7 +24,7 @@ export function Tilt({ children, className = '', max = 6, lift = 12, as = 'div',
     const el = ref.current;
     if (!el) return;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = false;
     if (!fine || reduced) return;
 
     let raf = 0;

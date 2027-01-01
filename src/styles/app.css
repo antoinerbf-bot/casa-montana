@@ -3811,25 +3811,7 @@ html.js .reveal.is-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-  html.js .reveal {
-    opacity: 1;
-    transform: none;
-  }
-  .hero__slide img {
-    animation: none;
-  }
-}
+
 
 /* ============================================================
    Mouvement & interactions : progression de lecture, parallaxe,
@@ -4141,27 +4123,7 @@ a.journal-item.tilt:hover {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tilt,
-  .tilt.is-tilting,
-  .album__photo.tilt:hover,
-  a.journal-item.tilt:hover {
-    transform: none;
-  }
-  .album__photo.tilt {
-    transform: rotate(var(--tilt, 0deg));
-  }
-  .parallax,
-  .hero__media {
-    transform: none !important;
-  }
-  .hero__brand {
-    transform: translateY(-50%) !important;
-  }
-  .hero__content {
-    opacity: 1;
-  }
-}
+
 
 /* ============================================================
    IMMERSION 3D — profondeur, reflets, carrousel, révélations
@@ -4708,72 +4670,7 @@ main.page-enter {
 }
 
 /* ---------- 14. Mouvement réduit : tout est stable ---------- */
-@media (prefers-reduced-motion: reduce) {
-  main.page-enter {
-    animation: none;
-  }
-  .facade3d__camera,
-  .facade3d__world,
-  .facade3d__glow--a,
-  .facade3d__glow--b,
-  .facade3d__badge,
-  .facade3d__sweep {
-    transform: none !important;
-  }
-  .facade3d__sweep,
-  .facade3d__dust {
-    display: none;
-  }
-  .facade3d__badge img {
-    animation: none;
-  }
-  html.js .reveal--3d {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .tilt,
-  .tilt.is-tilting,
-  a.journal-item.tilt:hover,
-  .pillar:hover,
-  .event-card:hover,
-  .gallery-masonry__item:hover,
-  .gallery-masonry__item:focus-visible {
-    transform: none !important;
-    box-shadow: none;
-  }
-  .tilt__glare {
-    display: none;
-  }
-  .hero__media,
-  .hero__glows,
-  .hero__spot,
-  .brand-medallion,
-  .hero__content,
-  .page-hero__media,
-  .page-hero__content,
-  .s-final__media {
-    transform: none !important;
-  }
-  .hero__brand {
-    transform: translateY(-50%) !important;
-  }
-  .hero__embers {
-    display: none;
-  }
-  .marquee__track {
-    animation: none;
-    transform: none;
-  }
-  .show3d__card {
-    transition: none;
-  }
-  .occasion-visual img {
-    animation: none;
-  }
-  .lightbox[open] figure {
-    animation: none;
-  }
-}
+
 
 /* ---------- 15. Accueil : « Une soirée à la Casa » (6 tableaux plein écran) ----------
    Un seul moteur de profondeur (dans Home.tsx) règle --p par chapitre et
@@ -5163,18 +5060,7 @@ main.page-enter {
     height: 250px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .chapitre__bg,
-  .chapitre__photo,
-  .chapitre__cards figure,
-  .chapitre__visual {
-    transform: none !important;
-    will-change: auto;
-  }
-  .chapitre__bg {
-    inset: 0;
-  }
-}
+
 
 /* ---------- 16. Couleur & mouvement : terracotta, olive, crème, jaune pâle ----------
    Le jaune pâle (--giallo) rejoint la palette du bar : étoiles du bandeau, accents
@@ -5495,20 +5381,7 @@ main.page-enter {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page-hero__media img {
-    animation: none;
-  }
-  .btn--primary::after {
-    display: none;
-  }
-  .privatisation__card:hover {
-    transform: none;
-  }
-  .gallery-masonry__cap {
-    transition: none;
-  }
-}
+
 
 /* ============================================================
    17. Finitions 2027 : hiérarchie plus sobre, héros vivant,
@@ -5761,22 +5634,190 @@ main.page-enter {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reel {
-    overflow-x: auto;
+
+
+/* ---------- 18. Accueil immersif : défilement 3D, parallaxe marquée, révélations ----------
+   Le moteur de Home.tsx règle --sp (progression de page), --q (traversée 0→1 de
+   chaque section), --hero-y / --hero-zoom / --hero-up et --mx / --my.
+   Chaque photo bouge, tourne et grandit avec le défilement. Tout est coupé en
+   mouvement réduit. */
+
+/* Barre de progression du défilement, en haut de la page */
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 400;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--sp, 0));
+  background: linear-gradient(90deg, var(--giallo), var(--terra));
+  box-shadow: 0 0 12px rgba(239, 196, 110, 0.6);
+}
+
+/* Le héros : photo qui descend, zoome et s'assombrit pendant qu'on descend,
+   texte qui monte et s'incline avec le pointeur */
+.hero__media {
+  transform: translate3d(
+      calc(var(--mx, 0) * -24px),
+      calc(var(--hero-shift, 0px) + var(--hero-y, 0px) + var(--my, 0) * -14px),
+      0
+    )
+    scale(var(--hero-zoom, 1.06));
+}
+.hero__glows {
+  transform: translate3d(
+    calc(var(--mx, 0) * 60px),
+    calc(var(--my, 0) * 40px + var(--hero-y, 0px) * 0.35),
+    0
+  );
+}
+.hero__content {
+  transform: translate3d(calc(var(--mx, 0) * -12px), calc(var(--hero-up, 0px) + var(--my, 0) * -8px), 0)
+    perspective(1200px) rotateY(calc(var(--mx, 0) * 2.4deg));
+  opacity: var(--hero-fade, 1);
+}
+
+/* Pellicule photo : elle s'incline en 3D selon le défilement */
+.reel {
+  transform: perspective(1200px) rotateX(calc(var(--p, 0) * -5deg)) scale(1.05);
+  transform-origin: 50% 50%;
+  transition: transform 0.15s linear;
+}
+
+/* Fonds des chapitres : forte parallaxe verticale */
+.chapitre__bg {
+  inset: -14% 0;
+  transform: translate3d(0, calc((var(--q, 0.5) - 0.5) * 230px), 0) scale(1.18);
+}
+.chapitre {
+  --travel: 4.2;
+}
+.chapitre__photo,
+.chapitre__cards figure {
+  transform: translate3d(
+      calc(var(--mx, 0) * var(--d, 20) * -0.8px),
+      calc((var(--q, 0.5) - 0.5) * var(--d, 20) * var(--travel, 4.2) * 1px),
+      0
+    )
+    perspective(1000px) rotateY(calc((var(--q, 0.5) - 0.5) * -18deg + var(--mx, 0) * -4deg))
+    rotateX(calc((var(--q, 0.5) - 0.5) * 7deg));
+}
+.chapitre__visual {
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc((var(--q, 0.5) - 0.5) * 90px), 0)
+    perspective(1000px) rotateY(calc(var(--mx, 0) * -6deg + (var(--q, 0.5) - 0.5) * -14deg));
+}
+.chapitre__num {
+  transform: translate3d(
+    calc((var(--q, 0.5) - 0.5) * 44px),
+    calc((var(--q, 0.5) - 0.5) * 34px),
+    0
+  );
+}
+.chapitre__hand {
+  transform: translate3d(calc((var(--q, 0.5) - 0.5) * -26px), 0, 0);
+}
+
+/* Apparition 3D des blocs au défilement */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 60px, 0) perspective(1300px) rotateX(9deg);
+  transform-origin: 50% 100%;
+  transition: opacity 1.05s ease, transform 1.2s var(--ease-out);
+  transition-delay: var(--rd, 0ms);
+  will-change: transform, opacity;
+}
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Passage plein écran : trois photos qui se relaient au fil du défilement */
+.interlude {
+  position: relative;
+  height: 340vh;
+  background: var(--espresso-deep);
+}
+.interlude__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1300px;
+}
+.interlude__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  will-change: opacity;
+}
+.interlude__slide:nth-child(1) {
+  opacity: clamp(0, calc(1 - (var(--q, 0) - 0.22) * 5), 1);
+}
+.interlude__slide:nth-child(2) {
+  opacity: clamp(0, min(calc((var(--q, 0) - 0.22) * 5), calc(1 - (var(--q, 0) - 0.55) * 5)), 1);
+}
+.interlude__slide:nth-child(3) {
+  opacity: clamp(0, calc((var(--q, 0) - 0.55) * 5), 1);
+}
+.interlude__slide picture,
+.interlude__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.interlude__slide img {
+  object-fit: cover;
+  transform: scale(calc(1.22 - var(--q, 0) * 0.18)) translate3d(0, calc((var(--q, 0) - 0.5) * -50px), 0);
+  will-change: transform;
+}
+.interlude__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 12, 9, 0.45) 0%, rgba(20, 12, 9, 0.05) 40%, rgba(20, 12, 9, 0.72) 100%),
+    radial-gradient(70% 60% at 50% 50%, rgba(20, 12, 9, 0) 40%, rgba(20, 12, 9, 0.5) 100%);
+}
+.interlude__slide figcaption {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: clamp(2.6rem, 9vh, 5.5rem);
+  z-index: 1;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4.4vw, 3.6rem);
+  line-height: 1.08;
+  color: var(--ivory);
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+  transform: translateY(calc((var(--q, 0) - 0.5) * -36px));
+}
+/* Les légendes ne se superposent pas pendant le fondu entre deux photos */
+.interlude__slide:nth-child(1) figcaption {
+  opacity: clamp(0, calc(1 - (var(--q, 0) - 0.12) * 8), 1);
+}
+.interlude__slide:nth-child(2) figcaption {
+  opacity: clamp(0, min(calc((var(--q, 0) - 0.3) * 10), calc(1 - (var(--q, 0) - 0.5) * 10)), 1);
+}
+.interlude__slide:nth-child(3) figcaption {
+  opacity: clamp(0, calc((var(--q, 0) - 0.62) * 10), 1);
+}
+
+@media (max-width: 760px) {
+  .chapitre {
+    --travel: 2;
   }
-  .reel__track {
-    animation: none;
-  }
-  .reel__card:hover {
-    transform: rotate(var(--rot, 0deg));
-  }
-  .chapitre__photo img,
-  .chapitre__cards img {
-    transition: none;
-  }
-  .chapitre__photo:hover img,
-  .chapitre__cards figure:hover img {
-    transform: none;
+  .interlude {
+    height: 300vh;
   }
 }
+
+

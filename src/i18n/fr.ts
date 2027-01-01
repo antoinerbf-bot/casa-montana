@@ -123,7 +123,7 @@ export const fr = {
   hours: {
     days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
     closed: 'Fermé',
-    note: 'Horaires indicatifs, à confirmer avant publication (l’ardoise photographiée devant l’établissement peut différer).',
+    note: 'Horaires indicatifs, susceptibles de changer. L’ardoise à l’entrée de la Casa fait foi.',
     aria: 'Horaires d’ouverture indicatifs',
     openNow: 'Ouvert maintenant · jusqu’à {time}',
     closedOpens: 'Fermé · ouvre {when} à {time}',

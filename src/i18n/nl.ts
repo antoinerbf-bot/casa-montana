@@ -13,7 +13,7 @@ export const nl: Dict = {
     },
     '/la-carte': {
       title: 'De kaart | Casa Montana Wavre — Spritz & antipasti',
-      description: 'Ontdek de kaart van Casa Montana in Wavre: spritz en cocktails, wijnen, antipasti en plankjes om te delen. Een kaart die meegroeit met de seizoenen.',
+      description: 'Ontdek de kaart van Casa Montana in Wavre: spritz en cocktails, wijnen, antipasti en plankjes om te delen. Een kaart die verandert met de seizoenen.',
     },
     '/evenements': {
       title: 'Avonden & live muziek | Casa Montana Wavre',
@@ -98,7 +98,7 @@ export const nl: Dict = {
     ctaReserve: 'Reserveer een tafel',
     ctaMenu: 'Bekijk de kaart',
     findUs: 'Waar je ons vindt',
-    hoursTitle: 'Indicatieve uren',
+    hoursTitle: 'Indicatieve openingsuren',
     hoursLines: ['Woensdag & donderdag · 16u – 01u', 'Vrijdag & zaterdag · 16u – 02u', 'Zondag · 16u – 01u', 'Maandag & dinsdag · gesloten'],
     explore: 'Ontdek',
     reserve: 'Reserveren',
@@ -118,7 +118,7 @@ export const nl: Dict = {
   hours: {
     days: ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'],
     closed: 'Gesloten',
-    note: 'Indicatieve uren, te bevestigen voor publicatie (het krijtbord dat voor het pand gefotografeerd werd, kan afwijken).',
+    note: 'Indicatieve openingsuren, ze kunnen wijzigen. Het krijtbord aan de ingang van de Casa is richtinggevend.',
     aria: 'Indicatieve openingsuren',
     openNow: 'Nu open · tot {time}',
     closedOpens: 'Gesloten · opent {when} om {time}',
@@ -186,9 +186,9 @@ export const nl: Dict = {
       eyebrow: '21u — La Casa Live',
       title1: 'Wanneer de Casa',
       title2: 'tot leven komt.',
-      text: 'Gitaren, dj-sets, stemmen die opgaan: de avond krijgt een ander ritme, de warmte blijft.',
+      text: 'Gitaren, dj-sets, stemmen die opklinken: de avond krijgt een ander ritme, de warmte blijft.',
       notice: 'Vind onze volgende avonden op Instagram.',
-      cta: 'De Live-wereld',
+      cta: 'Ontdek La Casa Live',
       alts: ['Gitarist geconcentreerd op het podium bij Casa Montana', 'Twee gitaristen live voor de vaten van Casa Montana', 'Dj met koptelefoon aan de mengtafel'],
     },
     visages: {
@@ -211,7 +211,7 @@ export const nl: Dict = {
     journal: {
       eyebrow: 'Het journaal van de Casa',
       title1: 'Het leven,',
-      title2: 'Casa-gewijs.',
+      title2: 'Casa-stijl.',
       follow: 'Volg {handle}',
     },
     final: {
@@ -223,8 +223,8 @@ export const nl: Dict = {
     },
     adresse: {
       eyebrow: 'Praktische info',
-      title1: 'Kom binnen',
-      title2: 'door de deur.',
+      title1: 'Kom gerust',
+      title2: 'binnen.',
       caption: 'Casa Montana, Rue Charles Sambon 21',
       cta: 'Alle info',
       imgAlt: 'Gevel en terras van Casa Montana bij valavond, met het krijtbord Bar à Spritz op het voetpad',
@@ -302,7 +302,7 @@ export const nl: Dict = {
     hero: {
       title1: 'La carta,',
       title2: 'zoals thuis.',
-      sub: 'Spritz en cocktails, wijnen, antipasti om te delen: een eenvoudige, royale selectie die meegroeit met de seizoenen.',
+      sub: 'Spritz en cocktails, wijnen, antipasti om te delen: een eenvoudige, royale selectie die verandert met de seizoenen.',
       crumb: 'De kaart',
       alt: 'Gedrukte kaarten van Casa Montana op een houten tafel, zacht verlicht',
     },
@@ -347,7 +347,7 @@ export const nl: Dict = {
       title1: 'Artiesten, een podium,',
       title2: 'jij.',
       items: [
-        { title: 'Liveconcerten', text: 'Muzikanten installeren zich tussen de vaten en spelen de nummers die iedereen kent. De zaal zingt mee, proost en vraagt om meer.', alt: 'Twee gitaristen live voor de vaten van Casa Montana' },
+        { title: 'Liveconcerten', text: 'Muzikanten installeren zich tussen de vaten en spelen de nummers die iedereen kent. De zaal zingt mee, heft het glas en vraagt om meer.', alt: 'Twee gitaristen live voor de vaten van Casa Montana' },
         { title: 'Dj-sets', text: 'Als de nacht valt, neemt de mengtafel over. Sets die de tafels in beweging brengen en de aperitivo tot laat laten duren.', alt: 'Dj met koptelefoon aan de mengtafel' },
         { title: 'Avonden om te delen', text: 'Verjaardagen, afterworks, spontane reünies: de Casa is het ideale decor voor momenten die mensen samenbrengen. Voor een groep, een volle tafel of een privéavond helpt het team je om je avond te organiseren.', alt: 'Publiek dat applaudisseert voor een liveband in een warme sfeer' },
       ],
@@ -379,7 +379,7 @@ export const nl: Dict = {
           points: [
             'Privé-evenementen: verjaardagen, huwelijken, bedrijfsfeesten, lanceringen',
             'Aanvraag via het reserveringsformulier of op Instagram',
-            'Datum, aantal personen, uren en formule: alles wordt geval per geval bekeken',
+            'Datum, aantal personen, uren en formule: alles wordt per geval bekeken',
             'Er worden geen prijzen online gepubliceerd',
           ],
         },
@@ -421,8 +421,8 @@ export const nl: Dict = {
   },
   contact: {
     hero: {
-      title1: 'Kom binnen',
-      title2: 'door de deur.',
+      title1: 'Kom gerust',
+      title2: 'binnen.',
       sub: 'Casa Montana ligt in het hart van Wavre, Rue Charles Sambon. Dit moet je weten om ons te vinden.',
       crumb: 'Contact & bereikbaarheid',
       alt: 'Ingang van Casa Montana in de avond, met het terras, de tafels en het verlichte bord',
@@ -763,7 +763,7 @@ export const nl: Dict = {
     },
     afterwork: {
       label: 'Een afterwork',
-      text: 'De dag eindigt en de aperitivo begint. Het juiste moment om met collega’s te ontspannen en de avondcall in te ruilen voor een volle tafel.',
+      text: 'De dag eindigt en de aperitivo begint. Het juiste moment om met collega’s te ontspannen en de videocall van de avond in te ruilen voor een volle tafel.',
     },
     celebrer: {
       label: 'Een gelegenheid om te vieren',
@@ -781,7 +781,7 @@ export const nl: Dict = {
     'cocktail-amber': { caption: 'Aan de bar nemen we tijd om het goed te doen', alt: 'Amberkleurige cocktail met ijs op een tafel, wazige flessen achteraan' },
     'cocktail-citrus': { caption: 'Zomerkleuren, zelfs in de winter', alt: 'Citroengele cocktail met verse munt, gepresenteerd in een oranje kaart' },
     'cocktail-pour': { caption: 'De beweging, heel eenvoudig', alt: 'Barman die een cocktail bereidt achter de bar' },
-    'service-wine': { caption: 'Een tip, een glas, een verhaal', alt: 'Glimlachende gast die wijn schenkt aan een tafel' },
+    'service-wine': { caption: 'Een goed advies, een glas, een verhaal', alt: 'Glimlachende gast die wijn schenkt aan een tafel' },
     'antipasti-table': { caption: 'Antipasti, om te delen zonder te tellen', alt: 'Bord antipasti in voorbereiding aan de bar' },
     'antipasti-plating': { caption: 'Elk bord wordt met de hand opgemaakt', alt: 'Kok die een bord antipasti opmaakt' },
     'bar-chef': { caption: 'Achter de schermen van de Casa', alt: 'Barman van achteren gezien die cocktails bereidt aan de bar' },
@@ -809,7 +809,7 @@ export const nl: Dict = {
     'people-bar': { caption: 'Een glas aangereikt, een avond gestart', alt: 'Levendige zaal van Casa Montana, een glas geserveerd aan de bar' },
     'music-duo': { caption: 'Twee gitaren en een hele zaal die meezingt', alt: 'Twee gitaristen live voor de vaten van Casa Montana' },
     'music-guitar': { caption: 'Helemaal in de muziek', alt: 'Gitarist geconcentreerd op het podium' },
-    'music-guitar-2': { caption: 'Goed humeur aan het einde van de snaren', alt: 'Glimlachende muzikant die bas speelt op het podium' },
+    'music-guitar-2': { caption: 'Goed humeur aan de snaren', alt: 'Glimlachende muzikant die bas speelt op het podium' },
     'music-bass': { caption: 'Groove, discreet maar essentieel', alt: 'Bassist met lang haar in vol concert' },
     'music-duo-2': { caption: 'Gezien vanuit het publiek', alt: 'Gitaarduo op het podium gezien vanuit de zaal' },
     'music-dj': { caption: 'Koptelefoon op, zaal in beweging', alt: 'Dj met koptelefoon aan de mengtafel' },

@@ -98,7 +98,7 @@ export const en: Dict = {
     ctaReserve: 'Book a table',
     ctaMenu: 'See the menu',
     findUs: 'Find us',
-    hoursTitle: 'Indicative hours',
+    hoursTitle: 'Indicative opening hours',
     hoursLines: ['Wednesday & Thursday · 4 pm – 1 am', 'Friday & Saturday · 4 pm – 2 am', 'Sunday · 4 pm – 1 am', 'Monday & Tuesday · closed'],
     explore: 'Explore',
     reserve: 'Book',
@@ -118,7 +118,7 @@ export const en: Dict = {
   hours: {
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     closed: 'Closed',
-    note: 'Indicative hours, to be confirmed before publication (the chalkboard photographed outside may differ).',
+    note: 'Indicative hours, subject to change. The chalkboard at the entrance of the Casa is the reference.',
     aria: 'Indicative opening hours',
     openNow: 'Open now · until {time}',
     closedOpens: 'Closed · opens {when} at {time}',
@@ -188,7 +188,7 @@ export const en: Dict = {
       title2: 'comes alive.',
       text: 'Guitars, DJ sets, voices rising: the evening changes pace, the warmth stays.',
       notice: 'Find our next nights on Instagram.',
-      cta: 'The Live universe',
+      cta: 'Discover La Casa Live',
       alts: ['Guitarist focused on stage at Casa Montana', 'Two guitarists playing live in front of the Casa Montana barrels', 'DJ with headphones on at the mixing desk'],
     },
     visages: {
@@ -223,8 +223,8 @@ export const en: Dict = {
     },
     adresse: {
       eyebrow: 'Practical info',
-      title1: 'Come and push',
-      title2: 'the door.',
+      title1: 'Come and step',
+      title2: 'inside.',
       caption: 'Casa Montana, Rue Charles Sambon 21',
       cta: 'All the info',
       imgAlt: 'Casa Montana facade and terrace at dusk, with the Spritz Bar chalkboard on the pavement',
@@ -349,7 +349,7 @@ export const en: Dict = {
       items: [
         { title: 'Live concerts', text: 'Musicians settle in among the barrels and play the songs everyone knows. The room sings, clinks glasses and asks for more.', alt: 'Two guitarists playing live in front of the Casa Montana barrels' },
         { title: 'DJ sets', text: 'When night falls, the mixing desk takes over. Sets that get the tables moving and stretch the aperitivo late into the night.', alt: 'DJ with headphones on at the mixing desk' },
-        { title: 'Evenings to share', text: 'Birthdays, afterworks, improvised reunions: the Casa is an ideal setting for moments that bring people together. For a group, a full table or a private hire, the team helps you plan your evening.', alt: 'Crowd clapping a live band in a warm atmosphere' },
+        { title: 'Evenings to share', text: 'Birthdays, after-work drinks, improvised get-togethers: the Casa is an ideal setting for moments that bring people together. For a group, a full table or a private hire, the team helps you plan your evening.', alt: 'Crowd clapping a live band in a warm atmosphere' },
       ],
     },
     disclaimer: 'The photos below were taken during real moments at Casa Montana. They illustrate the spirit of our evenings and are not an official programme.',
@@ -362,7 +362,7 @@ export const en: Dict = {
       eyebrow: 'Groups, celebrations & private hire',
       title1: 'An evening just for you,',
       title2: 'at the Casa.',
-      lead: 'Birthday, afterwork, family reunion or company party: tell us what you are planning. The team gets back to you with a proposal that fits your moment.',
+      lead: 'Birthday, after-work drinks, family get-together or company party: tell us what you are planning. The team gets back to you with a proposal that fits your moment.',
       cards: [
         {
           title: 'Evenings to share',
@@ -370,7 +370,7 @@ export const en: Dict = {
           points: [
             'From 1 to 12 people: online request, personally confirmed by the team',
             'More than 12 people: custom request through the booking form',
-            'Birthdays, afterworks, reunions: tell us the occasion and your wishes in the message',
+            'Birthdays, after-work drinks, family get-togethers: tell us the occasion and your wishes in the message',
           ],
         },
         {
@@ -379,7 +379,7 @@ export const en: Dict = {
           points: [
             'Private events: birthdays, weddings, company parties, launches',
             'Request through the booking form or on Instagram',
-            'Date, number of people, times and formula: everything is looked at case by case',
+            'Date, number of people, times and package: everything is looked at case by case',
             'No prices are published online',
           ],
         },
@@ -416,13 +416,13 @@ export const en: Dict = {
     cta: {
       title1: 'Want to live this',
       title2: 'for real?',
-      text: 'The best way to discover the Casa is still to push the door. Book your table or simply come and say hello.',
+      text: 'The best way to discover the Casa is still to walk through the door. Book your table or simply come and say hello.',
     },
   },
   contact: {
     hero: {
-      title1: 'Come and push',
-      title2: 'the door.',
+      title1: 'Come and step',
+      title2: 'inside.',
       sub: 'Casa Montana is in the heart of Wavre, Rue Charles Sambon. Here is everything you need to know to find us.',
       crumb: 'Contact & directions',
       alt: 'Entrance of Casa Montana in the evening, with the terrace, tables and lit sign',
@@ -445,7 +445,7 @@ export const en: Dict = {
     },
     card2: {
       title: 'Groups & celebrations',
-      text: 'Birthday, afterwork, family reunion: mention it in your booking request (or choose “More than {n} guests”). We will get back to you with a custom proposal for your moment.',
+      text: 'Birthday, after-work drinks, family get-together: mention it in your booking request (or choose “More than {n} guests”). We will get back to you with a custom proposal for your moment.',
       cta: 'Make a request for a group',
     },
   },
@@ -762,7 +762,7 @@ export const en: Dict = {
       text: 'Musicians giving everything, a room singing along and an evening that goes on. The Casa changes its mood, the warmth stays.',
     },
     afterwork: {
-      label: 'An afterwork',
+      label: 'After-work drinks',
       text: 'The day ends and the aperitivo begins. The right moment to unwind with colleagues and swap the evening video call for a full table.',
     },
     celebrer: {
@@ -771,7 +771,7 @@ export const en: Dict = {
     },
     autre: {
       label: 'Another idea',
-      text: 'A spontaneous drink, a wish to discover the Casa, an evening without a plan: there is always a good reason to push the door.',
+      text: 'A spontaneous drink, a wish to discover the Casa, an evening without a plan: there is always a good reason to step inside.',
     },
   },
   photos: {
@@ -781,7 +781,7 @@ export const en: Dict = {
     'cocktail-amber': { caption: 'At the bar, we take time to do things well', alt: 'Amber cocktail with ice on a table, blurred bottles behind' },
     'cocktail-citrus': { caption: 'Summer colours, even in winter', alt: 'Lemon-yellow cocktail with fresh mint, presented in an orange card' },
     'cocktail-pour': { caption: 'The gesture, simply', alt: 'Bartender preparing a cocktail behind the bar' },
-    'service-wine': { caption: 'A tip, a glass, a story', alt: 'Smiling guest pouring wine at a table' },
+    'service-wine': { caption: 'A word of advice, a glass, a story', alt: 'Smiling guest pouring wine at a table' },
     'antipasti-table': { caption: 'Antipasti, to share without counting', alt: 'Plate of antipasti being prepared at the bar' },
     'antipasti-plating': { caption: 'Every plate is plated by hand', alt: 'Cook plating a dish of antipasti' },
     'bar-chef': { caption: 'Behind the scenes at the Casa', alt: 'Bartender seen from behind preparing cocktails at the bar' },
@@ -809,7 +809,7 @@ export const en: Dict = {
     'people-bar': { caption: 'A glass handed over, an evening launched', alt: 'Lively Casa Montana room, a drink served at the bar' },
     'music-duo': { caption: 'Two guitars and a whole room singing', alt: 'Two guitarists playing live in front of the Casa Montana barrels' },
     'music-guitar': { caption: 'Fully into the music', alt: 'Guitarist focused on stage' },
-    'music-guitar-2': { caption: 'Good mood at the end of the strings', alt: 'Smiling musician playing bass on stage' },
+    'music-guitar-2': { caption: 'Good vibes on the strings', alt: 'Smiling musician playing bass on stage' },
     'music-bass': { caption: 'Groove, quiet but essential', alt: 'Long-haired bassist in full concert' },
     'music-duo-2': { caption: 'Seen from the audience', alt: 'Guitar duo on stage seen from the room' },
     'music-dj': { caption: 'Headphones on, room moving', alt: 'DJ with headphones on at the mixing desk' },

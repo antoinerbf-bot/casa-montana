@@ -5944,3 +5944,207 @@ html.js [data-reveal].is-in {
     height: 210vh;
   }
 }
+
+/* ---------- 20. La marque partout : rideau d'ouverture, sceaux, médaillon cerclé ----------
+   Le logo se voit mieux et plus souvent, sans gêner la lecture. */
+
+/* Médaillon de l'en-tête : plus grand, cerclé d'or */
+.brand__mark {
+  width: 60px;
+  outline: 2px solid rgba(239, 196, 110, 0.62);
+  outline-offset: 3px;
+  border-radius: 50%;
+  filter: drop-shadow(0 5px 14px rgba(20, 10, 6, 0.45));
+}
+.site-head.is-solid .brand__mark {
+  width: 52px;
+  outline-color: rgba(188, 88, 53, 0.42);
+}
+
+/* Rideau d'ouverture (une fois par session) */
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgba(239, 196, 110, 0.16), transparent 70%),
+    radial-gradient(120% 90% at 50% 110%, rgba(188, 88, 53, 0.28), transparent 65%),
+    #22130f;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.6s ease;
+  animation: introIn 0.35s ease both;
+}
+.brand-intro.is-out {
+  transform: translateY(-100%);
+  opacity: 0.9;
+}
+.brand-intro__inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 1.5rem;
+}
+.brand-intro__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239, 196, 110, 0.3), transparent 65%);
+  filter: blur(8px);
+  animation: introGlow 1.8s ease-out both;
+  pointer-events: none;
+}
+.brand-intro__logo {
+  position: relative;
+  width: clamp(112px, 14vw, 152px);
+  height: auto;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(239, 196, 110, 0.72),
+    0 0 0 9px rgba(239, 196, 110, 0.14),
+    0 26px 60px rgba(0, 0, 0, 0.55);
+  animation: introLogo 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-intro__name {
+  position: relative;
+  margin: clamp(1.2rem, 2.4vh, 1.8rem) 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: 0.008em;
+  animation: introUp 0.7s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-intro__sub {
+  position: relative;
+  margin: 0.7rem 0 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--giallo);
+  animation: introUp 0.7s 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes introIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes introLogo {
+  from { opacity: 0; transform: scale(0.78) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes introUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes introGlow {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+/* Sceau rond : le médaillon cerclé d'or, posé comme un tampon */
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 92px;
+  pointer-events: none;
+}
+.seal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(239, 196, 110, 0.66),
+    0 0 0 8px rgba(239, 196, 110, 0.12),
+    0 14px 30px rgba(0, 0, 0, 0.32);
+}
+.seal--sm {
+  width: 54px;
+}
+.seal--start {
+  margin-bottom: 1.1rem;
+}
+
+/* Appel à l'action (accueil et pages secondaires) : le sceau veille au-dessus du titre */
+.s-final__seal {
+  display: grid;
+  margin: 0 auto clamp(0.9rem, 2vh, 1.4rem);
+  animation: sealFloat 6s ease-in-out infinite alternate;
+}
+@keyframes sealFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+/* Passage plein écran : petit sceau discret en bas à gauche */
+.interlude__seal {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2.6rem);
+  bottom: clamp(1.4rem, 5vh, 2.6rem);
+  z-index: 4;
+  width: clamp(40px, 5vw, 58px);
+  opacity: 0.9;
+}
+
+/* Pied de page : médaillon plus grand, cerclé d'or */
+.foot-brand__logo {
+  width: 120px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(239, 196, 110, 0.55),
+    0 0 0 8px rgba(239, 196, 110, 0.1),
+    0 14px 26px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 760px) {
+  .brand__mark {
+    width: 48px;
+    outline-width: 1.5px;
+    outline-offset: 2px;
+  }
+  .site-head.is-solid .brand__mark {
+    width: 44px;
+  }
+  .foot-brand__logo {
+    width: 92px;
+  }
+  .seal {
+    width: 76px;
+  }
+  .seal--sm {
+    width: 48px;
+  }
+  .s-final__seal {
+    width: 70px;
+  }
+}
+
+/* Finitions marque : pas de doublon de médaillon sur ordinateur (la scène 3D en a déjà un à droite) */
+.s-final__seal {
+  display: none;
+}
+.facade3d__badge img {
+  box-shadow:
+    0 0 0 2px rgba(239, 196, 110, 0.62),
+    0 0 0 8px rgba(239, 196, 110, 0.12);
+}
+.seal--start {
+  display: grid;
+  width: 78px;
+  margin-bottom: 1rem;
+}
+@media (max-width: 760px) {
+  .s-final__seal {
+    display: grid;
+    width: 70px;
+    animation: sealFloat 6s ease-in-out infinite alternate;
+  }
+}

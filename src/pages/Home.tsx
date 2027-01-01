@@ -8,6 +8,7 @@ import { HoursList } from '../components/HoursList';
 import { MapEmbed } from '../components/MapEmbed';
 import { ShareButton } from '../components/ShareButton';
 import { PhotoReel } from '../components/PhotoReel';
+import { Seal } from '../components/Seal';
 import { occasions } from '../data/occasions';
 import { menuCategories } from '../data/menu';
 import { business, mapsDirectionsUrl } from '../lib/business';
@@ -337,6 +338,7 @@ export default function Home() {
       {/* ============ INTERLUDE — trois photos plein écran qui s'enchaînent au défilement ============ */}
       <section className="interlude" data-chapter aria-hidden="true">
         <div className="interlude__stage">
+          <Seal className="interlude__seal" />
           {INTERLUDE_PHOTOS.map((name) => (
             <figure className="interlude__slide" key={name}>
               <Pic name={name} alt="" sizes="100vw" />
@@ -460,6 +462,7 @@ export default function Home() {
       {/* ============ CHAPITRE VI — CE SOIR, ON SE RETROUVE À LA CASA ? ============ */}
       <FacadeScene>
         <div className="container s-final__content" data-reveal>
+          <Seal className="s-final__seal" />
           <p className="chapitre__num chapitre__num--light" aria-hidden="true">
             VI
           </p>
@@ -486,6 +489,7 @@ export default function Home() {
       <section className="soiree-pratique" id="adresse" aria-labelledby="adresse-title">
         <div className="container soiree-pratique__grid" data-reveal>
           <div>
+            <Seal className="seal--start" />
             <p className="eyebrow">{t.home.adresse.eyebrow}</p>
             <h2 id="adresse-title" className="display h2">
               {t.home.adresse.title1} <em>{t.home.adresse.title2}</em>

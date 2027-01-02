@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { fr } from './fr';
 import { en } from './en';
@@ -76,8 +76,28 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const lang = langFromPath(pathname);
 
+  const redirected = useRef(false);
+  useEffect(() => {
+    // Langue choisie auparavant : on l'applique à l'arrivée sur la racine (adresse sans préfixe).
+    if (redirected.current) return;
+    redirected.current = true;
+    try {
+      const saved = window.localStorage.getItem('cm_lang');
+      if ((saved === 'en' || saved === 'nl') && lang === 'fr' && (pathname === '/' || pathname === '')) {
+        navigate('/' + saved, { replace: true });
+      }
+    } catch {
+      /* stockage indisponible : on reste en français */
+    }
+  }, [lang, pathname, navigate]);
+
   const setLang = useCallback(
     (code: Lang) => {
+      try {
+        window.localStorage.setItem('cm_lang', code);
+      } catch {
+        /* stockage indisponible */
+      }
       const base = stripLang(pathname);
       const prefix = LANG_PREFIX[code];
       const next = (prefix + (base === '/' ? '' : base) || '/') + search + hash;

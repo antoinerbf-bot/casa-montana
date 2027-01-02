@@ -38,10 +38,13 @@ for (const lang of SEO_LANGS) {
       process.exit(1);
     }
     const head = renderHeadTags(route.path, siteUrl, lang);
-    const html = template
+    let html = template
       .replace(/<!--SEO_START-->[\s\S]*?<!--SEO_END-->/, `<!--SEO_START-->\n    ${head}\n    <!--SEO_END-->`)
       .replace('<html lang="fr">', `<html lang="${lang}" class="js">`)
       .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+    if (route.path === '/' && lang === 'fr') {
+      html = html.replace('</head>', '    <link rel="preload" as="image" href="/images/hero-1-1440.webp" imagesrcset="/images/hero-1-768.webp 768w, /images/hero-1-1080.webp 1080w, /images/hero-1-1440.webp 1440w, /images/hero-1-1920.webp 1920w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high" />\n  </head>');
+    }
 
     if (outRoute === '/') {
       fs.writeFileSync(templatePath, html);

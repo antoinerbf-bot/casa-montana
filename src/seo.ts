@@ -81,6 +81,23 @@ export const ROUTES: RouteMeta[] = [
 
 export const DEFAULT_SITE_URL = 'https://casa-montana.vercel.app';
 
+/** Image Open Graph par route de base (1200×630). */
+const OG_IMAGE_BY_PATH: Record<string, string> = {
+  '/': 'og-home.jpg',
+  '/la-casa': 'og-la-casa.jpg',
+  '/la-carte': 'og-la-carte.jpg',
+  '/evenements': 'og-evenements.jpg',
+  '/galerie': 'og-galerie.jpg',
+  '/reservation': 'og-reservation.jpg',
+  '/contact': 'og-contact.jpg',
+  '/mentions-legales': 'og-mentions-legales.jpg',
+  '/confidentialite': 'og-confidentialite.jpg',
+};
+
+export function ogImageFilename(path: string): string {
+  return OG_IMAGE_BY_PATH[path] ?? 'og-default.jpg';
+}
+
 export function getSiteUrl(): string {
   let url = DEFAULT_SITE_URL;
   try {
@@ -151,7 +168,7 @@ export function buildJsonLd(siteUrl: string): string {
     description:
       "Bar à spritz et aperitivo italien à Wavre : spritz et cocktails, vins, antipasti et planches à partager, dans une ambiance chaleureuse.",
     url: `${siteUrl}/`,
-    image: `${siteUrl}/og/og-default.jpg`,
+    image: `${siteUrl}/og/og-home.jpg`,
     logo: `${siteUrl}/brand/logo-640.png`,
     legalName: business.company,
     taxID: business.enterpriseNumber,
@@ -184,7 +201,7 @@ function esc(s: string): string {
 export function renderHeadTags(path: string, siteUrl: string, lang: SeoLang = 'fr'): string {
   const meta = getLocalizedMeta(path, lang);
   const canonical = meta.noindex ? `${siteUrl}/404` : localizedUrl(meta.path, lang, siteUrl);
-  const image = `${siteUrl}/og/og-default.jpg`;
+  const image = `${siteUrl}/og/${ogImageFilename(path)}`;
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,

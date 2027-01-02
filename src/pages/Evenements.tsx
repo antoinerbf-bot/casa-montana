@@ -29,6 +29,32 @@ export default function Evenements() {
     track('event_view', { page: 'evenements' });
   }, []);
 
+  // Données structurées des événements confirmés (Google, réseaux sociaux).
+  useEffect(() => {
+    if (events.length === 0) return;
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': events.map((ev) => ({
+        '@type': 'Event',
+        name: ev.title,
+        startDate: `${ev.date}T${ev.startTime}`,
+        ...(ev.endTime ? { endDate: `${ev.date}T${ev.endTime}` } : {}),
+        description: ev.description,
+        image: `${window.location.origin}/images/${ev.image}-1080.webp`,
+        location: {
+          '@type': 'Place',
+          name: business.name,
+          address: { '@type': 'PostalAddress', streetAddress: business.address.street, postalCode: business.address.postalCode, addressLocality: business.address.city, addressCountry: business.address.countryCode },
+        },
+        url: window.location.href,
+      })),
+    });
+    document.head.appendChild(script);
+    return () => script.remove();
+  }, []);
+
   return (
     <>
       <PageHero

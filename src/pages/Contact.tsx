@@ -1,5 +1,5 @@
 import { Link } from '../components/LocalLink';
-import { ArrowRight, CalendarCheck, Facebook, Instagram, Navigation } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Facebook, Instagram, Mail, Navigation, Phone } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { Pic } from '../components/Pic';
 import { Reveal } from '../components/Reveal';
@@ -86,8 +86,18 @@ export default function Contact() {
                 <a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('directions_click', { from: 'contact_list' })}>
                   <Navigation aria-hidden="true" /> {fmt(c.card1.directions, { address: shortAddress })}
                 </a>
+                {business.phone && (
+                  <a href={`tel:${business.phone.replace(/\s+/g, '')}`}>
+                    <Phone aria-hidden="true" /> {fmt(c.card1.phone, { phone: business.phone })}
+                  </a>
+                )}
+                {business.email && (
+                  <a href={`mailto:${business.email}`}>
+                    <Mail aria-hidden="true" /> {fmt(c.card1.email, { email: business.email })}
+                  </a>
+                )}
               </div>
-              <p className="mt-6 text-[0.8rem] leading-relaxed text-[var(--ink-soft)]">{c.card1.note}</p>
+              {!business.phone && !business.email && <p className="mt-6 text-[0.8rem] leading-relaxed text-[var(--ink-soft)]">{c.card1.note}</p>}
             </div>
 
             <div className="contact-card mt-6">

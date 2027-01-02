@@ -44,6 +44,15 @@ const depth = (d: number) => ({ '--d': d }) as CSSProperties;
 export default function Home() {
   const { t } = useI18n();
   const [occasionId, setOccasionId] = useState(occasions[0].id);
+  const [igItems, setIgItems] = useState<{ id: string; image: string; caption: string; permalink: string }[]>([]);
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/instagram')
+      .then((r) => r.json())
+      .then((d) => { if (alive && Array.isArray(d?.items)) setIgItems(d.items); })
+      .catch(() => { /* sans Instagram : section masquée */ });
+    return () => { alive = false; };
+  }, []);
   const occasion = occasions.find((o) => o.id === occasionId) ?? occasions[0];
   const occasionText = t.occasions[occasion.id];
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -484,6 +493,58 @@ export default function Home() {
           </div>
         </div>
       </FacadeScene>
+
+      {igItems.length > 0 && (
+        <section className="s-journal" aria-labelledby="journal-title">
+          <div className="container">
+            <div className="s-journal__head" data-reveal>
+              <div>
+                <p className="eyebrow">{t.home.journal.eyebrow}</p>
+                <h2 id="journal-title" className="display h2">
+                  {t.home.journal.title1} <em>{t.home.journal.title2}</em>
+                </h2>
+              </div>
+              <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" className="btn btn--outline btn--sm" onClick={() => track('instagram_click', { from: 'home_journal' })}>
+                <Instagram aria-hidden="true" /> {t.home.journal.follow}
+              </a>
+            </div>
+            <div className="journal-grid">
+              {igItems.map((item, i) => (
+                <a key={item.id} href={item.permalink} target="_blank" rel="noopener noreferrer" className={`journal-item journal-item--${i === 0 ? 'a' : i === 1 ? 'b' : 'c'}`}>
+                  <img src={item.image} alt="" loading="lazy" decoding="async" />
+                  {item.caption && <span className="journal-item__cap">{item.caption}</span>}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {igItems.length > 0 && (
+        <section className="s-journal" aria-labelledby="journal-title">
+          <div className="container">
+            <div className="s-journal__head" data-reveal>
+              <div>
+                <p className="eyebrow">{t.home.journal.eyebrow}</p>
+                <h2 id="journal-title" className="display h2">
+                  {t.home.journal.title1} <em>{t.home.journal.title2}</em>
+                </h2>
+              </div>
+              <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" className="btn btn--outline btn--sm" onClick={() => track('instagram_click', { from: 'home_journal' })}>
+                <Instagram aria-hidden="true" /> {t.home.journal.follow}
+              </a>
+            </div>
+            <div className="journal-grid">
+              {igItems.map((item, i) => (
+                <a key={item.id} href={item.permalink} target="_blank" rel="noopener noreferrer" className={`journal-item journal-item--${i === 0 ? 'a' : i === 1 ? 'b' : 'c'}`}>
+                  <img src={item.image} alt="" loading="lazy" decoding="async" />
+                  {item.caption && <span className="journal-item__cap">{item.caption}</span>}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Infos pratiques : adresse, horaires, carte */}
       <section className="soiree-pratique" id="adresse" aria-labelledby="adresse-title">

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getLocalizedMeta, getSiteUrl, localizedUrl, hreflangLinks, OG_LOCALES, SEO_LANGS } from '../seo';
+import { getLocalizedMeta, getSiteUrl, localizedUrl, hreflangLinks, OG_LOCALES, SEO_LANGS, ogImageFilename } from '../seo';
 import { useI18n, stripLang, langFromPath } from '../i18n';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -31,12 +31,12 @@ export function useDocumentSeo() {
     setMeta('property', 'og:locale', OG_LOCALES[lang]);
     setMeta('property', 'og:url', meta.noindex ? siteUrl : url);
     setMeta('property', 'og:type', 'website');
-    setMeta('property', 'og:image', `${siteUrl}/og/og-default.jpg`);
+    setMeta('property', 'og:image', `${siteUrl}/og/${ogImageFilename(basePath)}`);
     setMeta('property', 'og:image:alt', meta.title);
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', meta.title);
     setMeta('name', 'twitter:description', meta.description);
-    setMeta('name', 'twitter:image', `${siteUrl}/og/og-default.jpg`);
+    setMeta('name', 'twitter:image', `${siteUrl}/og/${ogImageFilename(basePath)}`);
     setMeta('name', 'twitter:image:alt', meta.title);
     const link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (link) link.setAttribute('href', url);

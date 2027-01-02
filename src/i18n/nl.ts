@@ -441,6 +441,8 @@ export const nl: Dict = {
       instagram: 'Instagram — {handle}',
       facebook: 'Facebook — Casa Montana Wavre',
       directions: 'Route naar {address}',
+      phone: 'Telefoon — {phone}',
+      email: 'E-mail — {email}',
       note: 'Telefoon- en e-mailgegevens worden niet op de site gepubliceerd zolang de zaak ze niet bevestigt. Gebruik in de tussentijd het reserveringsformulier of onze sociale media.',
     },
     card2: {
@@ -524,6 +526,7 @@ export const nl: Dict = {
       instagram: 'Instagram',
       home: 'Terug naar home',
       newRequest: 'Nieuwe aanvraag',
+      addCalendar: 'Toevoegen aan mijn agenda',
     },
     peopleLabel: '{n} persoon',
     peopleLabelPlural: '{n} personen',

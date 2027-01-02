@@ -9,7 +9,8 @@ export type AnalyticsEvent =
   | 'directions_click'
   | 'phone_click'
   | 'instagram_click'
-  | 'share_click';
+  | 'share_click'
+  | 'calendar_download';
 
 type Params = Record<string, string | number | boolean | undefined>;
 

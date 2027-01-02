@@ -446,6 +446,8 @@ export const fr = {
       instagram: 'Instagram — {handle}',
       facebook: 'Facebook — Casa Montana Wavre',
       directions: 'Itinéraire vers {address}',
+      phone: 'Téléphone — {phone}',
+      email: 'E-mail — {email}',
       note: 'Les coordonnées téléphoniques et e-mail ne sont pas publiées sur le site tant qu’elles ne sont pas confirmées par l’établissement. En attendant, utilisez le formulaire de réservation ou nos réseaux sociaux.',
     },
     card2: {
@@ -529,6 +531,7 @@ export const fr = {
       instagram: 'Instagram',
       home: 'Retour à l’accueil',
       newRequest: 'Nouvelle demande',
+      addCalendar: 'Ajouter à mon agenda',
     },
     peopleLabel: '{n} personne',
     peopleLabelPlural: '{n} personnes',

@@ -1,5 +1,5 @@
 import { Link } from './LocalLink';
-import { ArrowRight, Instagram, Facebook, MapPin } from 'lucide-react';
+import { ArrowRight, Instagram, Facebook, MapPin, Mail, Phone } from 'lucide-react';
 import { business, mapsDirectionsUrl, shortAddress } from '../lib/business';
 import { track } from '../lib/analytics';
 import { ShareButton } from './ShareButton';
@@ -48,6 +48,22 @@ export function Footer() {
               <a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1" onClick={() => track('directions_click', { from: 'footer' })}>
                 <MapPin width={14} height={14} aria-hidden="true" /> {t.common.directions}
               </a>
+              {business.phone && (
+                <>
+                  <br />
+                  <a href={`tel:${business.phone.replace(/\s+/g, '')}`} className="inline-flex items-center gap-1">
+                    <Phone width={14} height={14} aria-hidden="true" /> {business.phone}
+                  </a>
+                </>
+              )}
+              {business.email && (
+                <>
+                  <br />
+                  <a href={`mailto:${business.email}`} className="inline-flex items-center gap-1">
+                    <Mail width={14} height={14} aria-hidden="true" /> {business.email}
+                  </a>
+                </>
+              )}
             </p>
           </div>
           <div className="foot-col">

@@ -837,6 +837,7 @@ html.js .reveal.is-visible {
   background: currentColor;
 }
 .hero__title {
+  text-shadow: 0 3px 34px rgba(20, 12, 9, 0.6);
   max-width: 12em;
   font-family: var(--serif);
   font-weight: 500;
@@ -854,6 +855,7 @@ html.js .reveal.is-visible {
   color: var(--amber);
 }
 .hero__sub {
+  text-shadow: 0 2px 22px rgba(20, 12, 9, 0.55);
   max-width: 35rem;
   margin: 1.5rem 0 0;
   font-size: clamp(0.98rem, 1.25vw, 1.12rem);
@@ -959,6 +961,7 @@ html.js .reveal.is-visible {
   padding-bottom: clamp(2.6rem, 6vw, 4.5rem);
 }
 .page-hero__title {
+  text-shadow: 0 3px 28px rgba(20, 12, 9, 0.5);
   max-width: 15em;
   font-family: var(--serif);
   font-weight: 500;
@@ -972,6 +975,7 @@ html.js .reveal.is-visible {
   color: var(--amber);
 }
 .page-hero__sub {
+  text-shadow: 0 2px 18px rgba(20, 12, 9, 0.45);
   max-width: 38rem;
   margin: 1.2rem 0 0;
   font-size: clamp(0.98rem, 1.2vw, 1.1rem);
@@ -5856,6 +5860,7 @@ html.js [data-reveal].is-in {
 
 /* Texte du héros : plus discret pour laisser la photo respirer */
 .hero__title {
+  text-shadow: 0 3px 34px rgba(20, 12, 9, 0.6);
   max-width: 12em;
   font-size: clamp(2rem, 4.1vw, 3.5rem);
   letter-spacing: -0.012em;

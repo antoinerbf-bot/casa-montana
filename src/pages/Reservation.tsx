@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CalendarCheck, Check, Clock, Info, MapPin, Share2, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarCheck, CalendarPlus, Check, Clock, Info, MapPin, Share2, Users } from 'lucide-react';
 import { Link } from '../components/LocalLink';
 import { PageHero } from '../components/PageHero';
 import { Pic } from '../components/Pic';
@@ -56,6 +56,39 @@ function formatDate(dateStr: string, lang: Lang): string {
 
 function formatTime(time: string): string {
   return time.replace(':', 'h');
+}
+
+/** Horodatage iCalendar (heure locale de Bruxelles) : AAAA-MM-JJThhmmss. */
+function icsStamp(dateStr: string, time: string, addMinutes = 0): string {
+  const d = new Date(`${dateStr}T${time}:00Z`);
+  d.setUTCMinutes(d.getUTCMinutes() + addMinutes);
+  return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00`;
+}
+
+function icsEscape(s: string): string {
+  return s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, (m) => '\\' + m);
+}
+
+/** Fichier .ics d'aperçu : la demande n'est pas encore confirmée, le rappel le précise. */
+function buildIcs(date: string, time: string, summary: string, description: string): string {
+  const addr = `${business.name}, ${business.address.street}, ${business.address.postalCode} ${business.address.city}, ${business.address.country}`;
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Casa Montana//Reservation//FR',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${Date.now()}@casa-montana.vercel.app`,
+    `DTSTAMP:${icsStamp(date, time)}`,
+    `DTSTART;TZID=Europe/Brussels:${icsStamp(date, time)}`,
+    `DTEND;TZID=Europe/Brussels:${icsStamp(date, time, 120)}`,
+    `SUMMARY:${icsEscape(summary)}`,
+    `LOCATION:${icsEscape(addr)}`,
+    `DESCRIPTION:${icsEscape(description)}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
 }
 
 function fieldMessage(key: string, e: Dict['reservation']['errors']): string {
@@ -242,6 +275,7 @@ export default function Reservation() {
           occasion: form.occasion,
           message: form.message.trim(),
           consent: form.consent,
+          lang,
           website: form.website,
         }),
       });
@@ -583,7 +617,29 @@ export default function Reservation() {
                   </a>
                   .
                 </p>
-                <div className="btn-row justify-center mt-6">
+                <div className="mt-6 flex justify-center">
+                  <button
+                    type="button"
+                    className="btn btn--outline btn--sm"
+                    onClick={() => {
+                      const desc = `${peopleLabel} · ${formatDate(form.date, lang)} · ${formatTime(form.time)}\n${c.success.important}\n${business.address.street}, ${business.address.postalCode} ${business.address.city}`;
+                      const ics = buildIcs(form.date, form.time, `${business.name} — ${reference}`, desc);
+                      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = `casa-montana-${reference}.ics`;
+                      document.body.appendChild(a);
+                      a.click();
+                      a.remove();
+                      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+                      track('calendar_download', { group: groupRequest });
+                    }}
+                  >
+                    <CalendarPlus aria-hidden="true" /> {c.success.addCalendar}
+                  </button>
+                </div>
+                <div className="btn-row justify-center mt-4">
                   <Link to="/" className="btn btn--outline">
                     {c.success.home}
                   </Link>

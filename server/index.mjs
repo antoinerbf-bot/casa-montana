@@ -41,6 +41,103 @@ async function upstash(command) {
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'business.json'), 'utf8'));
 const R = config.reservation;
 
+// ---------- E-mail transactionnel optionnel (Resend, API REST sans dépendance) ----------
+// Variables : RESEND_API_KEY, RESERVATION_FROM_EMAIL (adresse d'envoi vérifiée), RESERVATION_NOTIFY_EMAIL (équipe).
+const RESEND_KEY = process.env.RESEND_API_KEY || '';
+const EMAIL_FROM = process.env.RESERVATION_FROM_EMAIL || 'Casa Montana <onboarding@resend.dev>';
+const NOTIFY_TO = process.env.RESERVATION_NOTIFY_EMAIL || '';
+const IG_TOKEN = process.env.INSTAGRAM_ACCESS_TOKEN || '';
+
+async function sendEmail({ to, subject, text, replyTo }) {
+  if (!RESEND_KEY || !to) return false;
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) { console.error('[email] Resend HTTP', res.status); return false; }
+    return true;
+  } catch (err) {
+    console.error('[email] envoi impossible', err.message);
+    return false;
+  }
+}
+
+function formatEmailDate(dateStr, locale) {
+  try {
+    return new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${dateStr}T12:00:00Z`));
+  } catch { return dateStr; }
+}
+
+function clientEmailText(rec, lang) {
+  const L = lang === 'nl' || lang === 'en' ? lang : 'fr';
+  const locale = L === 'fr' ? 'fr-BE' : L === 'nl' ? 'nl-BE' : 'en-GB';
+  const date = formatEmailDate(rec.date, locale);
+  const time = rec.time.replace(':', 'h');
+  const who = rec.group ? (L === 'fr' ? 'plus de ' + R.maxPeopleOnline + ' personnes' : L === 'nl' ? 'meer dan ' + R.maxPeopleOnline + ' personen' : 'more than ' + R.maxPeopleOnline + ' guests') : rec.people + (L === 'fr' ? (rec.people > 1 ? ' personnes' : ' personne') : L === 'nl' ? ' personen' : rec.people > 1 ? ' guests' : ' guest');
+  const T = {
+    fr: {
+      subject: `Votre demande chez Casa Montana — ${rec.reference}`,
+      hello: `Bonjour ${rec.firstName},`,
+      intro: 'Nous avons bien reçu votre demande de table :',
+      date: 'Date', time: 'Heure', people: 'Personnes', ref: 'Référence',
+      notConfirmed: 'Il s’agit d’une demande, pas encore d’une réservation confirmée. L’équipe revient vers vous par e-mail ou téléphone pour confirmer la table.',
+      address: 'Casa Montana — Rue Charles Sambon 21, 1300 Wavre',
+      instagram: 'Une question ? Écrivez-nous sur Instagram : ' + config.social.instagram,
+      bye: 'A presto, alla Casa.',
+      team: 'Nouvelle demande de table',
+    },
+    nl: {
+      subject: `Je aanvraag bij Casa Montana — ${rec.reference}`,
+      hello: `Beste ${rec.firstName},`,
+      intro: 'We hebben je tafelaanvraag goed ontvangen:',
+      date: 'Datum', time: 'Uur', people: 'Personen', ref: 'Referentie',
+      notConfirmed: 'Dit is een aanvraag, nog geen bevestigde reservering. Het team neemt contact met je op per e-mail of telefoon om de tafel te bevestigen.',
+      address: 'Casa Montana — Rue Charles Sambon 21, 1300 Wavre',
+      instagram: 'Een vraag? Stuur ons een bericht op Instagram: ' + config.social.instagram,
+      bye: 'A presto, alla Casa.',
+      team: 'Nieuwe tafelaanvraag',
+    },
+    en: {
+      subject: `Your request at Casa Montana — ${rec.reference}`,
+      hello: `Hello ${rec.firstName},`,
+      intro: 'We have received your table request:',
+      date: 'Date', time: 'Time', people: 'Guests', ref: 'Reference',
+      notConfirmed: 'This is a request, not a confirmed booking yet. The team will get back to you by email or phone to confirm the table.',
+      address: 'Casa Montana — Rue Charles Sambon 21, 1300 Wavre',
+      instagram: 'A question? Message us on Instagram: ' + config.social.instagram,
+      bye: 'A presto, alla Casa.',
+      team: 'New table request',
+    },
+  }[L];
+  const lines = [
+    T.hello, '', T.intro, '', `${T.date} : ${date}`, `${T.time} : ${time}`, `${T.people} : ${who}`, `${T.ref} : ${rec.reference}`, '',
+    T.notConfirmed, '', T.address, T.instagram, '', T.bye,
+  ];
+  if (rec.message) lines.splice(9, 0, '', `${rec.firstName} ${rec.lastName}${rec.email ? ' · ' + rec.email : ''}${rec.phone ? ' · ' + rec.phone : ''}`, rec.message ? `“${rec.message}”` : '');
+  return { subject: T.subject, text: lines.join('\n'), teamSubject: `${T.team} — ${rec.reference}` };
+}
+
+let igCache = { at: 0, items: [] };
+async function instagramLatest() {
+  if (!IG_TOKEN) return { configured: false, items: [] };
+  if (Date.now() - igCache.at < 10 * 60 * 1000 && igCache.items.length) return { configured: true, items: igCache.items };
+  try {
+    const r = await fetch(`https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink&limit=3&access_token=${encodeURIComponent(IG_TOKEN)}`, { signal: AbortSignal.timeout(6000) });
+    if (!r.ok) return { configured: true, items: igCache.items };
+    const data = await r.json();
+    const items = (Array.isArray(data.data) ? data.data : []).slice(0, 3).map((m) => ({
+      id: m.id, caption: (m.caption || '').slice(0, 160), image: m.media_type === 'VIDEO' ? m.thumbnail_url : m.media_url, permalink: m.permalink,
+    })).filter((m) => m.image);
+    igCache = { at: Date.now(), items };
+    return { configured: true, items };
+  } catch {
+    return { configured: true, items: igCache.items };
+  }
+}
+
 // ---------- Utilitaires dates (heure de Bruxelles) ----------
 function brusselsNow(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-GB', {
@@ -176,7 +273,7 @@ function validateReservation(body) {
 
   return {
     errors,
-    clean: { firstName, lastName, email, phone, occasion, message, date, time, group, people, requestId: str(data.requestId).slice(0, 80) },
+    clean: { firstName, lastName, email, phone, occasion, message, date, time, group, people, lang: str(data.lang).slice(0, 5), requestId: str(data.requestId).slice(0, 80) },
   };
 }
 
@@ -261,6 +358,7 @@ async function handleApi(req, res, url) {
       occasion: clean.occasion,
       message: clean.message,
       consent: true,
+      lang: clean.lang || 'fr',
       source: 'site_web',
     };
     if (DURABLE_STORAGE) {
@@ -284,7 +382,22 @@ async function handleApi(req, res, url) {
         body: JSON.stringify({ event: 'reservation_request', record }),
       }).catch(() => { /* la demande est enregistrée localement même si le webhook échoue */ });
     }
+    // E-mails optionnels : confirmation au client (dans sa langue) et alerte à l'équipe.
+    // Sans clé Resend, rien n'est envoyé : la demande reste enregistrée.
+    if (RESEND_KEY) {
+      const mail = clientEmailText(record, record.lang);
+      const jobs = [];
+      if (record.email) jobs.push(sendEmail({ to: record.email, subject: mail.subject, text: mail.text, replyTo: NOTIFY_TO || undefined }));
+      if (NOTIFY_TO) jobs.push(sendEmail({ to: NOTIFY_TO, subject: mail.teamSubject, text: clientEmailText(record, 'fr').text + '\n\n' + [record.firstName, record.lastName, record.email, record.phone].filter(Boolean).join(' · ') + (record.message ? '\n' + record.message : '') }));
+      await Promise.allSettled(jobs);
+    }
     return sendJson(res, 201, { ok: true, reference, status: 'demande_enregistree' });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/instagram') {
+    const ig = await instagramLatest();
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=600');
+    return sendJson(res, 200, { ok: true, ...ig });
   }
 
   if (req.method === 'GET' && pathname === '/api/admin/reservations') {
